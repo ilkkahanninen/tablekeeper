@@ -1,0 +1,14 @@
+{# What a refused form says, first thing in the form: every error, each a link to its field (the design system's error
+   summary). summary: its heading. errors: field id -> message. error: one that belongs to no field. #}
+{% if errors is not null or error is not null %}
+<div class="ds-error-summary" data-ds-error-summary tabindex="-1" aria-labelledby="errors-title">
+  <h2 class="ds-error-summary__title" id="errors-title">
+    <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#alert-circle"/></svg>
+    {{ summary }}
+  </h2>
+  <ul class="ds-error-summary__list">
+    {% if error is not null %}<li>{{ error }}</li>{% endif %}
+    {% for e in errors %}<li><a href="#{{ e.key }}">{{ e.value }}</a></li>{% endfor %}
+  </ul>
+</div>
+{% endif %}

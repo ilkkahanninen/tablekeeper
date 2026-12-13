@@ -228,7 +228,10 @@ Props a `displayTitle` shows (a character's player in "Karg (Mira)") aren't prin
 ## Development
 
 ```sh
+git submodule update --init                                         # the design system, in designsystem/
 ./gradlew build                                                     # compile + all tests (smoke tests need Docker)
+./gradlew smokeTest --tests 'tablekeeper.VisualTest'                # every screen through the design system's audit
+./gradlew check -PdesignSystem=../designsystem                      # against a working copy of the design system
 ./gradlew test --tests 'tablekeeper.modules.GameModulesTest'        # one class
 ```
 

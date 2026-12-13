@@ -1,0 +1,210 @@
+package tablekeeper
+
+import com.fasterxml.jackson.module.kotlin.readValue
+import com.microsoft.playwright.Browser
+import com.microsoft.playwright.BrowserContext
+import com.microsoft.playwright.Page
+import com.microsoft.playwright.Playwright
+import com.microsoft.playwright.options.FormData
+import com.microsoft.playwright.options.LoadState
+import com.microsoft.playwright.options.RequestOptions
+import io.ktor.server.engine.embeddedServer
+import io.ktor.server.netty.Netty
+import kotlinx.coroutines.runBlocking
+import org.junit.jupiter.api.AfterAll
+import org.junit.jupiter.api.DynamicTest
+import org.junit.jupiter.api.DynamicTest.dynamicTest
+import org.junit.jupiter.api.TestFactory
+import tablekeeper.auth.SessionUserResolver
+import tablekeeper.auth.UserResolver
+import tablekeeper.core.CampaignImport
+import tablekeeper.core.Json
+import tablekeeper.web.Deps
+import java.io.File
+import java.nio.file.Path
+import java.util.UUID
+import kotlin.test.assertTrue
+
+/** One thing the design system's audit found on a page (designsystem/audit/audit.js). */
+data class Finding(val check: String = "", val id: String = "", val rule: String = "", val element: String = "",
+                   val message: String = "", val reason: String? = null)
+data class AuditResult(val ok: Boolean = false, val findings: List<Finding> = emptyList(), val allowed: List<Finding> = emptyList(),
+                       val summary: Map<String, Int> = emptyMap())
+
+/**
+ * A screen to audit. [enforced]: a finding fails the build. Until a screen has moved to the design system it's only
+ * reported, so the report shows how far there is to go. [prepare] brings the page to the state to audit (a menu open,
+ * a form sent with a mistake in it).
+ */
+class Screen(val name: String, val path: String, val enforced: Boolean = false, val login: Login = Login.NONE,
+             val prepare: (Page) -> Unit = {})
+
+/** Which server a screen is on: users from a header (AUTH_MODE=none), or logins, seen logged out or logged in. */
+enum class Login { NONE, LOGGED_OUT, LOGGED_IN }
+
+/** The whole app on a real port, so a browser can reach it: once with the user from a header, once with logins. */
+object VisualApp {
+    const val USER_NAME = "visual"
+    val open: String by lazy { SmokeDb.deps.let { d -> serve(d, UserResolver { call -> d.campaigns.ensureUser(call.request.headers[USER] ?: USER_NAME) }) } }
+    val login: String by lazy { SmokeDb.sessionDeps.let { d -> serve(d, SessionUserResolver(d.accounts, d.sessionCookie)) } }
+
+    private fun serve(d: Deps, resolver: UserResolver): String {
+        val server = embeddedServer(Netty, port = 0, host = "127.0.0.1") { app(d, resolver) }.start(wait = false)
+        Runtime.getRuntime().addShutdownHook(Thread { server.stop(0, 0) })
+        return "http://127.0.0.1:${runBlocking { server.engine.resolvedConnectors().first().port }}"
+    }
+}
+
+/**
+ * Every screen at three window widths, one for each width class the app supports, through the design system's audit:
+ * whole pixels, boxes in boxes, copy, contrast, tokens, components, targets, overflow, names and type. A screenshot of
+ * each goes to build/reports/visual with a page that lists what was found (index.html). Screenshots are for looking
+ * at: they aren't compared with anything.
+ *
+ * A finding is fixed where it comes from: in a template here, or in the design system itself when a component, token
+ * or rule is missing or wrong (designsystem/integrations/README.md). Never with an override in app.css.
+ */
+class VisualTest {
+    @TestFactory
+    fun `every screen passes the design system's audit`(): List<DynamicTest> {
+        val heart = import("v2-heart.json")
+        val morkborg = import("v2-morkborg.json")
+        // A campaign as the app makes it, with the game's starter nodes and random tables
+        val fresh = created("Fresh dungeon", "morkborg")
+        val screens = buildList {
+            add(Screen("login", "/login", enforced = true, login = Login.LOGGED_OUT))
+            add(Screen("login-error", "/login", enforced = true, login = Login.LOGGED_OUT) { p ->
+                p.fill("#username", "nobody"); p.fill("#password", "not the password"); p.sent()
+            })
+            add(Screen("signup", "/signup", enforced = true, login = Login.LOGGED_OUT))
+            add(Screen("signup-error", "/signup", enforced = true, login = Login.LOGGED_OUT) { p ->
+                p.fill("#username", "x"); p.fill("#password", "short"); p.sent()
+            })
+            add(Screen("account", "/account", enforced = true, login = Login.LOGGED_IN))
+            add(Screen("account-error", "/account", enforced = true, login = Login.LOGGED_IN) { p ->
+                p.fill("#current", "not the password"); p.fill("#password", "short"); p.sent()
+            })
+            add(Screen("account-menu", "/account", enforced = true, login = Login.LOGGED_IN) { p ->
+                p.click("button[aria-controls=user-menu]"); p.waitForSelector("#user-menu:popover-open")
+            })
+            add(Screen("home", "/"))
+            add(Screen("campaign-heart", "/c/$heart"))
+            add(Screen("campaign-morkborg", "/c/$morkborg"))
+            add(Screen("campaign-create-menu", "/c/$heart") { p -> p.click(".top-create > summary") })
+            add(Screen("campaign-find", "/c/$morkborg") { p ->
+                p.fill("#find-q", "a"); p.waitForSelector("#find-results > *")
+            })
+            for (cid in listOf(heart, morkborg)) for (n in SmokeDb.deps.graph.listNodesWithProps(cid).distinctBy { it.type }.sortedBy { it.type })
+                add(Screen("node-${n.type}", "/c/$cid/n/${n.id}"))
+            add(Screen("view-inspiration", "/c/$heart/v/inspiration"))
+            add(Screen("map-heart", "/c/$heart/map"))
+            add(Screen("map-morkborg", "/c/$morkborg/map"))
+            add(Screen("tables", "/c/$fresh/tables"))
+            SmokeDb.deps.tables.list(fresh).firstOrNull()?.let { add(Screen("table", "/c/$fresh/tables/${it.id}")) }
+            add(Screen("tables-empty", "/c/$heart/tables"))
+        }
+        return screens.map { screen -> dynamicTest(screen.name) { check(screen) } }
+    }
+
+    /** Sends the page's form and waits for the answer. */
+    private fun Page.sent() {
+        click("main form button[type=submit]")
+        waitForLoadState(LoadState.NETWORKIDLE)
+    }
+
+    private fun check(screen: Screen) {
+        val problems = mutableListOf<String>()
+        for (width in WIDTHS) {
+            val result = context(screen.login, width).use { context ->
+                val page = context.newPage()
+                val errors = mutableListOf<String>()
+                page.onPageError { errors += it }
+                page.navigate((if (screen.login == Login.NONE) VisualApp.open else VisualApp.login) + screen.path)
+                page.waitForLoadState(LoadState.NETWORKIDLE)
+                screen.prepare(page)
+                page.evaluate("document.fonts.ready")
+                page.addScriptTag(Page.AddScriptTagOptions().setPath(AUDIT).setType("module"))
+                page.waitForFunction("() => globalThis.dsAudit")
+                val result: AuditResult = Json.mapper.readValue(page.evaluate("JSON.stringify(dsAudit.audit())") as String)
+                page.screenshot(Page.ScreenshotOptions().setPath(REPORT.resolve("${screen.name}-$width.png").toPath()).setFullPage(true))
+                result.copy(findings = result.findings + errors.map { Finding("script", message = "an error on the page: $it") })
+            }
+            results += Shot(screen, width, result)
+            if (result.findings.isNotEmpty()) problems += "at $width px:\n" + result.findings.joinToString("\n") { "  ${it.line()}" }
+        }
+        if (screen.enforced) assertTrue(problems.isEmpty(), "${screen.name} (${screen.path})\n" + problems.joinToString("\n"))
+    }
+
+    /** A browser window [width] px wide. With [Login.LOGGED_IN], one that has signed up. */
+    private fun context(login: Login, width: Int): BrowserContext {
+        val options = Browser.NewContextOptions().setViewportSize(width, 800)
+        if (login == Login.NONE) return browser.newContext(options.setExtraHTTPHeaders(mapOf(USER to VisualApp.USER_NAME)))
+        if (login == Login.LOGGED_OUT) return browser.newContext(options)
+        return browser.newContext(options).also { context ->
+            val form = FormData.create().set("username", "v" + UUID.randomUUID().toString().take(8)).set("password", "a long enough password")
+            context.request().post(VisualApp.login + "/signup", RequestOptions.create().setForm(form).setHeader("Origin", VisualApp.login).setMaxRedirects(0))
+        }
+    }
+
+    /** The saved export [file] as a campaign of the visual tests' user; its id. */
+    private fun import(file: String): UUID = SmokeDb.deps.let { d ->
+        d.transfer.import(d.campaigns.ensureUser(VisualApp.USER_NAME), CampaignImport.parse(File(EXPORTS, file).readBytes()))
+    }
+
+    /** A campaign made with the home page's form; its id. */
+    private fun created(name: String, module: String): UUID = browser.newContext().use { context ->
+        val form = FormData.create().set("name", name).set("module", module)
+        val response = context.request().post(VisualApp.open + "/campaigns", RequestOptions.create().setForm(form)
+            .setHeader("Origin", VisualApp.open).setHeader(USER, VisualApp.USER_NAME).setMaxRedirects(0))
+        campaignId(response.headers()["location"] ?: error("No campaign: ${response.status()} ${response.text().take(200)}"))
+    }
+
+    class Shot(val screen: Screen, val width: Int, val result: AuditResult)
+
+    companion object {
+        /** One width in each of the compact, medium and expanded-or-wider width classes (the design system's P7.13). */
+        val WIDTHS = listOf(500, 900, 1300)
+        private val EXPORTS = System.getProperty("exportsDir") ?: "src/test/resources/exports"
+        private val AUDIT: Path = File(System.getProperty("designSystemDir") ?: "designsystem", "audit/audit.js").toPath()
+        private val REPORT = File(System.getProperty("visualReportDir") ?: "build/reports/visual").apply { deleteRecursively(); mkdirs() }
+        private val playwright: Playwright by lazy { Playwright.create(Playwright.CreateOptions().setEnv(mapOf("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD" to "1"))) }
+        private val browser: Browser by lazy { playwright.chromium().launch() }
+        private val results = mutableListOf<Shot>()
+
+        private fun Finding.line() = listOf(check, id, rule, element).filter { it.isNotEmpty() }.joinToString(" ") + ": " + message
+        private fun String.html() = replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+
+        /** The report: every screen at every width, what was found on it, and its screenshot. */
+        @JvmStatic
+        @AfterAll
+        fun report() {
+            runCatching { browser.close(); playwright.close() }
+            val byScreen = results.groupBy { it.screen }
+            val total = results.sumOf { it.result.findings.size }
+            val enforced = byScreen.keys.count { it.enforced }
+            val byCheck = results.flatMap { it.result.findings }.groupingBy { it.check }.eachCount().toSortedMap()
+            val text = StringBuilder("Visual report: ${byScreen.size} screens at ${WIDTHS.joinToString()} px, $enforced enforced, $total findings\n")
+            byCheck.forEach { (check, n) -> text.append("  $check: $n\n") }
+            val page = StringBuilder("""<!doctype html><html lang="en"><meta charset="utf-8"><title>Visual report</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:24px;max-width:1400px}h2{margin:32px 0 4px}img{max-width:100%;border:1px solid #ccc}
+.shots{display:grid;grid-template-columns:5fr 9fr 13fr;gap:16px;align-items:start}pre{white-space:pre-wrap;font-size:12px;margin:4px 0 12px}</style>
+<h1>Visual report</h1><p>${byScreen.size} screens at ${WIDTHS.joinToString()} px. $enforced enforced. $total findings: ${byCheck.entries.joinToString { "${it.key} ${it.value}" }.html()}.</p>""")
+            for ((screen, shots) in byScreen) {
+                val n = shots.sumOf { it.result.findings.size }
+                text.append("\n${screen.name} (${if (screen.enforced) "enforced" else "report only"}): $n findings\n")
+                page.append("<h2>${screen.name.html()}</h2><p>${screen.path.html()}. ${if (screen.enforced) "Enforced" else "Report only"}. $n findings.</p><div class=\"shots\">")
+                for (shot in shots) {
+                    val lines = shot.result.findings.groupBy { it.line() }.map { (line, same) -> if (same.size > 1) "$line (${same.size} times)" else line }
+                    if (lines.isNotEmpty()) text.append("  at ${shot.width} px:\n" + lines.joinToString("") { "    $it\n" })
+                    val allowed = shot.result.allowed.joinToString("") { "allowed: ${it.line()} (${it.reason})\n" }
+                    page.append("<div><a href=\"${screen.name}-${shot.width}.png\"><img loading=\"lazy\" src=\"${screen.name}-${shot.width}.png\" alt=\"${screen.name.html()} at ${shot.width} px\"></a>" +
+                        "<pre>${shot.width} px: ${shot.result.findings.size} findings\n${(lines.take(40).joinToString("\n") + (if (lines.size > 40) "\nand ${lines.size - 40} more" else "") + "\n" + allowed).html()}</pre></div>")
+                }
+                page.append("</div>")
+            }
+            File(REPORT, "findings.txt").writeText(text.toString())
+            File(REPORT, "index.html").writeText(page.append("</html>").toString())
+            println(text.lines().take(1 + byCheck.size).joinToString("\n") + "\nSee ${File(REPORT, "index.html")}")
+        }
+    }
+}

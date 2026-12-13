@@ -26,6 +26,7 @@ import tablekeeper.auth.currentUserPlugin
 import tablekeeper.auth.userResolverFor
 import tablekeeper.core.BadRequest
 import tablekeeper.core.CampaignService
+import tablekeeper.core.FormErrors
 import tablekeeper.core.CampaignTransfer
 import tablekeeper.core.GraphService
 import tablekeeper.core.HiddenFromAudience
@@ -72,6 +73,7 @@ fun Application.app(deps: Deps, resolver: UserResolver) {
     install(StatusPages) {
         exception<NotFound> { call, e -> call.respondText(e.message ?: "Not found", ContentType.Text.Plain, HttpStatusCode.NotFound) }
         exception<BadRequest> { call, e -> call.respondText(e.message ?: "Bad request", ContentType.Text.Plain, HttpStatusCode.BadRequest) }
+        exception<FormErrors> { call, e -> call.respondText(e.message ?: "Bad request", ContentType.Text.Plain, HttpStatusCode.BadRequest) }
         exception<HiddenFromAudience> { call, e -> call.respondText(e.message ?: "Forbidden", ContentType.Text.Plain, HttpStatusCode.Forbidden) }
         // Not logged in: a page goes to the login, which comes back here after; htmx follows HX-Redirect; anything else is 401
         exception<NotAuthenticated> { call, _ ->

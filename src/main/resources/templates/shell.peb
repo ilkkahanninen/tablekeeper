@@ -1,0 +1,52 @@
+{# The page layout: the design system's app shell (designsystem/components/README.md, "App shell").
+   The design system's files are the designsystem/ submodule, copied under /static/ds by the build. #}
+<!doctype html>
+<html lang="en" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Tablekeeper{% endblock %}</title>
+  <link rel="stylesheet" href="/static/ds/dist/tokens.css">
+  <link rel="stylesheet" href="/static/ds/dist/accents/violet.css">
+  <link rel="stylesheet" href="/static/ds/fonts/fonts.css">
+  <link rel="stylesheet" href="/static/ds/dist/components.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+  <script type="module" src="/static/ds/components/forms.js"></script>
+  <script type="module" src="/static/ds/components/menu.js"></script>
+</head>
+<body class="ds-shell">
+  <a class="ds-skip-link" href="#main">Skip to content</a>
+  <header class="ds-shell__header">
+    <a class="ds-shell__title" href="/">Tablekeeper</a>
+    {# Logged in (AUTH_MODE=session): the user's menu #}
+    {% if me is not null %}
+      <div class="ds-shell__actions">
+        <button type="button" class="ds-button" aria-haspopup="menu" aria-controls="user-menu" popovertarget="user-menu">
+          {{ me.username }} <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg>
+        </button>
+        <div class="ds-menu" id="user-menu" role="menu" aria-label="Account" popover="manual">
+          <a class="ds-menu__item" role="menuitem" href="/account">Change password</a>
+          {# A menu item that posts: a submit button of a form that sits outside the menu #}
+          <button type="submit" form="logout" class="ds-menu__item" role="menuitem">Log out</button>
+        </div>
+        <form id="logout" method="post" action="/logout" hidden></form>
+      </div>
+    {% endif %}
+  </header>
+  <main class="ds-shell__main ds-page" id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {# The page's one live region and status line, present and empty from the start #}
+  <div class="ds-shell__status">
+    <div class="ds-status" data-ds-status>
+      <svg class="ds-icon" data-tone="info" aria-hidden="true"><use href="/static/ds/dist/icons.svg#info-circle"/></svg>
+      <svg class="ds-icon" data-tone="success" aria-hidden="true"><use href="/static/ds/dist/icons.svg#circle-check"/></svg>
+      <svg class="ds-icon" data-tone="warning" aria-hidden="true"><use href="/static/ds/dist/icons.svg#alert-triangle"/></svg>
+      <svg class="ds-icon" data-tone="danger" aria-hidden="true"><use href="/static/ds/dist/icons.svg#alert-circle"/></svg>
+      <p role="status"></p>
+      <p role="alert"></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -21,6 +21,16 @@ CI (`.github/workflows/ci.yml`, on pushes and PRs to `main`): `./gradlew check` 
 
 Tests load the real `./modules` directory (passed as the `modulesDir` system property in `build.gradle.kts`) and need no database. Smoke tests (`src/smokeTest`, `Smoke.kt`) run the real `Application.app` (`App.kt`) in-process against a throwaway Postgres 16 container, so routes, SQL and templates are checked too. The `X-Smoke-User` header picks the user (default `alice`), and every test makes its own campaigns. Add one for a new route or query, and an ownership check (`OwnershipSmokeTest`) for anything that takes an id. Under docker compose, `./modules` is mounted and `TEMPLATE_CACHE=false`, so print templates reload live; `module.json` changes need an app restart.
 
+## The design system
+
+The UI is moving to the design system in `designsystem/` (a git submodule of https://github.com/ilkkahanninen/designsystem, copied under `/static/ds` by the build). Its rules are in `designsystem/components/README.md` and `designsystem/principles.md`, and they come before the UI rules below where the two differ.
+
+- A page that has moved extends `shell.peb` and uses only `ds-*` components. A page that hasn't still extends `layout.peb`, which loads `static/legacy.css`. Both go when the last page has moved.
+- `static/app.css` only places things, in `--ds-*` tokens. No colours, fonts, text sizes or radii, and no rule that restyles a `.ds-*` class.
+- Never work around the design system here. When a component, variant, token, icon or rule is missing or wrong, change it in the design system (try it with `-PdesignSystem=../designsystem`), log it in `designsystem/integrations/tablekeeper.md`, then move the submodule to that commit.
+- `VisualTest.kt` opens every screen at 500, 900 and 1300 px and runs the design system's audit on it. A screen is `enforced` once it has moved. Add a screen for each new page and each state that matters (errors, an open menu). The report with screenshots is `build/reports/visual/index.html`.
+- A form that is refused shows every error at once: throw `FormErrors` (field name to message) and render `_errors.peb` and `_field_error.peb`.
+
 ## UI rules
 
 - Cut taglines, helper text and secondary labels (subtitles, "No X yet." messages, placeholders, type labels next to codes). If a screen needs them to make sense, fix the layout instead: table headers, grouping, ordering.

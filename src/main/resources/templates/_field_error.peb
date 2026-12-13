@@ -1,0 +1,7 @@
+{# The error at its field, in the same words as in the summary. field: the control's id. #}
+{% if errors[field] is not null %}
+<p class="ds-field__error" id="{{ field }}-error">
+  <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#alert-circle"/></svg>
+  <span><span class="ds-visually-hidden">Error: </span>{{ errors[field] }}</span>
+</p>
+{% endif %}
