@@ -7,4 +7,4 @@
       {% for ch in g.choices %}<option value="{{ ch.value }}"{% if ch.selected %} selected{% endif %}>{{ ch.label }}</option>{% endfor %}
     </optgroup>
   {% endfor %}
-</select></span>
+</select><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#selector"/></svg></span>

@@ -24,7 +24,7 @@
       <span class="ds-select ds-select--auto"><select id="{{ fid }}" name="{{ f.inputName }}"{% if f.row is not null %} aria-label="{{ f.label }}"{% endif %}>
         <option value="">None</option>
         {% for opt in f.options %}<option value="{{ opt }}" {% if f.value == opt %}selected{% endif %}{% if f.hints[opt] is not null %} title="{{ f.hints[opt] }}"{% endif %}>{{ f.labels[opt] | default(opt) }}</option>{% endfor %}
-      </select></span>
+      </select><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#selector"/></svg></span>
     {% elseif f.kind == 'int' %}
       {% if f.min is not null and f.max is not null %}<p class="ds-field__hint" id="{{ fid }}-hint">From {{ f.min }} to {{ f.max }}</p>{% endif %}
       <input class="ds-input ds-input--chars-4" id="{{ fid }}" name="{{ f.inputName }}" value="{{ f.value }}" inputmode="numeric" autocomplete="off"
