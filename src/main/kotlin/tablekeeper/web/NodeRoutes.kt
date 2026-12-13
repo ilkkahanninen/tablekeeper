@@ -1,6 +1,7 @@
 package tablekeeper.web
 
 import io.ktor.http.ContentType
+import io.ktor.http.HttpStatusCode
 import io.ktor.http.Parameters
 import io.ktor.server.request.receiveParameters
 import io.ktor.server.response.header
@@ -32,7 +33,9 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
         // "only": a few fields posted on their own (a session's debrief), merged over the stored props; "clear" empties them (Done)
         val posted = if (p["clear"] == "1") emptyMap() else p.asMap()
         val (props, parseErrors) = PropsForm.parse(m.propsSchema(n.type), posted, p.getAll("only")?.toSet(), n.props)
-        val errors = parseErrors + m.validateProps(n.type, props)
+        // A title posted empty is refused where the answer can say so (the design system's autosave); elsewhere the stored one is kept
+        val noTitle = if (p["autosave"] == "ds" && p["title"]?.isBlank() == true) listOf("Enter a title") else emptyList()
+        val errors = noTitle + parseErrors + m.validateProps(n.type, props)
         val title = p["title"]?.trim().orEmpty().ifEmpty { n.title }
         // Missing (a partial save from a debrief) keeps the notes; an empty field clears them
         val body = p["body"] ?: n.body
@@ -52,11 +55,22 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
         // Autosave swaps only the status (errors, or nothing), so focus and typed text stay put
         if (p["refresh"] == "1") call.response.header("HX-Trigger", DEBRIEF_CHANGED)
         when {
+            // The design system's autosave: a refused save answers 422 with the reason as text, which its status line shows.
+            // A full form save answers with the formatted notes and long texts, swapped in out-of-band.
+            p["autosave"] == "ds" && errors.isNotEmpty() ->
+                call.respondText(errors.joinToString(". ").take(200), ContentType.Text.Plain, HttpStatusCode.UnprocessableEntity)
+            p["autosave"] == "ds" -> call.html("node/_save_status.peb", model + ("notesOob" to (p.getAll("only") == null)))
             // A full form save also refreshes the formatted notes; a partial one (debrief) is about another page's node
             p["autosave"] == "1" -> call.html("node/_save_status.peb", model + ("notesOob" to (p.getAll("only") == null)))
             call.isHtmx() -> call.html("node/_form.peb", model)
             else -> call.html("node.peb", model)
         }
+    }
+
+    // The question before deleting, as a page: where the More menu's Delete leads when the script hasn't loaded
+    get("/delete") {
+        val (c, m) = call.game()
+        call.html("node_delete.peb", nodePage.model(c, m, call.node(c)))
     }
 
     post("/delete") {
@@ -73,7 +87,7 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
         val n = call.node(c)
         val q = call.request.queryParameters
         val results = nodePage.search(c, m, n, q["q"].orEmpty().trim())
-        call.html("node/_link_results.peb", mapOf("campaign" to c, "module" to m, "node" to n, "results" to results))
+        call.html("node/_link_results.peb", mapOf("campaign" to c, "module" to m, "node" to n, "results" to results, "q" to q["q"].orEmpty().trim()))
     }
 
     post("/links") {

@@ -97,6 +97,8 @@ testing {
                     systemProperty("exportsDir", rootProject.file("src/test/resources/exports").absolutePath)
                     // The visual tests (VisualTest.kt): the design system's audit script, and where the screenshots go
                     systemProperty("designSystemDir", designSystemDir.absolutePath)
+                    // -PvisualOnly=node-mention runs the screens whose name holds that text, to work on one
+                    (findProperty("visualOnly") as String?)?.let { systemProperty("visualOnly", it) }
                     systemProperty("visualReportDir", layout.buildDirectory.dir("reports/visual").get().asFile.absolutePath)
                     inputs.dir(designSystemDir.resolve("audit"))
                     outputs.dir(layout.buildDirectory.dir("reports/visual"))

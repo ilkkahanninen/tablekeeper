@@ -1,14 +1,7 @@
 {# The node's title, first on its page. Its own small form, autosaving only the title ("only" names no props, so the
-   save merges nothing else); the main form below no longer posts a title, so the stored one is kept there.
-   A node just created opens with the title selected (data-autoselect, app.js), so typing replaces the name. #}
-<form class="title-form" hx-post="/c/{{ campaign.id }}/n/{{ node.id }}" hx-trigger="change, submit"
-      hx-vals='{"autosave": "1", "only": ""}' hx-target="#save-status">
-  {% if random["title"] is not null %}
-    <div class="with-random title-row">
-      <input class="title-input" name="title" value="{{ node.title }}" aria-label="Title" required{% if isNew %} data-autoselect{% endif %}>
-      {% include "node/_random.peb" with {"field": "title", "choices": random["title"]} %}
-    </div>
-  {% else %}
-    <input class="title-input" name="title" value="{{ node.title }}" aria-label="Title" required{% if isNew %} data-autoselect{% endif %}>
-  {% endif %}
+   save merges nothing else). A node just created opens with the title selected (data-autoselect, ui.js), so typing
+   replaces the name. #}
+<form id="title-form" data-ds-autosave data-ds-autosave-saved="Title saved." hx-post="/c/{{ campaign.id }}/n/{{ node.id }}" hx-trigger="change, submit"
+      hx-vals='{"autosave": "ds", "only": ""}' hx-swap="none" novalidate>
+  <h1 id="node-title"><input class="ds-input ds-input--heading" name="title" value="{{ node.title }}" aria-label="Title" autocomplete="off"{% if isNew %} data-autoselect{% endif %}></h1>
 </form>

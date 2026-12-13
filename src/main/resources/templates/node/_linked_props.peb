@@ -1,14 +1,15 @@
 {# Read-only values from linked nodes (module "linkedProps"): a table per link, a row per linked node, a column per value
    (e.g. a delve's landmarks with their Tier and Domains). Sent out-of-band after link changes. #}
-<div id="linked-props" class="linked-props"{% if oob %} hx-swap-oob="true"{% endif %}>
+<div id="linked-props" class="tk-stack"{% if oob %} hx-swap-oob="true"{% endif %}{% if linkedPropTables is empty %} hidden{% endif %}>
   {% for t in linkedPropTables %}
-    <div class="table-scroll">
-      <table class="overview">
-        <thead><tr><th></th>{% for col in t.columns %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+    <div class="ds-table-scroll" role="region" aria-label="{{ t.via | capitalize }}" tabindex="0">
+      <table class="ds-table ds-table--fit">
+        <caption>{{ t.via | capitalize }}</caption>
+        <thead><tr><th scope="col">Name</th>{% for col in t.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
         <tbody>
           {% for r in t.rows %}
             <tr>
-              <td>{% include "node/_icon.peb" with {"type": r.type, "code": r.code} %} <a href="/c/{{ campaign.id }}/n/{{ r.id }}">{{ r.title }}</a></td>
+              <th scope="row">{% include "_type_icon.peb" with {"type": r.type, "code": r.code} %} <a href="/c/{{ campaign.id }}/n/{{ r.id }}">{{ r.title }}</a></th>
               {% for cell in r.cells %}<td>{{ cell }}</td>{% endfor %}
             </tr>
           {% endfor %}

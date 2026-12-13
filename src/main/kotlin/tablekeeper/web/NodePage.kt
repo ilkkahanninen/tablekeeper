@@ -76,7 +76,7 @@ class NodePage(
         "quickCreate" to linker.quickCreateOptions(c.id, m, n).let { options ->
             // Just the type ("Delve"); the relation only where one type is offered through several
             val repeated = options.groupingBy { it.type.id }.eachCount().filterValues { it > 1 }.keys
-            options.map { CreateChoice(it.key, if (it.type.id in repeated) "${it.type.label} · ${it.option.label}" else it.type.label) }
+            options.map { CreateChoice(it.key, if (it.type.id in repeated) "${it.type.label} (${it.option.label})" else it.type.label) }
         },
         "linkedPropTables" to linkedPropTables(print.linkedProps(c, m, n)),
         "groups" to linkGroups(c, m, n),

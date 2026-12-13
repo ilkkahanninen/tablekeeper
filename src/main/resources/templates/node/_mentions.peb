@@ -1,2 +1,2 @@
-{# Choices for the [[ picker in notes; app.js inserts the clicked (or Enter-picked) node's title. #}
-{% for ch in choices %}<button type="button" class="menu-item mention-choice" role="option" data-title="{{ ch.title }}">{% include "node/_icon.peb" with {"type": ch.type, "code": ch.code} %} {{ ch.label }}</button>{% endfor %}
+{# Choices for the [[ completion in long texts: each one writes [[Title]] (the design system's complete.js). #}
+{% for ch in choices %}<span data-ds-insert="[[{{ ch.title }}]]"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.dsIcon(ch.type) }}"/></svg> {{ ch.label }}</span>{% endfor %}

@@ -17,6 +17,8 @@
   <script type="module" src="/static/ds/components/palette.js"></script>
   <script type="module" src="/static/ds/components/tooltip.js"></script>
   <script type="module" src="/static/ds/components/autosave.js"></script>
+  <script type="module" src="/static/ds/components/inplace.js"></script>
+  <script type="module" src="/static/ds/components/complete.js"></script>
   <script type="module" src="/static/ds/components/dialog.js"></script>
   <script type="module" src="/static/ui.js"></script>
 </head>

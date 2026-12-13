@@ -1,11 +1,12 @@
-{# "Add new": create a node linked to this one, then open it: a button per type it can be (the clicked one's "choice" is posted).
-   It's named from the type's random tables (or "New <type>") and opens with the name selected, to type over. Its own box, shown when the type offers something to create; sent out-of-band after link changes
-   (a full link type drops out of the choices). #}
-<section id="create-row" class="card"{% if quickCreate is empty %} hidden{% endif %}{% if oob %} hx-swap-oob="true"{% endif %}>
+{# Create a page linked to this one, then open it: a menu of the types it can be (the chosen one's "choice" is posted).
+   It's named from the type's random tables (or "New <type>") and opens with the name selected, to type over.
+   Sent out-of-band after link changes (a full link type drops out of the choices). #}
+<div id="create-row"{% if oob %} hx-swap-oob="true"{% endif %}{% if quickCreate is empty %} hidden{% endif %}>
   {% if quickCreate is not empty %}
-    <h2>Add new</h2>
-    <form class="create-row" hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/quick-create">
-      {% for c in quickCreate %}<button class="secondary" name="choice" value="{{ c.key }}">{{ c.label }}</button>{% endfor %}
-    </form>
+    <button type="button" class="ds-button" aria-haspopup="menu" aria-controls="create-linked" popovertarget="create-linked">Create linked page<svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg></button>
+    <div class="ds-menu" id="create-linked" role="menu" aria-label="Create linked page" popover="manual">
+      {% for c in quickCreate %}<button type="submit" form="create-linked-form" name="choice" value="{{ c.key }}" class="ds-menu__item" role="menuitem">{{ c.label }}</button>{% endfor %}
+    </div>
+    <form id="create-linked-form" method="post" action="/c/{{ campaign.id }}/n/{{ node.id }}/quick-create" hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/quick-create" hidden></form>
   {% endif %}
-</section>
+</div>

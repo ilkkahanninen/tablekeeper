@@ -47,7 +47,7 @@ data class LinkedPropSource(val id: UUID, val type: String, val code: String, va
 data class LinkedPropValue(val name: String, val label: String, val via: String, val sources: List<LinkedPropSource>)
 /** [notes]: the fact's text as HTML (formatting and `[[mentions]]`, see [Notes.inline]). */
 /** Values a node takes from the nodes it links one way (module `linkedProps`): a column per prop, a row per linked node. */
-data class LinkedPropTable(val columns: List<String>, val rows: List<LinkedPropRow>)
+data class LinkedPropTable(val columns: List<String>, val rows: List<LinkedPropRow>, /** The link they come through, e.g. "connects". */ val via: String = "")
 data class LinkedPropRow(val id: UUID, val type: String, val code: String, val title: String, val cells: List<String>)
 
 /**
@@ -61,7 +61,7 @@ fun linkedPropTables(linkedProps: List<LinkedPropValue>): List<LinkedPropTable> 
         LinkedPropTable(props.map { it.label }, sources.map { s ->
             LinkedPropRow(s.id, s.type, s.code, s.title,
                 props.map { p -> p.sources.firstOrNull { it.id == s.id }?.values.orEmpty().joinToString(", ") })
-        })
+        }, props.first().via)
     }
 
 data class PrintFact(val code: String, val title: String, val body: String, val visibility: String, val notes: String = "")

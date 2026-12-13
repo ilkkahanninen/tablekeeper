@@ -1,3 +1,28 @@
 /* Tablekeeper's own styles on top of the design system (designsystem/, served under /static/ds).
    Only where things sit and how much room they take, in --ds-* tokens. No colours, fonts, text sizes or radii, and
    nothing that restyles a .ds-* class: what's missing is added to the design system (the visual tests check this). */
+
+/* Blocks under each other, a group's gap apart: where a page's parts are not a form and not a pane's own children. */
+.tk-stack {
+  display: grid;
+  gap: var(--ds-gap-group);
+}
+
+/* Things that belong together, a related gap apart: a search box and its results. */
+.tk-group {
+  display: grid;
+  gap: var(--ds-gap-related);
+}
+.tk-group > :empty { display: none; }
+
+/* A name with its own controls on one line, which wraps in a narrow window: a debrief's character and its Dead box. */
+.tk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-gap-related) var(--ds-gap-group);
+}
+/* What belongs to the thing above it starts further in. */
+.tk-indent { padding-inline-start: var(--ds-space-24); }
+/* In the debrief the names take one width, so the controls after them start on one line down the section. */
+#debrief .tk-row > span:first-child { flex: 0 1 14rem; }

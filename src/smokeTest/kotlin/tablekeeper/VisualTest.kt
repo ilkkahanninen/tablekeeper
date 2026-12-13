@@ -118,8 +118,48 @@ class VisualTest {
                 p.fill("input[name=name]", ""); p.press("input[name=name]", "Tab")
                 p.waitForSelector(".ds-status [role=alert] >> text=Not saved")
             })
+            // A page of each type. A session's page holds the debrief.
             for (cid in listOf(heart, morkborg)) for (n in SmokeDb.deps.graph.listNodesWithProps(cid).distinctBy { it.type }.sortedBy { it.type })
-                add(Screen("node-${n.type}", "/c/$cid/n/${n.id}"))
+                add(Screen("node-${n.type}", "/c/$cid/n/${n.id}", enforced = true))
+            // One page in its states: a landmark, which has notes, links and things to create
+            val landmark = "/c/$heart/n/${SmokeDb.deps.graph.listNodesWithProps(heart).first { it.type == "heart.landmark" }.id}"
+            add(Screen("node-menu", landmark, enforced = true) { p ->
+                p.click("button[aria-controls=node-menu]"); p.waitForSelector("#node-menu:popover-open")
+            })
+            add(Screen("node-delete-dialog", landmark, enforced = true) { p ->
+                p.click("button[aria-controls=node-menu]"); p.click("#node-menu [data-ds-dialog]"); p.waitForSelector("dialog#delete-node[open]")
+            })
+            add(Screen("node-delete-page", "$landmark/delete", enforced = true))
+            add(Screen("node-notes-editing", landmark, enforced = true) { p ->
+                p.click("[data-ds-inplace]:has(#input-body) [data-ds-inplace-edit]"); p.waitForSelector("#input-body:focus")
+            })
+            add(Screen("node-mention", landmark, enforced = true) { p ->
+                p.click("[data-ds-inplace]:has(#input-body) [data-ds-inplace-edit]"); p.waitForSelector("#input-body:focus")
+                p.keyboard().type(" [[S")
+                p.waitForSelector(".ds-combobox__popup:popover-open [role=option]")
+            })
+            add(Screen("node-link-search", landmark, enforced = true) { p ->
+                p.fill("#link-q", "s"); p.waitForSelector("#link-results .ds-list__item")
+            })
+            add(Screen("node-create-linked", landmark, enforced = true) { p ->
+                p.click("button[aria-controls=create-linked]"); p.waitForSelector("#create-linked:popover-open")
+            })
+            // The notes autosave: the text gains or loses a last word, so each width has a change to make. The formatted
+            // view comes back with the new text once the save has answered.
+            add(Screen("node-notes-saved", landmark, enforced = true) { p ->
+                p.click("[data-ds-inplace]:has(#input-body) [data-ds-inplace-edit]"); p.waitForSelector("#input-body:focus")
+                val text = p.inputValue("#input-body")
+                val next = if (text.endsWith(" Again.")) text.removeSuffix(" Again.") else "$text Again."
+                p.fill("#input-body", next); p.press("#input-body", "Tab")
+                p.waitForSelector(".ds-status [role=status] >> text=Changes saved.")
+                p.waitForSelector("#view-body:not([hidden])")
+                check(next.endsWith(" Again.") == (p.textContent("#view-body") ?: "").contains("Again.")) { "The formatted notes don't show the saved text: ${p.textContent("#view-body")}" }
+                check(p.isHidden("#input-body")) { "The notes' text box is still showing after the save" }
+            })
+            add(Screen("node-title-refused", landmark, enforced = true) { p ->
+                p.fill("input[name=title]", ""); p.press("input[name=title]", "Tab")
+                p.waitForSelector(".ds-status [role=alert] >> text=Not saved")
+            })
             add(Screen("view-inspiration", "/c/$heart/v/inspiration"))
             add(Screen("map-heart", "/c/$heart/map"))
             add(Screen("map-morkborg", "/c/$morkborg/map"))
@@ -134,7 +174,8 @@ class VisualTest {
             SmokeDb.deps.tables.list(fresh).firstOrNull()?.let { add(Screen("table", "/c/$fresh/tables/${it.id}")) }
             add(Screen("tables-empty", "/c/$heart/tables", enforced = true))
         }
-        return screens.map { screen -> dynamicTest(screen.name) { check(screen) } }
+        val only = System.getProperty("visualOnly")
+        return screens.filter { only == null || only in it.name }.map { screen -> dynamicTest(screen.name) { check(screen) } }
     }
 
     /** Sends the page's form and waits for the answer. */
@@ -156,7 +197,7 @@ class VisualTest {
                 page.evaluate("document.fonts.ready")
                 page.addScriptTag(Page.AddScriptTagOptions().setPath(AUDIT).setType("module"))
                 page.waitForFunction("() => globalThis.dsAudit")
-                val result: AuditResult = Json.mapper.readValue(page.evaluate("JSON.stringify(dsAudit.audit())") as String)
+                val result: AuditResult = Json.mapper.readValue(page.evaluate("JSON.stringify(dsAudit.audit({ allow: $ALLOW }))") as String)
                 // The screenshot shows the whole page in a window as tall as the page, so a bar that sticks to the bottom of
                 // the window (the status line, the navigation) sits under the content and hides none of it.
                 // With a menu or dialog open the window stays as it is: resizing closes a menu, and the open layer is in view.
@@ -201,6 +242,11 @@ class VisualTest {
     companion object {
         /** One width in each of the compact, medium and expanded-or-wider width classes (the design system's P7.13). */
         val WIDTHS = listOf(500, 900, 1300)
+        /** What the audit leaves alone, each with its reason: text that is not the interface's own. */
+        private const val ALLOW = """[
+            { check: "copy", selector: ".ds-inplace__view, .ds-inplace__view *", reason: "the user's own text, formatted" },
+            { check: "copy", selector: "#node-form [title]", reason: "a game's rule text, as its book words it" }
+        ]"""
         private val EXPORTS = System.getProperty("exportsDir") ?: "src/test/resources/exports"
         private val AUDIT: Path = File(System.getProperty("designSystemDir") ?: "designsystem", "audit/audit.js").toPath()
         private val REPORT = File(System.getProperty("visualReportDir") ?: "build/reports/visual").apply { deleteRecursively(); mkdirs() }

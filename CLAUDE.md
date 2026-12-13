@@ -37,6 +37,11 @@ The UI is moving to the design system in `designsystem/` (a git submodule of htt
 - A form that saves by itself carries `data-ds-autosave`, with `hx-post`, `hx-trigger="change, submit"` and `hx-swap="none"`. The design system marks the saved field and tells the status line. The server answers a save it refuses with status 422 and the reason as plain text.
 - `static/ui.js` holds Tablekeeper's own behaviour on moved pages (the campaign page's filter). `static/app.js` is for the pages that haven't moved.
 - A node's type icon on a moved page is `_type_icon.peb`. Deleting something for good asks in the design system's Confirm dialog, whose menu link leads to a page that asks the same question.
+- The node page: the title and the fields are autosave forms that post `autosave=ds`. A long text is the design system's edit in place, and `[[` in it is its completion (`node/_mentions.peb` answers with `data-ds-insert` choices). A free-text field is one line that wraps (`ds-input--line`). Links, slots, checklists and the debrief are autosave forms too.
+- `static/app.css` holds four layout classes (`tk-stack`, `tk-group`, `tk-row`, `tk-indent`), in tokens only.
+- `./gradlew smokeTest --tests 'tablekeeper.VisualTest' -PvisualOnly=node-` runs only the screens whose name holds that text.
+- The audit's exceptions are in `VisualTest.ALLOW`, each with its reason.
+- The app serves the design system pinned in `designsystem/`. A page that uses design system work not yet committed there gets 404 for the new files (the browser says a module was blocked for its MIME type): run with `./gradlew run -PdesignSystem=../designsystem` until the submodule has moved. The IntelliJ run configuration always builds with the pinned copy.
 - Don't run the app from this folder while the tests run: both builds write `build/resources`, and the app's build puts the pinned design system back under the tests.
 
 ## UI rules
