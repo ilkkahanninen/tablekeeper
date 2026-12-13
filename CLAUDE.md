@@ -30,6 +30,11 @@ The UI is moving to the design system in `designsystem/` (a git submodule of htt
 - Never work around the design system here. When a component, variant, token, icon or rule is missing or wrong, change it in the design system (try it with `-PdesignSystem=../designsystem`), log it in `designsystem/integrations/tablekeeper.md`, then move the submodule to that commit.
 - `VisualTest.kt` opens every screen at 500, 900 and 1300 px and runs the design system's audit on it. A screen is `enforced` once it has moved. Add a screen for each new page and each state that matters (errors, an open menu). The report with screenshots is `build/reports/visual/index.html`.
 - A form that is refused shows every error at once: throw `FormErrors` (field name to message) and render `_errors.peb` and `_field_error.peb`.
+- `shell.peb` gives every campaign page (one whose model has `campaign` and `module`) the campaign's navigation, Find and the Create menu. A page marks its own navigation item with a block, e.g. `{% block nav_tables %}aria-current="page"{% endblock %}`.
+- Find is the design system's command palette (Ctrl or ⌘ K). It lists the page's commands (`data-ds-command`) and asks `/c/{id}/find?links=1` for the campaign's pages, which `_find_links.peb` returns as plain links.
+- A view has one primary button: the page's own form's. Create in the header is a plain button.
+- Icons on moved pages come from `/static/ds/dist/icons.svg`. A node type's icon there is `module.dsIcon(type)`, which maps the modules' old names until the clean-up renames them.
+- Don't run the app from this folder while the tests run: both builds write `build/resources`, and the app's build puts the pinned design system back under the tests.
 
 ## UI rules
 

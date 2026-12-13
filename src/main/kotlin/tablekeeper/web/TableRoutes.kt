@@ -9,6 +9,7 @@ import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import tablekeeper.core.BadRequest
+import io.ktor.http.HttpStatusCode
 import tablekeeper.core.Campaign
 import tablekeeper.core.NotFound
 
@@ -16,16 +17,20 @@ import tablekeeper.core.NotFound
 fun Route.tableRoutes(d: Deps) = with(d) {
     fun ApplicationCall.table(c: Campaign) = tables.get(c.id, uuid("tid")) ?: throw NotFound("Table")
 
-    get {
-        val (c, m) = call.game()
+    /** The list of tables. [errors]: why the Add form was refused, by field. */
+    suspend fun ApplicationCall.tableList(errors: Map<String, String>? = null) {
+        val (c, m) = game()
         val list = tables.list(c.id)
-        call.html("tables.peb", mapOf(
+        html("tables.peb", mapOf(
             "campaign" to c, "module" to m, "tables" to list,
             "labels" to m.fillableFields().associate { it.key to it.label },
             // The game's starter tables this campaign hasn't got (by name): older campaigns, or deleted ones
             "missingSeeds" to m.tables.count { s -> list.none { it.name == s.name } },
-        ))
+            "errors" to errors,
+        ), if (errors == null) HttpStatusCode.OK else HttpStatusCode.BadRequest)
     }
+
+    get { call.tableList() }
 
     // "Add the game's tables": the module's starter tables the campaign lacks
     post("/seed") {
@@ -36,7 +41,7 @@ fun Route.tableRoutes(d: Deps) = with(d) {
 
     post {
         val (c, _) = call.game()
-        val name = call.receiveParameters()["name"]?.trim().orEmpty().ifEmpty { throw BadRequest("Name is required") }
+        val name = call.receiveParameters()["name"]?.trim().orEmpty().ifEmpty { return@post call.tableList(mapOf("name" to "Enter a name for the table")) }
         call.respondRedirect("/c/${c.id}/tables/${tables.create(c.id, name)}")
     }
 

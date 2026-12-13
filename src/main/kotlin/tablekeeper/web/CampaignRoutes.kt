@@ -73,7 +73,9 @@ fun Route.campaignRoutes(d: Deps) = with(d) {
         val (c, m) = call.game()
         val q = call.request.queryParameters["q"].orEmpty().trim()
         val choices = if (q.isEmpty()) emptyList() else nodePage.choices(c, m, q, exclude = null, limit = 12)
-        call.html("_find.peb", mapOf("campaign" to c, "module" to m, "choices" to choices))
+        // links=1: for the design system's command palette, which wants plain links (shell.peb's Find)
+        val template = if (call.request.queryParameters["links"] == "1") "_find_links.peb" else "_find.peb"
+        call.html(template, mapOf("campaign" to c, "module" to m, "choices" to choices))
     }
 
     // Campaign map (linked above the campaign page's title): places drawn by a server-side layout, so the PDF matches the screen.

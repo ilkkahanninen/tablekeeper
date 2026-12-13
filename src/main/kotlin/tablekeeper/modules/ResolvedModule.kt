@@ -194,6 +194,9 @@ class ResolvedModule(
     /** The type's icon on screen, e.g. "castle" for a landmark (an id in static/icons.svg); "circle" if none is set. */
     fun icon(typeId: String): String = types[typeId]?.icon ?: "circle"
 
+    /** [icon] as the design system names it (an id in /static/ds/dist/icons.svg), for the pages that have moved to it. */
+    fun dsIcon(typeId: String): String = icon(typeId).let { DS_ICONS[it] ?: it }
+
     fun mapDepth(typeId: String): String? = types[typeId]?.campaignMap?.depth
 
     /** Is the type's name drawn on the campaign map? (Heart's delves aren't.) */

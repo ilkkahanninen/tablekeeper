@@ -1,43 +1,69 @@
-{% extends "layout.peb" %}
+{% extends "shell.peb" %}
+
+{% block title %}{% if errors is not null %}Error: {% endif %}Campaigns | Tablekeeper{% endblock %}
 
 {% block content %}
 <h1>Campaigns</h1>
 
 {% if campaigns is not empty %}
-  <section class="overview-section table-scroll">
-    <table class="overview">
-      <thead><tr><th>Campaign</th><th>Game</th></tr></thead>
+  <div class="ds-table-scroll" role="region" aria-label="Campaigns" tabindex="0">
+    <table class="ds-table ds-table--fit">
+      <thead><tr><th scope="col">Campaign</th><th scope="col">Game</th></tr></thead>
       <tbody>
         {% for c in campaigns %}
-          <tr><td><a href="/c/{{ c.id }}">{{ c.name }}</a></td><td>{{ games[c.gameModule] | default(c.gameModule) }}</td></tr>
+          <tr><th scope="row"><a href="/c/{{ c.id }}">{{ c.name }}</a></th><td>{{ games[c.gameModule] | default(c.gameModule) }}</td></tr>
         {% endfor %}
       </tbody>
     </table>
-  </section>
+  </div>
 {% endif %}
 
-<form class="card stack" method="post" action="/campaigns">
-  <h2>New campaign</h2>
-  <label>Name <input name="name" required></label>
-  <label>Game
-    <select name="module">
-      {% for m in modules %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
-    </select>
-  </label>
-  <button>Create</button>
-</form>
+<section class="ds-page__section" aria-labelledby="new-campaign">
+  <h2 id="new-campaign">New campaign</h2>
+  <form class="ds-form" method="post" action="/campaigns" novalidate>
+    {% if refused == "create" %}{% include "_errors.peb" with {"summary": "The campaign wasn’t made"} %}{% endif %}
+    <div class="ds-field">
+      <label class="ds-field__label" for="name">Name</label>
+      {% if refused == "create" %}{% include "_field_error.peb" with {"field": "name"} %}{% endif %}
+      <input class="ds-input" id="name" name="name" autocomplete="off"{% if refused == "create" %} aria-describedby="name-error" aria-invalid="true"{% endif %}>
+    </div>
+    <div class="ds-field">
+      <label class="ds-field__label" for="module">Game</label>
+      <span class="ds-select">
+        <select id="module" name="module">
+          {% for m in modules %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
+        </select>
+        <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#selector"/></svg>
+      </span>
+    </div>
+    <div class="ds-form__actions">
+      <button type="submit" class="ds-button ds-button--primary">Create campaign</button>
+    </div>
+  </form>
+</section>
 
 {# A file from a campaign's Export, always as a new campaign #}
-<form class="card stack" method="post" action="/campaigns/import" enctype="multipart/form-data">
-  <h2>Import campaign</h2>
-  <label>File <input type="file" name="file" accept=".json,application/json" required></label>
-  <button>Import</button>
-</form>
+<section class="ds-page__section" aria-labelledby="import-campaign">
+  <h2 id="import-campaign">Import campaign</h2>
+  <form class="ds-form" method="post" action="/campaigns/import" enctype="multipart/form-data" novalidate>
+    {% if refused == "import" %}{% include "_errors.peb" with {"summary": "The campaign wasn’t imported"} %}{% endif %}
+    <div class="ds-field">
+      <label class="ds-field__label" for="file">File</label>
+      <p class="ds-field__hint" id="file-hint">A file from a campaign’s Export. It becomes a new campaign.</p>
+      {% if refused == "import" %}{% include "_field_error.peb" with {"field": "file"} %}{% endif %}
+      <input class="ds-file" id="file" type="file" name="file" accept=".json,application/json"
+             aria-describedby="file-hint{% if refused == "import" %} file-error{% endif %}"{% if refused == "import" %} aria-invalid="true"{% endif %}>
+    </div>
+    <div class="ds-form__actions">
+      <button type="submit" class="ds-button">Import campaign</button>
+    </div>
+  </form>
+</section>
 
 {# Legal notices for the games' content (also in LICENSE and README) #}
-<footer class="fine-print">
-  <p>Heart: The City Beneath is © Rowan, Rook and Decard. Tablekeeper is an unofficial fan tool, not affiliated with or endorsed by Rowan, Rook and Decard.</p>
-  <p>Tablekeeper is an independent production by Ilkka Hänninen and is not affiliated with Ockult Örtmästare Games or Stockholm Kartell. It is published under the MÖRK BORG Third Party License.</p>
-  <p>MÖRK BORG is copyright Ockult Örtmästare Games and Stockholm Kartell.</p>
+<footer class="ds-page__section">
+  <p class="ds-caption">Heart: The City Beneath is © Rowan, Rook and Decard. Tablekeeper is an unofficial fan tool, not affiliated with or endorsed by Rowan, Rook and Decard.</p>
+  <p class="ds-caption">Tablekeeper is an independent production by Ilkka Hänninen and is not affiliated with Ockult Örtmästare Games or Stockholm Kartell. It is published under the MÖRK BORG Third Party License.</p>
+  <p class="ds-caption">MÖRK BORG is copyright Ockult Örtmästare Games and Stockholm Kartell.</p>
 </footer>
 {% endblock %}

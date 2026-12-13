@@ -163,6 +163,13 @@ val MAP_ORIENTATIONS = setOf("landscape", "portrait")
 /** Built-in ways a generator's `connect` links a group (generate/), e.g. a dungeon's rooms. */
 val GEN_LAYOUTS = setOf("dungeon")
 
+/**
+ * The same icons in the design system's set (Tabler, /static/ds/dist/icons.svg), where the name differs. For the pages
+ * that have moved to the design system. It goes when the modules name the design system's icons themselves.
+ */
+val DS_ICONS = mapOf("castle" to "building-castle", "drama" to "masks-theater", "gem" to "diamond", "heart-crack" to "heart-broken",
+    "scroll-text" to "script", "door-open" to "door")
+
 /** Icons bundled in static/icons.svg (from Lucide); a type's `icon` must be one of them. */
 val ICONS = setOf("map-pin", "castle", "route", "user", "drama", "package", "gem", "sword", "heart-crack", "flag", "scroll-text", "calendar", "skull", "door-open", "ghost", "hourglass", "swords", "circle")
 

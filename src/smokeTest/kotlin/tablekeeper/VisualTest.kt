@@ -87,7 +87,9 @@ class VisualTest {
             add(Screen("account-menu", "/account", enforced = true, login = Login.LOGGED_IN) { p ->
                 p.click("button[aria-controls=user-menu]"); p.waitForSelector("#user-menu:popover-open")
             })
-            add(Screen("home", "/"))
+            add(Screen("home", "/", enforced = true))
+            add(Screen("home-error", "/", enforced = true) { p -> p.click("form[action='/campaigns'] button[type=submit]"); p.waitForLoadState(LoadState.NETWORKIDLE) })
+            add(Screen("home-import-error", "/", enforced = true) { p -> p.click("form[action='/campaigns/import'] button[type=submit]"); p.waitForLoadState(LoadState.NETWORKIDLE) })
             add(Screen("campaign-heart", "/c/$heart"))
             add(Screen("campaign-morkborg", "/c/$morkborg"))
             add(Screen("campaign-create-menu", "/c/$heart") { p -> p.click(".top-create > summary") })
@@ -99,9 +101,16 @@ class VisualTest {
             add(Screen("view-inspiration", "/c/$heart/v/inspiration"))
             add(Screen("map-heart", "/c/$heart/map"))
             add(Screen("map-morkborg", "/c/$morkborg/map"))
-            add(Screen("tables", "/c/$fresh/tables"))
+            add(Screen("tables", "/c/$fresh/tables", enforced = true))
+            add(Screen("tables-error", "/c/$fresh/tables", enforced = true) { p -> p.click("form[action$='/tables'] button[type=submit]"); p.waitForLoadState(LoadState.NETWORKIDLE) })
+            add(Screen("tables-create-menu", "/c/$fresh/tables", enforced = true) { p ->
+                p.click("button[aria-controls=create-menu]"); p.waitForSelector("#create-menu:popover-open")
+            })
+            add(Screen("tables-find", "/c/$morkborg/tables", enforced = true) { p ->
+                p.click("[data-ds-palette-open]"); p.fill("dialog.ds-palette input", "a"); p.waitForSelector("dialog.ds-palette .ds-palette__group-label >> text=Pages")
+            })
             SmokeDb.deps.tables.list(fresh).firstOrNull()?.let { add(Screen("table", "/c/$fresh/tables/${it.id}")) }
-            add(Screen("tables-empty", "/c/$heart/tables"))
+            add(Screen("tables-empty", "/c/$heart/tables", enforced = true))
         }
         return screens.map { screen -> dynamicTest(screen.name) { check(screen) } }
     }
@@ -126,6 +135,10 @@ class VisualTest {
                 page.addScriptTag(Page.AddScriptTagOptions().setPath(AUDIT).setType("module"))
                 page.waitForFunction("() => globalThis.dsAudit")
                 val result: AuditResult = Json.mapper.readValue(page.evaluate("JSON.stringify(dsAudit.audit())") as String)
+                // The screenshot shows the whole page in a window as tall as the page, so a bar that sticks to the bottom of
+                // the window (the status line, the navigation) sits under the content and hides none of it.
+                val height = (page.evaluate("document.documentElement.scrollHeight") as Number).toInt()
+                if (height > 800) page.setViewportSize(width, height)
                 page.screenshot(Page.ScreenshotOptions().setPath(REPORT.resolve("${screen.name}-$width.png").toPath()).setFullPage(true))
                 result.copy(findings = result.findings + errors.map { Finding("script", message = "an error on the page: $it") })
             }
