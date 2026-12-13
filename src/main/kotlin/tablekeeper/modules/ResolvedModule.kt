@@ -49,6 +49,9 @@ class ResolvedModule(
 
     fun label(typeId: String): String = types[typeId]?.label ?: typeId
 
+    /** [label] inside a sentence or after a verb: "landmark", "player character", but "NPC". */
+    fun labelInText(typeId: String): String = label(typeId).let { if (it.length > 1 && it[1].isUpperCase()) it else it.replaceFirstChar(Char::lowercase) }
+
     fun plural(typeId: String): String = types[typeId]?.let { it.plural ?: it.label + "s" } ?: typeId
 
     /** A node's props as form fields by name, leaving out those hidden by "x-hideIf" / "x-showIf". */

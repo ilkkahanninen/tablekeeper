@@ -1,0 +1,1 @@
+{# A node's type icon from the design system's set (variables type, code; uses module). Its name says the type and the code, e.g. "Landmark L1". #}<svg class="ds-icon" role="img" aria-label="{{ module.label(type) }} {{ code }}"><title>{{ module.label(type) }} {{ code }}</title><use href="/static/ds/dist/icons.svg#{{ module.dsIcon(type) }}"/></svg>

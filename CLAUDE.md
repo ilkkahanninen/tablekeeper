@@ -34,6 +34,9 @@ The UI is moving to the design system in `designsystem/` (a git submodule of htt
 - Find is the design system's command palette (Ctrl or ⌘ K). It lists the page's commands (`data-ds-command`) and asks `/c/{id}/find?links=1` for the campaign's pages, which `_find_links.peb` returns as plain links.
 - A view has one primary button: the page's own form's. Create in the header is a plain button.
 - Icons on moved pages come from `/static/ds/dist/icons.svg`. A node type's icon there is `module.dsIcon(type)`, which maps the modules' old names until the clean-up renames them.
+- A form that saves by itself carries `data-ds-autosave`, with `hx-post`, `hx-trigger="change, submit"` and `hx-swap="none"`. The design system marks the saved field and tells the status line. The server answers a save it refuses with status 422 and the reason as plain text.
+- `static/ui.js` holds Tablekeeper's own behaviour on moved pages (the campaign page's filter). `static/app.js` is for the pages that haven't moved.
+- A node's type icon on a moved page is `_type_icon.peb`. Deleting something for good asks in the design system's Confirm dialog, whose menu link leads to a page that asks the same question.
 - Don't run the app from this folder while the tests run: both builds write `build/resources`, and the app's build puts the pinned design system back under the tests.
 
 ## UI rules

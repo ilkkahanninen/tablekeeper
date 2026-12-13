@@ -1,5 +1,6 @@
 package tablekeeper.web
 
+import io.ktor.http.HttpStatusCode
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.server.request.receiveParameters
@@ -26,12 +27,20 @@ fun Route.campaignRoutes(d: Deps) = with(d) {
             "canPrint" to (m.campaignPacketType != null)))
     }
 
-    // Rename (the page's title autosaves, like a node's); an empty name keeps the old one
+    // Rename (the page's title autosaves, like a node's). An empty name is refused with the reason as text, which the
+    // design system's autosave shows in the status line.
     post {
         val (c, _) = call.game()
         val name = call.receiveParameters()["name"]?.trim().orEmpty()
-        if (name.isNotEmpty()) campaigns.rename(call.user, c.id, name)
-        call.html("node/_save_status.peb", mapOf("errors" to emptyList<String>()))
+        if (name.isEmpty()) return@post call.respondText("Enter a name for the campaign", status = HttpStatusCode.UnprocessableEntity)
+        campaigns.rename(call.user, c.id, name)
+        call.respondText("")
+    }
+
+    // The question the Delete dialog asks, as a page of its own: where the menu's Delete link leads without the script
+    get("/delete") {
+        val (c, m) = call.game()
+        call.html("campaign_delete.peb", mapOf("campaign" to c, "module" to m))
     }
 
     // Delete the campaign and everything in it, then back to the campaign list

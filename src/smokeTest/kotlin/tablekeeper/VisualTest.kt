@@ -90,11 +90,33 @@ class VisualTest {
             add(Screen("home", "/", enforced = true))
             add(Screen("home-error", "/", enforced = true) { p -> p.click("form[action='/campaigns'] button[type=submit]"); p.waitForLoadState(LoadState.NETWORKIDLE) })
             add(Screen("home-import-error", "/", enforced = true) { p -> p.click("form[action='/campaigns/import'] button[type=submit]"); p.waitForLoadState(LoadState.NETWORKIDLE) })
-            add(Screen("campaign-heart", "/c/$heart"))
-            add(Screen("campaign-morkborg", "/c/$morkborg"))
-            add(Screen("campaign-create-menu", "/c/$heart") { p -> p.click(".top-create > summary") })
-            add(Screen("campaign-find", "/c/$morkborg") { p ->
-                p.fill("#find-q", "a"); p.waitForSelector("#find-results > *")
+            add(Screen("campaign-heart", "/c/$heart", enforced = true))
+            add(Screen("campaign-morkborg", "/c/$morkborg", enforced = true))
+            add(Screen("campaign-create-menu", "/c/$heart", enforced = true) { p ->
+                p.click("button[aria-controls=create-menu]"); p.waitForSelector("#create-menu:popover-open")
+            })
+            add(Screen("campaign-find", "/c/$morkborg", enforced = true) { p ->
+                p.click("[data-ds-palette-open]"); p.fill("dialog.ds-palette input", "a"); p.waitForSelector("dialog.ds-palette .ds-palette__group-label >> text=Pages")
+            })
+            add(Screen("campaign-menu", "/c/$heart", enforced = true) { p ->
+                p.click("button[aria-controls=campaign-menu]"); p.waitForSelector("#campaign-menu:popover-open")
+            })
+            add(Screen("campaign-delete-dialog", "/c/$heart", enforced = true) { p ->
+                p.click("button[aria-controls=campaign-menu]"); p.click("#campaign-menu [data-ds-dialog]"); p.waitForSelector("dialog#delete-campaign[open]")
+            })
+            add(Screen("campaign-delete-page", "/c/$fresh/delete", enforced = true))
+            add(Screen("campaign-filter", "/c/$heart", enforced = true) { p ->
+                p.fill("#filter", "a"); p.waitForSelector("#filter-count:not([hidden])")
+            })
+            // The name autosaves: once saved (the name gains or loses " II", so each width has a change to make), once refused
+            add(Screen("campaign-name-saved", "/c/$fresh", enforced = true) { p ->
+                val name = p.inputValue("input[name=name]")
+                p.fill("input[name=name]", if (name.endsWith(" II")) name.removeSuffix(" II") else "$name II"); p.press("input[name=name]", "Tab")
+                p.waitForSelector(".ds-status [role=status] >> text=Name saved.")
+            })
+            add(Screen("campaign-name-refused", "/c/$fresh", enforced = true) { p ->
+                p.fill("input[name=name]", ""); p.press("input[name=name]", "Tab")
+                p.waitForSelector(".ds-status [role=alert] >> text=Not saved")
             })
             for (cid in listOf(heart, morkborg)) for (n in SmokeDb.deps.graph.listNodesWithProps(cid).distinctBy { it.type }.sortedBy { it.type })
                 add(Screen("node-${n.type}", "/c/$cid/n/${n.id}"))
@@ -137,9 +159,11 @@ class VisualTest {
                 val result: AuditResult = Json.mapper.readValue(page.evaluate("JSON.stringify(dsAudit.audit())") as String)
                 // The screenshot shows the whole page in a window as tall as the page, so a bar that sticks to the bottom of
                 // the window (the status line, the navigation) sits under the content and hides none of it.
+                // With a menu or dialog open the window stays as it is: resizing closes a menu, and the open layer is in view.
+                val layered = page.evaluate("Boolean(document.querySelector(':popover-open, dialog[open]'))") as Boolean
                 val height = (page.evaluate("document.documentElement.scrollHeight") as Number).toInt()
-                if (height > 800) page.setViewportSize(width, height)
-                page.screenshot(Page.ScreenshotOptions().setPath(REPORT.resolve("${screen.name}-$width.png").toPath()).setFullPage(true))
+                if (!layered && height > 800) page.setViewportSize(width, height)
+                page.screenshot(Page.ScreenshotOptions().setPath(REPORT.resolve("${screen.name}-$width.png").toPath()).setFullPage(!layered))
                 result.copy(findings = result.findings + errors.map { Finding("script", message = "an error on the page: $it") })
             }
             results += Shot(screen, width, result)

@@ -1,0 +1,9 @@
+{# The form that deletes the campaign: in the Delete dialog on the campaign page, and on the page the menu's link leads to. #}
+<p>Every page, table and map in it is deleted for good. This can’t be undone. Export the campaign first to keep a copy.</p>
+<form class="ds-form" method="post" action="/c/{{ campaign.id }}/delete">
+  <div class="ds-form__actions">
+    <button type="submit" class="ds-button ds-button--destructive">Delete campaign</button>
+    {% if inDialog %}<button type="button" class="ds-button" data-ds-dialog-close autofocus>Keep campaign</button>
+    {% else %}<a class="ds-button" href="/c/{{ campaign.id }}">Keep campaign</a>{% endif %}
+  </div>
+</form>
