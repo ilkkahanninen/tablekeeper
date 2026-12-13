@@ -1,40 +1,61 @@
-{% extends "layout.peb" %}
+{% extends "shell.peb" %}
 
-{% block title %}{{ table.name }} · {{ campaign.name }}{% endblock %}
-{% block crumbs %}
-  <span class="sep">/</span> <a href="/c/{{ campaign.id }}">{{ campaign.name }}</a>
-  <span class="sep">/</span> <a href="/c/{{ campaign.id }}/tables">Tables</a>
-  <span class="sep">/</span> {{ table.name }}
-{% endblock %}
+{% block title %}{{ table.name }} | {{ campaign.name }}{% endblock %}
+{% block nav_tables %}aria-current="page"{% endblock %}
 
 {% block content %}
-{# A random table: one item per line. Autosaves like node pages; only #save-status is swapped. #}
-<form class="node-form" method="post" action="/c/{{ campaign.id }}/tables/{{ table.id }}"
-      hx-post="/c/{{ campaign.id }}/tables/{{ table.id }}" hx-trigger="change, submit"
-      hx-vals='{"autosave": "1"}' hx-target="#save-status">
-  <div id="save-status" aria-live="polite"></div>
+<nav class="ds-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/c/{{ campaign.id }}">{{ campaign.name }}</a></li>
+    <li><a href="/c/{{ campaign.id }}/tables">Tables</a></li>
+  </ol>
+</nav>
 
-  <input class="title-input" name="name" value="{{ table.name }}" aria-label="Name" required>
+{# A random table: its name, one item per line, and the fields it fills. Any change saves the whole table: the design
+   system's autosave marks the field and tells the status line. With scripts off the Save button shows and posts the form. #}
+<form id="table-form" class="ds-page" method="post" action="/c/{{ campaign.id }}/tables/{{ table.id }}" data-ds-autosave data-ds-autosave-saved="Table saved." novalidate
+      hx-post="/c/{{ campaign.id }}/tables/{{ table.id }}" hx-trigger="change, submit" hx-vals='{"autosave": "ds"}' hx-swap="none">
+  <div class="ds-page__header">
+    <h1><input class="ds-input ds-input--heading" name="name" value="{{ table.name }}" aria-label="Name" autocomplete="off"></h1>
+    <div class="ds-page__actions">
+      <a class="ds-button" href="/c/{{ campaign.id }}/tables/{{ table.id }}/delete" data-ds-dialog="delete-table">Delete table</a>
+    </div>
+  </div>
 
-  <label class="check"><input type="checkbox" name="mix"{% if table.mix %} checked{% endif %}> Mix first and last words</label>
+  <div class="ds-form">
+    <div class="ds-field">
+      <label class="ds-field__label" for="items">Items</label>
+      <p class="ds-field__hint" id="items-hint">One on each line</p>
+      <textarea class="ds-input ds-input--grow" id="items" name="items" rows="8" aria-describedby="items-hint" autocomplete="off" spellcheck="false">{{ table.items }}</textarea>
+    </div>
 
-  <label class="wide">Items
-    <textarea name="items" rows="18">{{ table.items }}</textarea>
-  </label>
+    <label class="ds-choice"><input type="checkbox" name="mix"{% if table.mix %} checked{% endif %}> <span>Mix the first word of one item with the last word of another</span></label>
 
-  {% if options is not empty %}
-    <fieldset class="checklist">
-      <legend>Fields</legend>
-      {% for o in options %}
-        <label class="check"><input type="checkbox" name="fields" value="{{ o.key }}"{% if table.fields contains o.key %} checked{% endif %}> {{ o.label }}</label>
-      {% endfor %}
-    </fieldset>
-  {% endif %}
-
-  <div class="actions">
-    <button type="button" class="secondary"
-            hx-post="/c/{{ campaign.id }}/tables/{{ table.id }}/delete"
-            hx-confirm="Delete {{ table.name }}?">Delete</button>
+    {% if fieldGroups is not empty %}
+      <fieldset class="ds-fieldset">
+        <legend class="ds-fieldset__legend">Fills the fields</legend>
+        <p class="ds-field__hint">Each one gets a Random button on its page</p>
+        {# A group gap between the kinds, so each name reads with its own boxes #}
+        <div class="tk-stack">
+        {% for g in fieldGroups %}
+          <div class="tk-group" role="group" aria-labelledby="fields-{{ loop.index }}">
+            <p class="ds-caption" id="fields-{{ loop.index }}">{{ g.label }}</p>
+            <div class="ds-choices ds-choices--row">
+              {% for o in g.fields %}
+                <label class="ds-choice"><input type="checkbox" name="fields" value="{{ o.key }}"{% if table.fields contains o.key %} checked{% endif %}> <span>{{ o.label }}</span></label>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+        </div>
+      </fieldset>
+    {% endif %}
+    <button type="submit" class="ds-button ds-autosave__save">Save</button>
   </div>
 </form>
+
+<dialog class="ds-dialog" id="delete-table" aria-labelledby="delete-table-title">
+  <h2 class="ds-dialog__title" id="delete-table-title">Delete {{ table.name }}?</h2>
+  {% include "_delete_table.peb" with {"inDialog": true} %}
+</dialog>
 {% endblock %}

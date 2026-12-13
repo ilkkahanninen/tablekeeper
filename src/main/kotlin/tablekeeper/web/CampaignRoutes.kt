@@ -3,7 +3,6 @@ package tablekeeper.web
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
-import io.ktor.server.request.receiveParameters
 import io.ktor.server.response.header
 import io.ktor.server.response.respondBytes
 import io.ktor.server.response.respondRedirect
@@ -31,7 +30,12 @@ fun Route.campaignRoutes(d: Deps) = with(d) {
     // design system's autosave shows in the status line.
     post {
         val (c, _) = call.game()
-        val name = call.receiveParameters()["name"]?.trim().orEmpty()
+        val name = call.receiveForm()["name"]?.trim().orEmpty()
+        // A plain post (scripts off, the form's Save button) goes back to the page. An empty name keeps the old one there.
+        if (!call.isHtmx()) {
+            if (name.isNotEmpty()) campaigns.rename(call.user, c.id, name)
+            return@post call.respondRedirect("/c/${c.id}")
+        }
         if (name.isEmpty()) return@post call.respondText("Enter a name for the campaign", status = HttpStatusCode.UnprocessableEntity)
         campaigns.rename(call.user, c.id, name)
         call.respondText("")
@@ -52,7 +56,7 @@ fun Route.campaignRoutes(d: Deps) = with(d) {
 
     post("/nodes") {
         val (c, m) = call.game()
-        val p = call.receiveParameters()
+        val p = call.receiveForm()
         val type = m.nodeTypes.firstOrNull { it.id == p["type"] } ?: throw BadRequest("Unknown type")
         val n = graph.createNode(c.id, type.id, type.codePrefix, newTitle(c, type.id, type.label, p["title"]))
         call.respondRedirect("/c/${c.id}/n/${n.id}?new=1")   // a new node opens with its title selected
@@ -90,7 +94,10 @@ fun Route.campaignRoutes(d: Deps) = with(d) {
     // Campaign map (linked above the campaign page's title): places drawn by a server-side layout, so the PDF matches the screen.
     get("/map") {
         val (c, m) = call.game()
-        call.html("map.peb", mapOf("campaign" to c, "module" to m, "map" to MapService.view(graph.snapshot(c.id), m), "base" to "/c/${c.id}"))
+        // On screen the drawing is cut down to its places. The print keeps the whole page.
+        val kinds = m.types.keys.filter { m.mapShape(it) != null }.map { m.plural(it) }
+        call.html("map.peb", mapOf("campaign" to c, "module" to m, "map" to MapService.crop(MapService.view(graph.snapshot(c.id), m), roomy = false),
+            "base" to "/c/${c.id}", "emptyText" to "Nothing is on the map yet. ${kinds.joinToString(", ")} are drawn here once the campaign has them."))
     }
 
     // The whole campaign as a JSON file, to keep as a backup or import elsewhere (home page)

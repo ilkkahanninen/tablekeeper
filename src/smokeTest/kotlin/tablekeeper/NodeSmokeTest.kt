@@ -1,6 +1,7 @@
 package tablekeeper
 
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpStatusCode
 import java.util.UUID
 import java.util.concurrent.Executors
 import kotlin.test.Test
@@ -16,8 +17,13 @@ class NodeSmokeTest {
         assertEquals(mapOf("tier" to "Tier 2", "domains" to listOf("Occult", "Wild")), node(cid, l).props.filterKeys { it in setOf("tier", "domains") })
         assertEquals("Derelict", node(cid, l).title)   // the main form posts no title: the stored one stays
 
-        assertTrue("tier" in errors(save(cid, l, "prop.tier" to "Tier 99", "body" to "Changed")))
+        // Refused: 422 with the reason as text, which the page's status line shows. Nothing is stored.
+        val refused = post("/c/$cid/n/$l", "autosave" to "ds", "prop.tier" to "Tier 99", "body" to "Changed")
+        assertEquals(HttpStatusCode.UnprocessableEntity, refused.status)
+        assertTrue("tier" in refused.bodyAsText().lowercase())
         assertEquals("Tier 2" to "Notes", node(cid, l).let { it.props["tier"] to it.body })
+        // An emptied title is refused too, where it used to be dropped silently
+        assertEquals(HttpStatusCode.UnprocessableEntity to "Enter a title", post("/c/$cid/n/$l", "autosave" to "ds", "title" to " ", "only" to "").let { it.status to it.bodyAsText() })
 
         // The title form (only=) changes just the title; a form without notes keeps them
         save(cid, l, "title" to "Red Market", "only" to "")
@@ -35,7 +41,9 @@ class NodeSmokeTest {
         val other = create(cid, "heart.landmark", "Red Market")
         post("/c/$cid/n/$silvia/slot", "slot" to "0", "value" to "located_at:out|$other")
         assertEquals(listOf("located_at:out Red Market"), links(cid, silvia))
-        post("/c/$cid/n/$silvia/slot", "slot" to "0", "value" to "")
+        // A plain post (scripts off, the form's Save button) goes back to the page. The page's own script gets its parts.
+        assertEquals("/c/$cid/n/$silvia", post("/c/$cid/n/$silvia/slot", "slot" to "0", "value" to "").target())
+        assertTrue("id=\"linked\"" in post("/c/$cid/n/$silvia/slot", "slot" to "0", "value" to "", htmx = true).bodyAsText())
         assertEquals(emptyList(), links(cid, silvia))
 
         val session = node(cid, "core.session", "First Session").id

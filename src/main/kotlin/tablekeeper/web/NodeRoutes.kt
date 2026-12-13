@@ -3,7 +3,6 @@ package tablekeeper.web
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.Parameters
-import io.ktor.server.request.receiveParameters
 import io.ktor.server.response.header
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
@@ -29,7 +28,7 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
     post {
         val (c, m) = call.game()
         val n = call.node(c)
-        val p = call.receiveParameters()
+        val p = call.receiveForm()
         // "only": a few fields posted on their own (a session's debrief), merged over the stored props; "clear" empties them (Done)
         val posted = if (p["clear"] == "1") emptyMap() else p.asMap()
         val (props, parseErrors) = PropsForm.parse(m.propsSchema(n.type), posted, p.getAll("only")?.toSet(), n.props)
@@ -59,9 +58,8 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
             // A full form save answers with the formatted notes and long texts, swapped in out-of-band.
             p["autosave"] == "ds" && errors.isNotEmpty() ->
                 call.respondText(errors.joinToString(". ").take(200), ContentType.Text.Plain, HttpStatusCode.UnprocessableEntity)
+            // A partial save (a title, a debrief row) has no long texts to send back
             p["autosave"] == "ds" -> call.html("node/_save_status.peb", model + ("notesOob" to (p.getAll("only") == null)))
-            // A full form save also refreshes the formatted notes; a partial one (debrief) is about another page's node
-            p["autosave"] == "1" -> call.html("node/_save_status.peb", model + ("notesOob" to (p.getAll("only") == null)))
             call.isHtmx() -> call.html("node/_form.peb", model)
             else -> call.html("node.peb", model)
         }
@@ -76,7 +74,7 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
     post("/delete") {
         val (c, _) = call.game()
         // A Delete button may post no form at all; "quiet" comes from a session's debrief (removing a fallout)
-        val p = runCatching { call.receiveParameters() }.getOrDefault(Parameters.Empty)
+        val p = runCatching { call.receiveForm() }.getOrDefault(Parameters.Empty)
         graph.deleteNode(c.id, call.node(c).id)
         if (p["quiet"] == "1") call.quiet(p) else call.redirect("/c/${c.id}")
     }
@@ -93,7 +91,7 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
     post("/links") {
         val g = call.game()
         val n = call.node(g.campaign)
-        val p = call.receiveParameters()
+        val p = call.receiveForm()
         val option = g.module.requireLinkOption(n, p["rel"])
         linker.link(g.campaign.id, g.module, n, option, otherNode(g, p["other"], option))
         call.linksChanged(g, n)
@@ -103,7 +101,7 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
     post("/check") {
         val g = call.game()
         val n = call.node(g.campaign)
-        val p = call.receiveParameters()
+        val p = call.receiveForm()
         val option = g.module.checklists(n.type).map { it.second }.firstOrNull { it.key == p["rel"] }
             ?: throw BadRequest("'${p["rel"]}' is not a checklist of ${n.type}")
         val other = otherNode(g, p["other"], option, what = "Node")
@@ -116,7 +114,7 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
     post("/slot") {
         val g = call.game()
         val n = call.node(g.campaign)
-        val p = call.receiveParameters()
+        val p = call.receiveForm()
         val slot = p["slot"]?.toIntOrNull()?.let { g.module.linkSlots(n.type).getOrNull(it) }
             ?: throw BadRequest("Unknown slot for ${n.type}")
         val value = p["value"].orEmpty()
@@ -134,7 +132,7 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
         val g = call.game()
         val (c, m) = g
         val n = call.node(c)
-        val p = call.receiveParameters()
+        val p = call.receiveForm()
         val q = m.quickCreate(n.type).firstOrNull { it.key == p["choice"] }
             ?: throw BadRequest("Can't create that from ${m.label(n.type)}")
         // Check the limit before creating, so a full link type doesn't leave an unlinked node behind.
@@ -166,7 +164,7 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
     post("/unlink") {
         val g = call.game()
         val n = call.node(g.campaign)
-        val p = call.receiveParameters()
+        val p = call.receiveForm()
         val option = g.module.requireLinkOption(n, p["rel"])
         val other = otherNode(g, p["other"], option)
         linker.unlink(g.campaign.id, n, option, other)
@@ -197,9 +195,9 @@ fun Route.nodeRoutes(d: Deps) = with(d) {
     get("/map") {
         val (c, m) = call.game()
         val n = call.node(c)
-        val map = MapService.nodeView(graph.snapshot(c.id), m, n) ?: throw NotFound("Map")
+        val map = MapService.nodeView(graph.snapshot(c.id), m, n)?.let { MapService.crop(it, roomy = false) } ?: throw NotFound("Map")
         call.html("map.peb", mapOf("campaign" to c, "module" to m, "map" to map, "node" to n, "displayTitle" to m.displayTitle(n),
-            "base" to "/c/${c.id}/n/${n.id}"))
+            "base" to "/c/${c.id}/n/${n.id}", "emptyText" to "Nothing is on this map yet. What you link to ${m.displayTitle(n)} is drawn here."))
     }
 
     get("/map.pdf") {

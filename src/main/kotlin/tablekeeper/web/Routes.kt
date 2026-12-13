@@ -107,9 +107,15 @@ class Deps(
 
     /** After a link change: the node page's link parts, and an event that refreshes the Link box (limits may have changed). */
     suspend fun ApplicationCall.linksChanged(g: Game, n: Node) {
+        // A plain form post (scripts off) has no parts to swap: back to the page it came from
+        if (!isHtmx()) return respondRedirect(backTo("/c/${g.campaign.id}/n/${n.id}"))
         response.header("HX-Trigger", "links-changed")
         html("node/_links_changed.peb", nodePage.model(g.campaign, g.module, n))
     }
+
+    /** Where a plain form post goes back to: the campaign page it was sent from, or [fallback] when the browser doesn't say. */
+    fun ApplicationCall.backTo(fallback: String): String =
+        request.headers[HttpHeaders.Referrer]?.let { runCatching { java.net.URI(it).rawPath }.getOrNull() }?.takeIf { it.startsWith("/c/") } ?: fallback
 
     /**
      * Done, for a change made from another node's page (a session's debrief), so there are no page parts to swap.
@@ -140,6 +146,14 @@ const val DEBRIEF_CHANGED = "debrief-changed"
 private fun String?.toUuid(): UUID? = this?.let { runCatching { UUID.fromString(it) }.getOrNull() }
 
 /** The login page, then back to [next] (a path here) after. */
+/**
+ * A posted form. A browser's own submit sends a text area's line breaks as CR LF, and a script's request sends LF:
+ * both arrive here as LF, so a text is stored the same whichever way it was saved.
+ */
+suspend fun ApplicationCall.receiveForm(): Parameters = receiveParameters().let { posted ->
+    Parameters.build { posted.forEach { name, values -> appendAll(name, values.map { it.replace("\r\n", "\n") }) } }
+}
+
 fun loginUrl(next: String?): String =
     if (next == null || next == "/") "/login" else "/login?next=${next.encodeURLParameter()}"
 
@@ -166,7 +180,7 @@ fun Application.routes(d: Deps) = with(d) {
         get("/") { call.home() }
 
         post("/campaigns") {
-            val p = call.receiveParameters()
+            val p = call.receiveForm()
             val name = p["name"]?.trim().orEmpty().ifEmpty { return@post call.home("create", mapOf("name" to "Enter a name for the campaign")) }
             val module = modules.get(p["module"] ?: "heart")
             val c = campaigns.create(call.user, name, module.id)

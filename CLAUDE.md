@@ -25,7 +25,10 @@ Tests load the real `./modules` directory (passed as the `modulesDir` system pro
 
 The UI is moving to the design system in `designsystem/` (a git submodule of https://github.com/ilkkahanninen/designsystem, copied under `/static/ds` by the build). Its rules are in `designsystem/components/README.md` and `designsystem/principles.md`, and they come before the UI rules below where the two differ.
 
-- A page that has moved extends `shell.peb` and uses only `ds-*` components. A page that hasn't still extends `layout.peb`, which loads `static/legacy.css`. Both go when the last page has moved.
+- Every page extends `shell.peb` and uses only `ds-*` components, a game's view included (`modules/heart/views/inspiration.peb`). `layout.peb`, `static/legacy.css` and `static/app.js` have no page left and go in the clean-up.
+- Routes read a posted form with `call.receiveForm()`, which turns a browser's CR LF line breaks into LF, so a text is stored the same from a plain post and from a script's.
+- Every autosave form holds a `ds-autosave__save` submit button, with `method` and `action`: with scripts off it shows, and the route answers the plain post by going back to the page (`linksChanged`, `backTo`). An autosave posts `autosave=ds` and gets nothing back, or 422 with the reason as text.
+- The map is drawn at its own size inside `ds-scroll`, cut down to its places (`MapService.crop(map, roomy = false)`). `map/_svg.peb` is shared with the prints: the colours and sizes in its markup are the print's, and its classes take tokens on screen (`.tk-map` in `app.css`).
 - `static/app.css` only places things, in `--ds-*` tokens. No colours, fonts, text sizes or radii, and no rule that restyles a `.ds-*` class.
 - Never work around the design system here. When a component, variant, token, icon or rule is missing or wrong, change it in the design system (try it with `-PdesignSystem=../designsystem`), log it in `designsystem/integrations/tablekeeper.md`, then move the submodule to that commit.
 - `VisualTest.kt` opens every screen at 500, 900 and 1300 px and runs the design system's audit on it. A screen is `enforced` once it has moved. Add a screen for each new page and each state that matters (errors, an open menu). The report with screenshots is `build/reports/visual/index.html`.

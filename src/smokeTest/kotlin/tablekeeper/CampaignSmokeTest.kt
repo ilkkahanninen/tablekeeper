@@ -162,7 +162,12 @@ class CampaignSmokeTest {
     fun `random tables fill fields and name new nodes`() = smoke {
         val cid = campaign("heart", "Tables")
         val tid = post("/c/$cid/tables", "name" to "Names").target().substringAfter("/tables/")
-        post("/c/$cid/tables/$tid", "name" to "Names", "items" to "Silvia\nOrlo", "fields" to "core.npc:title", "autosave" to "1")
+        post("/c/$cid/tables/$tid", "name" to "Names", "items" to "Silvia\nOrlo", "fields" to "core.npc:title", "autosave" to "ds")
+        // An emptied name is refused with the reason. A plain post (scripts off) keeps the name and goes back to the page.
+        assertEquals(HttpStatusCode.UnprocessableEntity to "Enter a name for the table",
+            post("/c/$cid/tables/$tid", "name" to "", "items" to "x", "autosave" to "ds").let { it.status to it.bodyAsText() })
+        assertEquals("Silvia\nOrlo", deps.tables.get(cid, java.util.UUID.fromString(tid))!!.items)
+        assertTrue("Delete Names?" in ok("/c/$cid/tables/$tid/delete").bodyAsText())
         assertTrue(ok("/c/$cid/tables/$tid/roll").bodyAsText() in setOf("Silvia", "Orlo"))
         assertEquals("Orlo", ok("/c/$cid/tables/$tid/roll?avoid=Silvia").bodyAsText())
 

@@ -8,8 +8,9 @@
    node pages: Print (a session packet with every checklist box ticked, when the game has one), Export (the whole campaign as
    one file, a backup or to import as a copy on the home page) and Delete. #}
 <div class="ds-page__header">
-  <form data-ds-autosave data-ds-autosave-saved="Name saved." hx-post="/c/{{ campaign.id }}" hx-trigger="change, submit" hx-swap="none" novalidate>
+  <form method="post" action="/c/{{ campaign.id }}" data-ds-autosave data-ds-autosave-saved="Name saved." hx-post="/c/{{ campaign.id }}" hx-trigger="change, submit" hx-swap="none" novalidate>
     <h1><input class="ds-input ds-input--heading" name="name" value="{{ campaign.name }}" aria-label="Campaign name" autocomplete="off"></h1>
+    <button type="submit" class="ds-button ds-autosave__save">Save name</button>
   </form>
   <div class="ds-page__actions">
     <button type="button" class="ds-icon-button" aria-label="More" aria-haspopup="menu" aria-controls="campaign-menu" popovertarget="campaign-menu" data-ds-tooltip>

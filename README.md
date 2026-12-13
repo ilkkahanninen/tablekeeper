@@ -192,7 +192,7 @@ Links are written as `rel`: `<edge type>:out` (this node → the other) or `:in`
 - `hide`: inherited types not offered for creation.
 - `patchTypes`: change settings on inherited types.
 - `overviewOrder`: campaign page order.
-- `views`: extra pages with a template, `types`, `groupBy` and `links`.
+- `views`: extra pages with a template, `types`, `groupBy` and `links`. The template extends `shell.peb` and uses the design system's classes only, as every page does.
 - `fields`: field schemas shared by several types' `props` (`"@name"`), inherited from the modules a game extends and overridden by name.
 - `views` can add `print`: a template partial drawing the view in session packets (Heart's characters).
 - `tables`: starter random tables (`name`, `items`, `mix`, `fields` as `"<type>:<field>"`), added to the game's new campaigns.

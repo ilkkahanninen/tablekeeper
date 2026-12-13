@@ -16,4 +16,5 @@
 
   {% include "node/_long_text.peb" with {"key": "body", "label": "Notes", "name": "body", "value": node.body, "html": notes,
       "random": null, "append": false} %}
+  <button type="submit" class="ds-button ds-autosave__save">Save</button>
 </form>

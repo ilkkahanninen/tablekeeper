@@ -58,8 +58,11 @@ object MapService {
         return crop(draw(module, places, graph.edges, emptyMap(), emptyMap(), emptyMap(), lit))
     }
 
-    /** [map] cut down to its places and their labels (a few rooms would otherwise sit small in a page-sized drawing). */
-    private fun crop(map: MapView): MapView {
+    /**
+     * [map] cut down to its places and their labels (a few rooms would otherwise sit small in a page-sized drawing).
+     * [roomy] keeps it from being flatter than 2:1, for a page. On screen it is as tall as its places, under the heading.
+     */
+    fun crop(map: MapView, roomy: Boolean = true): MapView {
         if (map.places.isEmpty()) return map
         val pad = 40
         val left = map.places.minOf { it.x - maxOf(BODY.getValue(it.shape), labelWidth(it.code, it.title, it.shape) / 2).roundToInt() } - pad
@@ -67,7 +70,7 @@ object MapService {
         val top = map.places.minOf { it.y - BODY.getValue(it.shape).roundToInt() } - pad
         val bottom = map.places.maxOf { it.y + LABEL_BELOW.getValue(it.shape) } + pad
         // Not flatter than 2:1, so a row of rooms keeps some height around it
-        val height = maxOf(bottom - top, (right - left) / 2)
+        val height = if (roomy) maxOf(bottom - top, (right - left) / 2) else bottom - top
         return map.copy(x = left, y = (top + bottom - height) / 2, width = right - left, height = height)
     }
 

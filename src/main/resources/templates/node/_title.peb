@@ -1,7 +1,9 @@
 {# The node's title, first on its page. Its own small form, autosaving only the title ("only" names no props, so the
-   save merges nothing else). A node just created opens with the title selected (data-autoselect, ui.js), so typing
+   save merges nothing else). With scripts off its Save button shows. A node just created opens with the title selected (data-autoselect, ui.js), so typing
    replaces the name. #}
-<form id="title-form" data-ds-autosave data-ds-autosave-saved="Title saved." hx-post="/c/{{ campaign.id }}/n/{{ node.id }}" hx-trigger="change, submit"
-      hx-vals='{"autosave": "ds", "only": ""}' hx-swap="none" novalidate>
+<form id="title-form" method="post" action="/c/{{ campaign.id }}/n/{{ node.id }}" data-ds-autosave data-ds-autosave-saved="Title saved."
+      hx-post="/c/{{ campaign.id }}/n/{{ node.id }}" hx-trigger="change, submit" hx-vals='{"autosave": "ds"}' hx-swap="none" novalidate>
+  <input type="hidden" name="only" value="">
   <h1 id="node-title"><input class="ds-input ds-input--heading" name="title" value="{{ node.title }}" aria-label="Title" autocomplete="off"{% if isNew %} data-autoselect{% endif %}></h1>
+  <button type="submit" class="ds-button ds-autosave__save">Save title</button>
 </form>

@@ -14,6 +14,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.DynamicTest.dynamicTest
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestFactory
 import tablekeeper.auth.SessionUserResolver
 import tablekeeper.auth.UserResolver
@@ -23,6 +24,7 @@ import tablekeeper.web.Deps
 import java.io.File
 import java.nio.file.Path
 import java.util.UUID
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /** One thing the design system's audit found on a page (designsystem/audit/audit.js). */
@@ -71,6 +73,7 @@ class VisualTest {
         val morkborg = import("v2-morkborg.json")
         // A campaign as the app makes it, with the game's starter nodes and random tables
         val fresh = created("Fresh dungeon", "morkborg")
+        val freshHeart = created("Fresh city", "heart")
         val screens = buildList {
             add(Screen("login", "/login", enforced = true, login = Login.LOGGED_OUT))
             add(Screen("login-error", "/login", enforced = true, login = Login.LOGGED_OUT) { p ->
@@ -160,9 +163,17 @@ class VisualTest {
                 p.fill("input[name=title]", ""); p.press("input[name=title]", "Tab")
                 p.waitForSelector(".ds-status [role=alert] >> text=Not saved")
             })
-            add(Screen("view-inspiration", "/c/$heart/v/inspiration"))
-            add(Screen("map-heart", "/c/$heart/map"))
-            add(Screen("map-morkborg", "/c/$morkborg/map"))
+            add(Screen("view-inspiration", "/c/$heart/v/inspiration", enforced = true))
+            add(Screen("view-inspiration-empty", "/c/$freshHeart/v/inspiration", enforced = true))
+            // The maps: a campaign's, cut down to its places, a place with the keyboard's focus, a campaign with nothing
+            // to draw, and a node's own map (a dungeon's rooms).
+            add(Screen("map-heart", "/c/$heart/map", enforced = true))
+            add(Screen("map-morkborg", "/c/$morkborg/map", enforced = true))
+            add(Screen("map-focus", "/c/$heart/map", enforced = true) { p -> p.focus(".tk-map a"); p.waitForSelector(".tk-map a:focus") })
+            add(Screen("map-fresh", "/c/$fresh/map", enforced = true))
+            add(Screen("map-fresh-heart", "/c/$freshHeart/map", enforced = true))
+            SmokeDb.deps.graph.listNodesWithProps(morkborg).firstOrNull { SmokeDb.deps.modules.get("morkborg").nodeMap(it.type) != null }
+                ?.let { add(Screen("map-node", "/c/$morkborg/n/${it.id}/map", enforced = true)) }
             add(Screen("tables", "/c/$fresh/tables", enforced = true))
             add(Screen("tables-error", "/c/$fresh/tables", enforced = true) { p -> p.click("form[action$='/tables'] button[type=submit]"); p.waitForLoadState(LoadState.NETWORKIDLE) })
             add(Screen("tables-create-menu", "/c/$fresh/tables", enforced = true) { p ->
@@ -171,7 +182,22 @@ class VisualTest {
             add(Screen("tables-find", "/c/$morkborg/tables", enforced = true) { p ->
                 p.click("[data-ds-palette-open]"); p.fill("dialog.ds-palette input", "a"); p.waitForSelector("dialog.ds-palette .ds-palette__group-label >> text=Pages")
             })
-            SmokeDb.deps.tables.list(fresh).firstOrNull()?.let { add(Screen("table", "/c/$fresh/tables/${it.id}")) }
+            // A table's page, its Delete question as a dialog and as a page, and a name the server refuses
+            SmokeDb.deps.tables.list(fresh).firstOrNull()?.let { t ->
+                val table = "/c/$fresh/tables/${t.id}"
+                add(Screen("table", table, enforced = true))
+                add(Screen("table-delete-dialog", table, enforced = true) { p -> p.click("[data-ds-dialog=delete-table]"); p.waitForSelector("dialog#delete-table[open]") })
+                add(Screen("table-delete-page", "$table/delete", enforced = true))
+                add(Screen("table-name-refused", table, enforced = true) { p ->
+                    p.fill("input[name=name]", ""); p.press("input[name=name]", "Tab")
+                    p.waitForSelector(".ds-status [role=alert] >> text=Not saved: Enter a name for the table")
+                })
+                // A change saves, and the page says so
+                add(Screen("table-saved", table, enforced = true) { p ->
+                    p.check("input[name=mix]"); p.waitForSelector(".ds-status [role=status] >> text=Table saved.")
+                    p.uncheck("input[name=mix]"); p.waitForSelector(".ds-status [role=status] >> text=Table saved.")
+                })
+            }
             add(Screen("tables-empty", "/c/$heart/tables", enforced = true))
         }
         val only = System.getProperty("visualOnly")
@@ -214,6 +240,43 @@ class VisualTest {
     }
 
     /** A browser window [width] px wide. With [Login.LOGGED_IN], one that has signed up. */
+    /**
+     * With scripts off nothing saves by itself: each autosave form shows its Save button, and pressing it stores the
+     * change and comes back to the page. With scripts on the button is not shown.
+     */
+    @Test
+    fun `a table and a page can be saved with scripts off`() {
+        val tables = created("No scripts dungeon", "morkborg")
+        val table = SmokeDb.deps.tables.list(tables).first()
+        val cid = created("No scripts city", "heart")
+        val node = SmokeDb.deps.graph.listNodesWithProps(cid).first { it.type == "heart.landmark" }
+        val headers = mapOf(USER to VisualApp.USER_NAME)
+        browser.newContext(Browser.NewContextOptions().setViewportSize(900, 800).setJavaScriptEnabled(false).setExtraHTTPHeaders(headers)).use { context ->
+            val page = context.newPage()
+            page.navigate("${VisualApp.open}/c/$tables/tables/${table.id}")
+            assertTrue(page.isVisible("#table-form .ds-autosave__save"), "The table's Save button doesn't show with scripts off")
+            page.fill("input[name=name]", "Renamed without scripts")
+            page.click("#table-form .ds-autosave__save")
+            page.waitForLoadState(LoadState.NETWORKIDLE)
+            assertTrue(page.url().endsWith("/tables/${table.id}"), "After the save the browser is at ${page.url()}")
+            assertEquals("Renamed without scripts", SmokeDb.deps.tables.get(tables, table.id)?.name)
+            assertEquals(table.items, SmokeDb.deps.tables.get(tables, table.id)?.items, "Saving with the button changed the table's items")
+
+            page.navigate("${VisualApp.open}/c/$cid/n/${node.id}")
+            assertTrue(page.isVisible("#title-form .ds-autosave__save"), "The title's Save button doesn't show with scripts off")
+            page.fill("input[name=title]", "Titled without scripts")
+            page.click("#title-form .ds-autosave__save")
+            page.waitForLoadState(LoadState.NETWORKIDLE)
+            assertEquals("Titled without scripts", SmokeDb.deps.graph.getNode(cid, node.id)?.title)
+            assertEquals(node.props, SmokeDb.deps.graph.getNode(cid, node.id)?.props, "Saving the title alone changed the page's fields")
+        }
+        browser.newContext(Browser.NewContextOptions().setViewportSize(900, 800).setExtraHTTPHeaders(headers)).use { context ->
+            val page = context.newPage()
+            page.navigate("${VisualApp.open}/c/$tables/tables/${table.id}")
+            assertTrue(page.isHidden("#table-form .ds-autosave__save"), "The table's Save button shows though scripts are on")
+        }
+    }
+
     private fun context(login: Login, width: Int): BrowserContext {
         val options = Browser.NewContextOptions().setViewportSize(width, 800)
         if (login == Login.NONE) return browser.newContext(options.setExtraHTTPHeaders(mapOf(USER to VisualApp.USER_NAME)))

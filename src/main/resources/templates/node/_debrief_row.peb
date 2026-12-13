@@ -1,7 +1,7 @@
 {# One debrief line (variables target: the node it saves to, of: that node's name, r: DebriefRow). Saves just its own
    fields ("only"), so the rest of the node is untouched. Done empties them (e.g. a finished beat) and reloads the debrief. #}
-<form data-ds-autosave data-ds-autosave-saved="{{ of }} saved." hx-post="/c/{{ campaign.id }}/n/{{ target.id }}" hx-trigger="change, submit"
-      hx-vals='{"autosave": "ds"}' hx-swap="none" novalidate>
+<form method="post" action="/c/{{ campaign.id }}/n/{{ target.id }}" data-ds-autosave data-ds-autosave-saved="{{ of }} saved."
+      hx-post="/c/{{ campaign.id }}/n/{{ target.id }}" hx-trigger="change, submit" hx-vals='{"autosave": "ds"}' hx-swap="none" novalidate>
   {% for f in r.fields %}<input type="hidden" name="only" value="{{ f.name }}">{% endfor %}
   {% if r.label is not null %}
     <fieldset class="ds-fieldset ds-fieldset--row">
@@ -13,4 +13,5 @@
   {% else %}
     {% for f in r.fields %}{% include "node/_field.peb" with {"idPrefix": "d-" ~ target.id, "inline": true} %}{% endfor %}
   {% endif %}
+  <button type="submit" class="ds-button ds-autosave__save">Save<span class="ds-visually-hidden"> {{ of }}</span></button>
 </form>

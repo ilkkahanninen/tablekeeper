@@ -26,3 +26,19 @@
 .tk-indent { padding-inline-start: var(--ds-space-24); }
 /* In the debrief the names take one width, so the controls after them start on one line down the section. */
 #debrief .tk-row > span:first-child { flex: 0 1 14rem; }
+
+/* The map: Tablekeeper's own drawing, in the design system's colours and type. It is drawn at its own size inside a
+   ds-scroll region, so one unit is one pixel and the names are the sizes written here. The values in the drawing's
+   own markup are the print's. */
+.tk-map svg { font-family: var(--ds-font-family-sans); }
+.tk-map .map-level { stroke: var(--ds-color-border-divider); }
+.tk-map .map-level-label { fill: var(--ds-color-fg-muted); font-size: var(--ds-text-size-caption); }
+.tk-map .map-line { stroke: var(--ds-color-fg-default); }
+.tk-map .map-line--minor { stroke: var(--ds-color-fg-muted); }
+.tk-map .place-circle circle { fill: var(--ds-color-bg-canvas); stroke: var(--ds-color-accent-solid); }
+.tk-map .place-diamond polygon { fill: var(--ds-color-fg-default); }
+.tk-map .place-dot circle { fill: var(--ds-color-fg-muted); }
+.tk-map .place text { fill: var(--ds-color-fg-default); font-size: var(--ds-text-size-prose); }
+.tk-map .place-dot text { font-size: var(--ds-text-size-ui); }
+.tk-map .place .map-halo { stroke: var(--ds-color-bg-canvas); }
+.tk-map a:hover text:not(.map-halo) { fill: var(--ds-color-accent-fg); text-decoration: underline; }

@@ -14,10 +14,11 @@
           <div class="tk-row">
             <span>{% include "_type_icon.peb" with {"type": it.node.type, "code": it.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ it.node.id }}">{{ it.display }}</a></span>
             {% for s in it.slots %}
-              <form data-ds-autosave data-ds-autosave-saved="{{ s.label }} of {{ it.display }} saved." hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/slot" hx-trigger="change"
-                    hx-vals='{"quiet": "1"}' hx-swap="none">
+              <form method="post" action="/c/{{ campaign.id }}/n/{{ it.node.id }}/slot" data-ds-autosave data-ds-autosave-saved="{{ s.label }} of {{ it.display }} saved."
+                    hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/slot" hx-trigger="change, submit" hx-vals='{"quiet": "1"}' hx-swap="none">
                 <input type="hidden" name="slot" value="{{ s.index }}">
                 {% include "node/_slot_select.peb" with {"s": s, "label": true, "id": null} %}
+                <button type="submit" class="ds-button ds-autosave__save">Save<span class="ds-visually-hidden"> {{ s.label }} of {{ it.display }}</span></button>
               </form>
             {% endfor %}
             {% for r in it.rows %}{% if r.label is null %}{% include "node/_debrief_row.peb" with {"target": it.node, "of": it.display, "r": r} %}{% endif %}{% endfor %}
@@ -37,7 +38,7 @@
                 </div>
               {% endfor %}
               {% if l.createKey is not null %}
-                <form class="ds-field" data-ds-autosave data-ds-autosave-saved="Added to {{ it.display }}." hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create"
+                <form class="ds-field" method="post" action="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create" data-ds-autosave data-ds-autosave-saved="Added to {{ it.display }}." hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create"
                       hx-vals='{"quiet": "1", "refresh": "1"}' hx-swap="none">
                   <input type="hidden" name="choice" value="{{ l.createKey }}">
                   <label class="ds-field__label" for="add-{{ it.node.id }}-{{ loop.index }}">Add to {{ l.label }}</label>

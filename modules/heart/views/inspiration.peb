@@ -1,18 +1,56 @@
-{% extends "layout.peb" %}
+{% extends "shell.peb" %}
 {#
   GM inspiration: what the party's characters want from play. Heart module view over heart.pc.
-  Model: campaign, module, nodes (ViewNode: node + fields by name), groups["calling"], groups["class"]
+  Model: campaign, module, view, nodes (ViewNode: node + fields by name), groups["calling"], groups["class"]
   (ViewGroup: value, label, hint = the class text from "x-enumNotes", nodes).
+  A view is a page like any other: the shell, and the design system's classes only.
 #}
-{% block title %}Inspiration · {{ campaign.name }}{% endblock %}
-{% block crumbs %}
-  <span class="sep">/</span> <a href="/c/{{ campaign.id }}">{{ campaign.name }}</a>
-  <span class="sep">/</span> Inspiration
-{% endblock %}
+{% block title %}Inspiration | {{ campaign.name }}{% endblock %}
 
 {% block content %}
+<nav class="ds-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/c/{{ campaign.id }}">{{ campaign.name }}</a></li>
+  </ol>
+</nav>
 <h1>Inspiration</h1>
-{% if nodes is not empty %}
-{% include "heart/views/_inspiration.peb" with {"links": true} %}
+{% if nodes is empty %}
+  <p>What each character wants from play shows here, by calling and by class. Create a character to start it.</p>
+{% else %}
+  <section class="ds-page__section" aria-labelledby="callings">
+    <h2 id="callings">Callings</h2>
+    {% for g in groups["calling"] %}
+      <section class="tk-group" aria-labelledby="calling-{{ loop.index }}">
+        <h3 id="calling-{{ loop.index }}">{{ g.label }}</h3>
+        {% for c in g.nodes %}
+          <p>{% include "_type_icon.peb" with {"type": c.node.type, "code": c.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ c.node.id }}">{{ c.display }}</a></p>
+          {% if c.fields.beat1.text is not empty or c.fields.beat2.text is not empty %}
+            <ul>
+              {% if c.fields.beat1.text is not empty %}<li>{% if c.fields.beat1Type.text is not empty %}{{ c.fields.beat1Type.text }} beat: {% endif %}{{ c.fields.beat1.text }}</li>{% endif %}
+              {% if c.fields.beat2.text is not empty %}<li>{% if c.fields.beat2Type.text is not empty %}{{ c.fields.beat2Type.text }} beat: {% endif %}{{ c.fields.beat2.text }}</li>{% endif %}
+            </ul>
+          {% endif %}
+          {% for lg in c.linked %}
+            <p class="ds-caption">{{ lg.label }}</p>
+            {# A summary's parts come joined for print. On screen they are a list in a sentence. #}
+            <ul>{% for i in lg.items %}<li>{% include "_type_icon.peb" with {"type": i.type, "code": i.code} %} {{ i.title }}{% if i.summary is not empty %}: {{ i.summary | replace({" · ": ", "}) | raw }}{% endif %}</li>{% endfor %}</ul>
+          {% endfor %}
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </section>
+
+  <section class="ds-page__section" aria-labelledby="classes">
+    <h2 id="classes">Classes</h2>
+    {% for g in groups["class"] %}
+      <section class="tk-group" aria-labelledby="class-{{ loop.index }}">
+        <h3 id="class-{{ loop.index }}">{{ g.label }}</h3>
+        <p>{% for c in g.nodes %}{% include "_type_icon.peb" with {"type": c.node.type, "code": c.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ c.node.id }}">{{ c.display }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+        {% if g.hint is not null %}
+          <ul>{% for w in g.hint | split('; ') %}<li>{{ w }}</li>{% endfor %}</ul>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </section>
 {% endif %}
 {% endblock %}
