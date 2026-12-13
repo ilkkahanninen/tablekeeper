@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}Tablekeeper{% endblock %}</title>
   <link rel="stylesheet" href="/static/ds/dist/tokens.css">
-  <link rel="stylesheet" href="/static/ds/dist/accents/violet.css">
+  <link rel="stylesheet" href="/static/ds/dist/accents/green.css">
   <link rel="stylesheet" href="/static/ds/fonts/fonts.css">
   <link rel="stylesheet" href="/static/ds/dist/components.css">
   <link rel="stylesheet" href="/static/app.css">
