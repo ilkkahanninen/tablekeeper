@@ -38,35 +38,51 @@
   </div>
 {% endif %}
 
-{# One table per type; columns from the module's "overview" settings plus link slots (e.g. Location) #}
-{% for s in sections %}
+{# One table per type; columns from the module's "overview" settings plus link slots (e.g. Location). The tables share
+   one grid (the design system's P7.16): the wide ones in the main column, and the lists of a name and at most one more
+   column in a side column when the window is extra-large. The order here is the order in one column. #}
+{% macro section(s, campaign, module) %}
   <section class="ds-page__section" aria-labelledby="section-{{ s.typeId }}" data-filter-section>
-    <h2 id="section-{{ s.typeId }}">{{ s.label }}</h2>
+    <div class="ds-page__section-header">
+      <h2 id="section-{{ s.typeId }}">{{ s.label }}</h2>
+      {# Same as Create in the header, for this table's type: named from its random tables (or "New ..."), then opened #}
+      {% if s.creatable %}
+        <form method="post" action="/c/{{ campaign.id }}/nodes">
+          <input type="hidden" name="type" value="{{ s.typeId }}">
+          <button type="submit" class="ds-button">Create {{ module.labelInText(s.typeId) }}</button>
+        </form>
+      {% endif %}
+    </div>
     <div class="ds-table-scroll" role="region" aria-labelledby="section-{{ s.typeId }}" tabindex="0">
-      <table class="ds-table ds-table--fit">
+      <table class="ds-table ds-table--lead{% if s.columns is empty %} ds-table--list{% endif %}">
         <thead><tr><th scope="col">Name</th>{% for col in s.columns %}<th scope="col">{{ col.label }}</th>{% endfor %}</tr></thead>
         <tbody>
           {% for r in s.rows %}
             <tr data-filter-row{% if r.muted %} class="ds-table__row--muted"{% endif %}>
-              <th scope="row">{% include "_type_icon.peb" with {"type": r.type, "code": r.code} %} <a href="/c/{{ campaign.id }}/n/{{ r.id }}">{{ r.title }}</a></th>
+              <th scope="row">{% include "_type_icon.peb" with {"type": r.type, "code": r.code, "module": module} %} <a href="/c/{{ campaign.id }}/n/{{ r.id }}">{{ r.title }}</a></th>
               {% for cell in r.cells %}<td>{{ cell }}</td>{% endfor %}
             </tr>
             {% for ch in r.children %}
               <tr data-filter-row class="ds-table__row--child{% if ch.muted %} ds-table__row--muted{% endif %}">
-                <th scope="row" colspan="{{ (s.columns | length) + 1 }}">{% include "_type_icon.peb" with {"type": ch.type, "code": ch.code} %} <a href="/c/{{ campaign.id }}/n/{{ ch.id }}">{{ ch.title }}</a></th>
+                <th scope="row" colspan="{{ (s.columns | length) + 1 }}">{% include "_type_icon.peb" with {"type": ch.type, "code": ch.code, "module": module} %} <a href="/c/{{ campaign.id }}/n/{{ ch.id }}">{{ ch.title }}</a></th>
               </tr>
             {% endfor %}
           {% endfor %}
         </tbody>
       </table>
     </div>
-    {# Same as Create in the header, for this table's type: named from its random tables (or "New ..."), then opened #}
-    {% if s.creatable %}
-      <form method="post" action="/c/{{ campaign.id }}/nodes">
-        <input type="hidden" name="type" value="{{ s.typeId }}">
-        <button type="submit" class="ds-button">Create {{ module.labelInText(s.typeId) }}</button>
-      </form>
-    {% endif %}
   </section>
-{% endfor %}
+{% endmacro %}
+
+{% if layout.before is empty and layout.after is empty %}
+  <div class="ds-page__main">
+    {% for s in layout.main %}{{ section(s, campaign, module) }}{% endfor %}
+  </div>
+{% else %}
+  <div class="ds-page__split">
+    {% if layout.before is not empty %}<div class="ds-page__aside">{% for s in layout.before %}{{ section(s, campaign, module) }}{% endfor %}</div>{% endif %}
+    <div class="ds-page__main">{% for s in layout.main %}{{ section(s, campaign, module) }}{% endfor %}</div>
+    {% if layout.after is not empty %}<div class="ds-page__aside">{% for s in layout.after %}{{ section(s, campaign, module) }}{% endfor %}</div>{% endif %}
+  </div>
+{% endif %}
 {% endblock %}

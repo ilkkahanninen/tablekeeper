@@ -39,7 +39,7 @@ data class AuditResult(val ok: Boolean = false, val findings: List<Finding> = em
  * a form sent with a mistake in it).
  */
 class Screen(val name: String, val path: String, val enforced: Boolean = false, val login: Login = Login.NONE,
-             val prepare: (Page) -> Unit = {})
+             val widths: List<Int> = VisualTest.WIDTHS, val prepare: (Page) -> Unit = {})
 
 /** Which server a screen is on: users from a header (AUTH_MODE=none), or logins, seen logged out or logged in. */
 enum class Login { NONE, LOGGED_OUT, LOGGED_IN }
@@ -74,6 +74,9 @@ class VisualTest {
         // A campaign as the app makes it, with the game's starter nodes and random tables
         val fresh = created("Fresh dungeon", "morkborg")
         val freshHeart = created("Fresh city", "heart")
+        // A campaign the size of a real one: six to fourteen rows in each table, names of real length, a party of four.
+        // Balance and rhythm are judged on these pages, in the wide window too. One row in each table shows neither.
+        val full = import(javaClass.getResource("/visual/heart-full.json")!!.readBytes())
         val screens = buildList {
             add(Screen("login", "/login", enforced = true, login = Login.LOGGED_OUT))
             add(Screen("login-error", "/login", enforced = true, login = Login.LOGGED_OUT) { p ->
@@ -90,7 +93,7 @@ class VisualTest {
             add(Screen("account-menu", "/account", enforced = true, login = Login.LOGGED_IN) { p ->
                 p.click("button[aria-controls=user-menu]"); p.waitForSelector("#user-menu:popover-open")
             })
-            add(Screen("home", "/", enforced = true))
+            add(Screen("home", "/", enforced = true, widths = WIDE))
             add(Screen("home-error", "/", enforced = true) { p -> p.click("form[action='/campaigns'] button[type=submit]"); p.waitForLoadState(LoadState.NETWORKIDLE) })
             add(Screen("home-import-error", "/", enforced = true) { p -> p.click("form[action='/campaigns/import'] button[type=submit]"); p.waitForLoadState(LoadState.NETWORKIDLE) })
             add(Screen("campaign-heart", "/c/$heart", enforced = true))
@@ -174,7 +177,7 @@ class VisualTest {
             add(Screen("map-fresh-heart", "/c/$freshHeart/map", enforced = true))
             SmokeDb.deps.graph.listNodesWithProps(morkborg).firstOrNull { SmokeDb.deps.modules.get("morkborg").nodeMap(it.type) != null }
                 ?.let { add(Screen("map-node", "/c/$morkborg/n/${it.id}/map", enforced = true)) }
-            add(Screen("tables", "/c/$fresh/tables", enforced = true))
+            add(Screen("tables", "/c/$fresh/tables", enforced = true, widths = WIDE))
             add(Screen("tables-error", "/c/$fresh/tables", enforced = true) { p -> p.click("form[action$='/tables'] button[type=submit]"); p.waitForLoadState(LoadState.NETWORKIDLE) })
             add(Screen("tables-create-menu", "/c/$fresh/tables", enforced = true) { p ->
                 p.click("button[aria-controls=create-menu]"); p.waitForSelector("#create-menu:popover-open")
@@ -199,6 +202,10 @@ class VisualTest {
                 })
             }
             add(Screen("tables-empty", "/c/$heart/tables", enforced = true))
+            add(Screen("campaign-full", "/c/$full", enforced = true, widths = WIDE))
+            add(Screen("view-inspiration-full", "/c/$full/v/inspiration", enforced = true, widths = WIDE))
+            SmokeDb.deps.graph.listNodesWithProps(full).first { it.title == "Derelict" }
+                .let { add(Screen("node-full", "/c/$full/n/${it.id}", enforced = true, widths = WIDE)) }
         }
         val only = System.getProperty("visualOnly")
         return screens.filter { only == null || only in it.name }.map { screen -> dynamicTest(screen.name) { check(screen) } }
@@ -212,7 +219,7 @@ class VisualTest {
 
     private fun check(screen: Screen) {
         val problems = mutableListOf<String>()
-        for (width in WIDTHS) {
+        for (width in screen.widths) {
             val result = context(screen.login, width).use { context ->
                 val page = context.newPage()
                 val errors = mutableListOf<String>()
@@ -288,8 +295,10 @@ class VisualTest {
     }
 
     /** The saved export [file] as a campaign of the visual tests' user; its id. */
-    private fun import(file: String): UUID = SmokeDb.deps.let { d ->
-        d.transfer.import(d.campaigns.ensureUser(VisualApp.USER_NAME), CampaignImport.parse(File(EXPORTS, file).readBytes()))
+    private fun import(file: String): UUID = import(File(EXPORTS, file).readBytes())
+
+    private fun import(export: ByteArray): UUID = SmokeDb.deps.let { d ->
+        d.transfer.import(d.campaigns.ensureUser(VisualApp.USER_NAME), CampaignImport.parse(export))
     }
 
     /** A campaign made with the home page's form; its id. */
@@ -305,10 +314,13 @@ class VisualTest {
     companion object {
         /** One width in each of the compact, medium and expanded-or-wider width classes (the design system's P7.13). */
         val WIDTHS = listOf(500, 900, 1300)
+        /** For the pages of a full campaign: the medium, large and extra-large classes, where a page has room to be unbalanced. */
+        val WIDE = listOf(900, 1300, 1700)
         /** What the audit leaves alone, each with its reason: text that is not the interface's own. */
         private const val ALLOW = """[
             { check: "copy", selector: ".ds-inplace__view, .ds-inplace__view *", reason: "the user's own text, formatted" },
-            { check: "copy", selector: "#node-form [title]", reason: "a game's rule text, as its book words it" }
+            { check: "copy", selector: "#node-form [title]", reason: "a game's rule text, as its book words it" },
+            { check: "copy", selector: "[data-rule-text], [data-rule-text] *", reason: "a game's rule text, as its book words it" }
         ]"""
         private val EXPORTS = System.getProperty("exportsDir") ?: "src/test/resources/exports"
         private val AUDIT: Path = File(System.getProperty("designSystemDir") ?: "designsystem", "audit/audit.js").toPath()
@@ -329,12 +341,12 @@ class VisualTest {
             val total = results.sumOf { it.result.findings.size }
             val enforced = byScreen.keys.count { it.enforced }
             val byCheck = results.flatMap { it.result.findings }.groupingBy { it.check }.eachCount().toSortedMap()
-            val text = StringBuilder("Visual report: ${byScreen.size} screens at ${WIDTHS.joinToString()} px, $enforced enforced, $total findings\n")
+            val text = StringBuilder("Visual report: ${byScreen.size} screens at ${results.map { it.width }.distinct().sorted().joinToString()} px, $enforced enforced, $total findings\n")
             byCheck.forEach { (check, n) -> text.append("  $check: $n\n") }
             val page = StringBuilder("""<!doctype html><html lang="en"><meta charset="utf-8"><title>Visual report</title>
 <style>body{font:14px/1.5 system-ui,sans-serif;margin:24px;max-width:1400px}h2{margin:32px 0 4px}img{max-width:100%;border:1px solid #ccc}
 .shots{display:grid;grid-template-columns:5fr 9fr 13fr;gap:16px;align-items:start}pre{white-space:pre-wrap;font-size:12px;margin:4px 0 12px}</style>
-<h1>Visual report</h1><p>${byScreen.size} screens at ${WIDTHS.joinToString()} px. $enforced enforced. $total findings: ${byCheck.entries.joinToString { "${it.key} ${it.value}" }.html()}.</p>""")
+<h1>Visual report</h1><p>${byScreen.size} screens at ${results.map { it.width }.distinct().sorted().joinToString()} px. $enforced enforced. $total findings: ${byCheck.entries.joinToString { "${it.key} ${it.value}" }.html()}.</p>""")
             for ((screen, shots) in byScreen) {
                 val n = shots.sumOf { it.result.findings.size }
                 text.append("\n${screen.name} (${if (screen.enforced) "enforced" else "report only"}): $n findings\n")

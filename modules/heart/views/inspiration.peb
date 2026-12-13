@@ -17,40 +17,54 @@
 {% if nodes is empty %}
   <p>What each character wants from play shows here, by calling and by class. Create a character to start it.</p>
 {% else %}
+  {# Two sheets (the design system's Sheet and Terms): a row for each calling and each class, its name in a narrow
+     column and what it holds beside it. Side by side in an extra-large window. #}
+  <div class="ds-page__split ds-page__split--even">
   <section class="ds-page__section" aria-labelledby="callings">
     <h2 id="callings">Callings</h2>
+    <div class="ds-sheet">
     {% for g in groups["calling"] %}
-      <section class="tk-group" aria-labelledby="calling-{{ loop.index }}">
-        <h3 id="calling-{{ loop.index }}">{{ g.label }}</h3>
-        {% for c in g.nodes %}
-          <p>{% include "_type_icon.peb" with {"type": c.node.type, "code": c.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ c.node.id }}">{{ c.display }}</a></p>
-          {% if c.fields.beat1.text is not empty or c.fields.beat2.text is not empty %}
-            <ul>
-              {% if c.fields.beat1.text is not empty %}<li>{% if c.fields.beat1Type.text is not empty %}{{ c.fields.beat1Type.text }} beat: {% endif %}{{ c.fields.beat1.text }}</li>{% endif %}
-              {% if c.fields.beat2.text is not empty %}<li>{% if c.fields.beat2Type.text is not empty %}{{ c.fields.beat2Type.text }} beat: {% endif %}{{ c.fields.beat2.text }}</li>{% endif %}
-            </ul>
-          {% endif %}
-          {% for lg in c.linked %}
-            <p class="ds-caption">{{ lg.label }}</p>
-            {# A summary's parts come joined for print. On screen they are a list in a sentence. #}
-            <ul>{% for i in lg.items %}<li>{% include "_type_icon.peb" with {"type": i.type, "code": i.code} %} {{ i.title }}{% if i.summary is not empty %}: {{ i.summary | replace({" · ": ", "}) | raw }}{% endif %}</li>{% endfor %}</ul>
+      <section class="ds-sheet__row" aria-labelledby="calling-{{ loop.index }}">
+        <div class="ds-sheet__label"><h3 id="calling-{{ loop.index }}">{{ g.label }}</h3></div>
+        <div class="ds-sheet__body">
+          {% for c in g.nodes %}
+            <p>{% include "_type_icon.peb" with {"type": c.node.type, "code": c.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ c.node.id }}">{{ c.display }}</a></p>
+            {% if c.fields.beat1.text is not empty or c.fields.beat2.text is not empty or c.linked is not empty %}
+              <dl class="ds-terms">
+                {% if c.fields.beat1.text is not empty %}<dt>{% if c.fields.beat1Type.text is not empty %}{{ c.fields.beat1Type.text }} beat{% else %}Beat{% endif %}</dt><dd>{{ c.fields.beat1.text }}</dd>{% endif %}
+                {% if c.fields.beat2.text is not empty %}<dt>{% if c.fields.beat2Type.text is not empty %}{{ c.fields.beat2Type.text }} beat{% else %}Beat{% endif %}</dt><dd>{{ c.fields.beat2.text }}</dd>{% endif %}
+                {% for lg in c.linked %}
+                  <dt>{{ lg.label }}</dt>
+                  {# A summary's parts come joined for print. On screen they are a list in a sentence. #}
+                  <dd><ul>{% for i in lg.items %}<li>{% include "_type_icon.peb" with {"type": i.type, "code": i.code} %} {{ i.title }}{% if i.summary is not empty %}: {{ i.summary | replace({" · ": ", "}) | raw }}{% endif %}</li>{% endfor %}</ul></dd>
+                {% endfor %}
+              </dl>
+            {% endif %}
           {% endfor %}
-        {% endfor %}
+        </div>
       </section>
     {% endfor %}
+    </div>
   </section>
 
   <section class="ds-page__section" aria-labelledby="classes">
     <h2 id="classes">Classes</h2>
+    <div class="ds-sheet">
     {% for g in groups["class"] %}
-      <section class="tk-group" aria-labelledby="class-{{ loop.index }}">
-        <h3 id="class-{{ loop.index }}">{{ g.label }}</h3>
-        <p>{% for c in g.nodes %}{% include "_type_icon.peb" with {"type": c.node.type, "code": c.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ c.node.id }}">{{ c.display }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
-        {% if g.hint is not null %}
-          <ul>{% for w in g.hint | split('; ') %}<li>{{ w }}</li>{% endfor %}</ul>
-        {% endif %}
+      <section class="ds-sheet__row" aria-labelledby="class-{{ loop.index }}">
+        <div class="ds-sheet__label">
+          <h3 id="class-{{ loop.index }}">{{ g.label }}</h3>
+          {% for c in g.nodes %}<p>{% include "_type_icon.peb" with {"type": c.node.type, "code": c.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ c.node.id }}">{{ c.display }}</a></p>{% endfor %}
+        </div>
+        <div class="ds-sheet__body">
+          {% if g.hint is not null %}
+            <ul data-rule-text>{% for w in g.hint | split('; ') %}<li>{{ w }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
       </section>
     {% endfor %}
+    </div>
   </section>
+  </div>
 {% endif %}
 {% endblock %}

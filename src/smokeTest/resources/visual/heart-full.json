@@ -1,0 +1,2119 @@
+{
+ "format": "tablekeeper-campaign",
+ "version": 2,
+ "exportedAt": "2026-11-02T18:00:00+02:00",
+ "campaign": {
+  "name": "The City Beneath",
+  "module": "heart"
+ },
+ "nodes": [
+  {
+   "id": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "heart.landmark",
+   "code": "L1",
+   "title": "Derelict",
+   "body": "A dead station under the city. The **Hound** waits by [[Silvia Rust]], and the lift still runs when it is fed.",
+   "props": {
+    "tier": "Tier 1",
+    "stress": "d6",
+    "domains": [
+     "Haven",
+     "Occult"
+    ],
+    "haunts": "The Lamp Room (D6 Echo)\n\nSister Moth’s Infirmary (D8 Blood)"
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "heart.landmark",
+   "code": "L2",
+   "title": "The Drowned Arcade",
+   "body": "Shopfronts under a foot of black water. Traders pole between them on doors.",
+   "props": {
+    "tier": "Tier 1",
+    "stress": "d6",
+    "domains": [
+     "Haven",
+     "Technology"
+    ],
+    "haunts": "Coin Baths (D6 Fortune)"
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "heart.landmark",
+   "code": "L3",
+   "title": "Saint Verrin’s Reliquary",
+   "body": "A chapel that grew a second chapel inside it.",
+   "props": {
+    "tier": "Tier 2",
+    "stress": "d8",
+    "domains": [
+     "Religion",
+     "Occult"
+    ],
+    "haunts": "The Ossuary Choir (D8 Mind)"
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "heart.landmark",
+   "code": "L4",
+   "title": "Hallow Junction",
+   "body": "Seven lines meet here. Only three of them were ever built.",
+   "props": {
+    "tier": "Tier 2",
+    "stress": "d8",
+    "domains": [
+     "Technology",
+     "Warren"
+    ],
+    "haunts": ""
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "6c0a884f-b9c6-52e8-b936-6865b2bb2f7e",
+   "type": "heart.landmark",
+   "code": "L5",
+   "title": "The Bone Orchard",
+   "body": "Trees of rib and antler, pruned by someone patient.",
+   "props": {
+    "tier": "Tier 2",
+    "stress": "d8",
+    "domains": [
+     "Wild",
+     "Cursed"
+    ],
+    "haunts": "The Grafting Shed (D8 Blood)"
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "heart.landmark",
+   "code": "L6",
+   "title": "Lantern Market",
+   "body": "Open for as long as the lanterns burn. Nobody admits to lighting them.",
+   "props": {
+    "tier": "Tier 1",
+    "stress": "d6",
+    "domains": [
+     "Haven"
+    ],
+    "haunts": "Madam Ashgrove’s Stall (D6 Supplies)\n\nThe Quiet Room (D6 Mind)"
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "0cc57f9f-fa63-5d37-8043-d48006eec373",
+   "type": "heart.landmark",
+   "code": "L7",
+   "title": "The Weeping Engine",
+   "body": "It was built to pump the water out. It pumps something else in.",
+   "props": {
+    "tier": "Tier 3",
+    "stress": "d10",
+    "domains": [
+     "Technology",
+     "Cursed"
+    ],
+    "haunts": ""
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "03c9ce98-6ab2-5b4b-a925-2f9c884cdad1",
+   "type": "heart.landmark",
+   "code": "L8",
+   "title": "Threshold of the Red Door",
+   "body": "The door is painted on the wall. People go through it anyway.",
+   "props": {
+    "tier": "Tier 3",
+    "stress": "d10",
+    "domains": [
+     "Occult",
+     "Desolate"
+    ],
+    "haunts": ""
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "e7da21bf-f0eb-555a-bba6-edcb54616ad2",
+   "type": "heart.minor_location",
+   "code": "M1",
+   "title": "Signal Room",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "5c03d69e-e0e8-57ad-bb20-90e3994e3ada",
+   "type": "heart.minor_location",
+   "code": "M2",
+   "title": "The Lamp Room",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "1d1af9c0-66c2-53e4-b1bc-1674314d5ab4",
+   "type": "heart.minor_location",
+   "code": "M3",
+   "title": "Platform Nine and a Half",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "e3265076-a0cc-5f13-93b1-7609223eb983",
+   "type": "heart.minor_location",
+   "code": "M4",
+   "title": "Coin Baths",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "5c889689-6293-5633-83ef-136392cac02a",
+   "type": "heart.minor_location",
+   "code": "M5",
+   "title": "The Ossuary Choir",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "6059faba-c0d7-5e60-aeb9-b3a4a37f5a18",
+   "type": "heart.minor_location",
+   "code": "M6",
+   "title": "The Grafting Shed",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "a4546a13-0bd4-5ee8-ab1b-18154c9172cb",
+   "type": "heart.minor_location",
+   "code": "M7",
+   "title": "Madam Ashgrove’s Stall",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "71428a79-2d03-52f5-8f8d-74a2bb597976",
+   "type": "heart.delve",
+   "code": "D1",
+   "title": "The Long Stair",
+   "body": "",
+   "props": {
+    "stress": "d6",
+    "resistance": 8,
+    "events": "A rush of wind from below.\n\nA stranger asks the way and does not wait for the answer."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "c27e7fe2-d2dc-5587-bb90-a60fcf135d3f",
+   "type": "heart.delve",
+   "code": "D2",
+   "title": "Marrow Tunnels",
+   "body": "",
+   "props": {
+    "stress": "d8",
+    "resistance": 10,
+    "events": "The walls are warm.\n\nSomething is counting the party’s footsteps aloud."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "d547219d-52cb-5ee4-81e1-c7d1ba163dc3",
+   "type": "heart.delve",
+   "code": "D3",
+   "title": "The Flooded Concourse",
+   "body": "",
+   "props": {
+    "stress": "d8",
+    "resistance": 10,
+    "events": "A ticket booth, still staffed."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "9b1fc81c-2595-5125-b9e1-2c94f8f77b2c",
+   "type": "heart.delve",
+   "code": "D4",
+   "title": "Pilgrim’s Descent",
+   "body": "",
+   "props": {
+    "stress": "d10",
+    "resistance": 12,
+    "events": "Candles gutter in a wind nobody feels.\n\nA procession passes the other way, backwards."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "02f187e8-b966-510b-ba53-f98857150be0",
+   "type": "heart.delve",
+   "code": "D5",
+   "title": "The Rust Mile",
+   "body": "",
+   "props": {
+    "stress": "d10",
+    "resistance": 12,
+    "events": "Rails that hum.\n\nA handcart loaded with teeth."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "0b16d141-dbcb-5aaf-9794-843bfdea9a49",
+   "type": "heart.delve",
+   "code": "D6",
+   "title": "Briar Culvert",
+   "body": "",
+   "props": {
+    "stress": "d6",
+    "resistance": 8,
+    "events": ""
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "d4e16e2e-c01c-5681-875a-449c0f92c21e",
+   "type": "core.faction",
+   "code": "G1",
+   "title": "The Hounds",
+   "body": "Soldiers who stayed down here after the war ended.",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "99a8c780-bfdc-531d-847b-57b8e4d667bc",
+   "type": "core.faction",
+   "code": "G2",
+   "title": "Order of the Open Hand",
+   "body": "They take in the lost and expect them to stay.",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "16ad4cc5-c681-5101-9501-4f7e060f486a",
+   "type": "core.faction",
+   "code": "G3",
+   "title": "Lantern Market Traders’ Guild",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "d38e2c06-b394-50de-bc26-a8e7e3f33641",
+   "type": "core.faction",
+   "code": "G4",
+   "title": "The Listening Choir",
+   "body": "They sing to the Heart, and it has started to sing back.",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "d27baaa6-84dc-55da-ac0a-9223693658a8",
+   "type": "heart.pc",
+   "code": "PC1",
+   "title": "Thonal",
+   "body": "",
+   "props": {
+    "player": "Jori",
+    "ancestry": "Drow",
+    "calling": "Adventure",
+    "beat1": "Find the Hound of the Derelict",
+    "beat1Type": "Minor",
+    "beat2": "Eat something that was never meant to be food",
+    "beat2Type": "Major",
+    "class": "Cleaver"
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "ab8926ef-3358-52a6-8a0f-2bd609d34cdf",
+   "type": "heart.pc",
+   "code": "PC2",
+   "title": "Sister Quill",
+   "body": "",
+   "props": {
+    "player": "Aino",
+    "ancestry": "Human",
+    "calling": "Enlightenment",
+    "beat1": "Learn the true name of the Weeping Engine",
+    "beat1Type": "Minor",
+    "beat2": "Trade a memory for an answer",
+    "beat2Type": "Major",
+    "class": "Witch"
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "e34e2a64-bb2a-5965-90c5-2f80b36c216f",
+   "type": "heart.pc",
+   "code": "PC3",
+   "title": "Brannoch Vey",
+   "body": "",
+   "props": {
+    "player": "Mikko",
+    "ancestry": "Gnoll",
+    "calling": "Protector",
+    "beat1": "Get the pilgrims to Lantern Market alive",
+    "beat1Type": "Minor",
+    "beat2": "Refuse an order from the Hounds",
+    "beat2Type": "Major",
+    "class": "Hound"
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "66725e10-51c5-51c4-9ce1-4d0f4ead6145",
+   "type": "heart.pc",
+   "code": "PC4",
+   "title": "Ysolde of the Low Road",
+   "body": "",
+   "props": {
+    "player": "Sanna",
+    "ancestry": "Aelfir",
+    "calling": "Forced",
+    "beat1": "Pay off a debt to Madam Ashgrove",
+    "beat1Type": "Minor",
+    "beat2": "Burn a bridge with the Open Hand",
+    "beat2Type": "Major",
+    "class": "Junk Mage"
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "269584a4-8a28-5bc1-aaa4-3b6b93f7b7b0",
+   "type": "core.npc",
+   "code": "N1",
+   "title": "Silvia Rust",
+   "body": "",
+   "props": {
+    "voice": "Whispers",
+    "appearance": "Red coat, one glove",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "7b6d6faa-ad93-5425-a5ac-a7448b023ff7",
+   "type": "core.npc",
+   "code": "N2",
+   "title": "Orlo Vane",
+   "body": "",
+   "props": {
+    "voice": "Slow and exact",
+    "appearance": "Stationmaster’s cap",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "e8aae631-977b-5c2d-813a-9fbe80bbc091",
+   "type": "core.npc",
+   "code": "N3",
+   "title": "Madam Ashgrove",
+   "body": "",
+   "props": {
+    "voice": "Warm, then cold",
+    "appearance": "Rings on every finger",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "0005116d-ab1d-5171-b990-71557a574b66",
+   "type": "core.npc",
+   "code": "N4",
+   "title": "Brother Tallow",
+   "body": "",
+   "props": {
+    "voice": "Sing-song",
+    "appearance": "Wax-spotted robe",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "fc79bdde-ce99-5b9b-a321-e5a71fd65ef3",
+   "type": "core.npc",
+   "code": "N5",
+   "title": "Meret Ash",
+   "body": "",
+   "props": {
+    "voice": "Hoarse",
+    "appearance": "Burnt hands",
+    "dead": true
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "34341258-e5d1-57ac-b9f8-ba9707138698",
+   "type": "core.npc",
+   "code": "N6",
+   "title": "The Ticket Clerk",
+   "body": "",
+   "props": {
+    "voice": "Polite to a fault",
+    "appearance": "Never seen below the window",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "5033981f-484f-59d1-a94b-b87f47eed7d8",
+   "type": "core.npc",
+   "code": "N7",
+   "title": "Doctor Phaedra Lune",
+   "body": "",
+   "props": {
+    "voice": "Clipped",
+    "appearance": "Spectacles on a chain",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "20ddf770-59ec-5007-851a-496bb6c68fed",
+   "type": "core.npc",
+   "code": "N8",
+   "title": "Old Kessick",
+   "body": "",
+   "props": {
+    "voice": "Mumbles",
+    "appearance": "Smells of lamp oil",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "8ceb3d11-5cbe-5905-ada1-7963ae82ff6b",
+   "type": "core.npc",
+   "code": "N9",
+   "title": "Captain Ires Dannow",
+   "body": "",
+   "props": {
+    "voice": "Parade ground",
+    "appearance": "Uniform two wars old",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "f5ec6871-4b7d-5820-8e24-8a38e0c5bcaf",
+   "type": "core.npc",
+   "code": "N10",
+   "title": "Wren",
+   "body": "",
+   "props": {
+    "voice": "Barely speaks",
+    "appearance": "Too many teeth when she smiles",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "27652353-faa6-53c2-addd-c7a90c2b5ea3",
+   "type": "core.npc",
+   "code": "N11",
+   "title": "Jessamy Coil",
+   "body": "",
+   "props": {
+    "voice": "Laughs first",
+    "appearance": "Tattooed knuckles",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "a5984f31-5c28-52c7-94f5-6a2cf907a57f",
+   "type": "core.npc",
+   "code": "N12",
+   "title": "Father Ostrich",
+   "body": "",
+   "props": {
+    "voice": "Booming",
+    "appearance": "Feathered stole",
+    "dead": true
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "512b86f9-2b11-5ec3-9306-d5b500055104",
+   "type": "core.npc",
+   "code": "N13",
+   "title": "Nim the Younger",
+   "body": "",
+   "props": {
+    "voice": "Fast",
+    "appearance": "Bare feet, clean coat",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "fc4876ee-69d9-59a0-9559-bc121b85289c",
+   "type": "core.npc",
+   "code": "N14",
+   "title": "The Gardener",
+   "body": "",
+   "props": {
+    "voice": "Patient",
+    "appearance": "Pruning shears, apron",
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "4730f70f-02b1-5aef-bee9-17330c1127ed",
+   "type": "heart.adversary",
+   "code": "A1",
+   "title": "Hound of the Derelict",
+   "body": "Hunts by sound.",
+   "props": {
+    "descriptor": "Starved, many-eyed",
+    "motivation": "Feed",
+    "difficulty": "Risky",
+    "resistance": 6,
+    "protection": 1,
+    "domains": [
+     "Cursed"
+    ],
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "fd01c357-08a0-5fa2-a3ec-975ffe512140",
+   "type": "heart.adversary",
+   "code": "A2",
+   "title": "Choir of Drowned Voices",
+   "body": "",
+   "props": {
+    "descriptor": "A dozen mouths, one breath",
+    "motivation": "Be heard",
+    "difficulty": "Dangerous",
+    "resistance": 10,
+    "protection": 0,
+    "domains": [
+     "Occult",
+     "Religion"
+    ],
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "e820a3d0-457c-5fd3-9dac-5f42b22938e8",
+   "type": "heart.adversary",
+   "code": "A3",
+   "title": "Marrow Leeches",
+   "body": "",
+   "props": {
+    "descriptor": "Pale, quick, many",
+    "motivation": "Warmth",
+    "difficulty": "Standard",
+    "resistance": 4,
+    "protection": 0,
+    "domains": [
+     "Wild"
+    ],
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "f63714f0-0069-5e85-a9a1-757b14a2a799",
+   "type": "heart.adversary",
+   "code": "A4",
+   "title": "The Conductor",
+   "body": "",
+   "props": {
+    "descriptor": "Brass lungs, a punched card for a face",
+    "motivation": "Keep the timetable",
+    "difficulty": "Dangerous",
+    "resistance": 12,
+    "protection": 3,
+    "domains": [
+     "Technology"
+    ],
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "0f9da42d-1cc0-5ea0-87e9-33a9638403d9",
+   "type": "heart.adversary",
+   "code": "A5",
+   "title": "Graft-Hounds",
+   "body": "",
+   "props": {
+    "descriptor": "Stitched from the orchard’s prunings",
+    "motivation": "Guard the Gardener",
+    "difficulty": "Risky",
+    "resistance": 6,
+    "protection": 2,
+    "domains": [
+     "Wild",
+     "Cursed"
+    ],
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "186a6262-8df4-50e9-aa1c-c901c79cb692",
+   "type": "heart.adversary",
+   "code": "A6",
+   "title": "Deserter Sergeant Hale",
+   "body": "",
+   "props": {
+    "descriptor": "Tired, well armed",
+    "motivation": "Not go back",
+    "difficulty": "Standard",
+    "resistance": 5,
+    "protection": 2,
+    "domains": [
+     "Warren"
+    ],
+    "dead": true
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "9a3cf8cb-229c-5539-985e-1610ef0caf62",
+   "type": "heart.adversary",
+   "code": "A7",
+   "title": "The Thing Behind the Red Door",
+   "body": "",
+   "props": {
+    "descriptor": "Seen only as a shadow under it",
+    "motivation": "Be let in",
+    "difficulty": "Dangerous",
+    "resistance": 15,
+    "protection": 4,
+    "domains": [
+     "Occult",
+     "Desolate"
+    ],
+    "dead": false
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "f1b943cd-29a9-5756-915e-821331bc7679",
+   "type": "heart.fallout",
+   "code": "FO1",
+   "title": "Hollow cough",
+   "body": "",
+   "props": {
+    "type": "Minor",
+    "resistance": "Blood",
+    "description": "Coughs up **rust**."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "713c5d0f-45f4-5b43-9bda-fbd755504173",
+   "type": "heart.fallout",
+   "code": "FO2",
+   "title": "Bleeding",
+   "body": "",
+   "props": {
+    "type": "Minor",
+    "resistance": "Blood",
+    "description": "Mark stress to Blood at the start of each situation until it is treated."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "4437bf6b-6c33-531a-998a-7021d2ae0028",
+   "type": "heart.fallout",
+   "code": "FO3",
+   "title": "Marked by the Choir",
+   "body": "",
+   "props": {
+    "type": "Major",
+    "resistance": "Echo",
+    "description": "The drowned voices know the character’s name, and use it."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "64c4cc32-b4c8-5fae-8cc1-8f1db3a097cf",
+   "type": "heart.fallout",
+   "code": "FO4",
+   "title": "Lost the thread",
+   "body": "",
+   "props": {
+    "type": "Minor",
+    "resistance": "Mind",
+    "description": "Cannot recall the way back."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "1c2961f6-70d5-55d0-9e2b-dd551403a81f",
+   "type": "heart.fallout",
+   "code": "FO5",
+   "title": "In debt to Madam Ashgrove",
+   "body": "",
+   "props": {
+    "type": "Major",
+    "resistance": "Fortune",
+    "description": "She will call it in at the worst time."
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "2a806800-26d1-5964-a65b-a9a16fcd323d",
+   "type": "heart.fallout",
+   "code": "FO6",
+   "title": "Short rations",
+   "body": "",
+   "props": {
+    "type": "Minor",
+    "resistance": "Supplies",
+    "description": ""
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "5e146c50-37f4-5e36-b2b7-e3717b3744f7",
+   "type": "heart.equipment",
+   "code": "E1",
+   "title": "Rust Knife",
+   "body": "",
+   "props": {
+    "category": "Kill",
+    "quality": "d6",
+    "tags": [
+     "Brutal"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "975379bb-c995-5cd9-ad59-b5d621a511c5",
+   "type": "heart.equipment",
+   "code": "E2",
+   "title": "Stationmaster’s Lantern",
+   "body": "",
+   "props": {
+    "category": "Delve",
+    "quality": "d8",
+    "tags": []
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "a0d8da75-8b75-5078-9566-292b01410733",
+   "type": "heart.equipment",
+   "code": "E3",
+   "title": "Hound-issue Carbine",
+   "body": "",
+   "props": {
+    "category": "Kill",
+    "quality": "d8",
+    "tags": [
+     "Loud",
+     "Expensive"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "dc0f1844-c9fc-5dd1-b18b-22a4bbc19f19",
+   "type": "heart.equipment",
+   "code": "E4",
+   "title": "Surgeon’s Roll",
+   "body": "",
+   "props": {
+    "category": "Mend",
+    "quality": "d6",
+    "tags": []
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "f7dae559-6965-557a-9a0a-7d9edf90a9c2",
+   "type": "heart.equipment",
+   "code": "E5",
+   "title": "Climbing Irons",
+   "body": "",
+   "props": {
+    "category": "Delve",
+    "quality": "d6",
+    "tags": []
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "c0861872-1351-5294-b7f8-bbc70e67558d",
+   "type": "heart.equipment",
+   "code": "E6",
+   "title": "Bone Saw",
+   "body": "",
+   "props": {
+    "category": "Kill",
+    "quality": "d6",
+    "tags": [
+     "Brutal",
+     "Distressing"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "076f3489-e44a-5fca-b081-e122942d4607",
+   "type": "heart.equipment",
+   "code": "E7",
+   "title": "Pilgrim’s Staff",
+   "body": "",
+   "props": {
+    "category": "Delve",
+    "quality": "d4",
+    "tags": [
+     "Block"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "fcd6557c-685a-535e-a000-03303a347284",
+   "type": "heart.equipment",
+   "code": "E8",
+   "title": "Jar of Leeches",
+   "body": "",
+   "props": {
+    "category": "Mend",
+    "quality": "d4",
+    "tags": [
+     "Dangerous"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "18e97cc4-7ebc-5f76-85e7-9772c7b1f3d3",
+   "type": "heart.equipment",
+   "code": "E9",
+   "title": "Scrap Shotgun",
+   "body": "",
+   "props": {
+    "category": "Kill",
+    "quality": "d10",
+    "tags": [
+     "Double-Barreled",
+     "Loud"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "7339cd36-d064-5833-bee0-9922103b8f15",
+   "type": "heart.equipment",
+   "code": "E10",
+   "title": "Chalk and Twine",
+   "body": "",
+   "props": {
+    "category": "Miscellaneous",
+    "quality": "d4",
+    "tags": []
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "67e605be-94c7-5124-a6f4-824c115d0ee0",
+   "type": "heart.resource",
+   "code": "R1",
+   "title": "Bottled Echo",
+   "body": "",
+   "props": {
+    "die": "d6",
+    "tags": [],
+    "domains": [
+     "Occult"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "362db6de-0708-52db-863b-942bd2ae2bd0",
+   "type": "heart.resource",
+   "code": "R2",
+   "title": "Sack of Lamp Oil",
+   "body": "",
+   "props": {
+    "die": "d4",
+    "tags": [
+     "Volatile"
+    ],
+    "domains": [
+     "Haven"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "1c4a8ec1-b0a0-5581-b961-98cc6992e6cc",
+   "type": "heart.resource",
+   "code": "R3",
+   "title": "Reliquary Finger-bones",
+   "body": "",
+   "props": {
+    "die": "d8",
+    "tags": [
+     "Taboo"
+    ],
+    "domains": [
+     "Religion"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "ac79dcc6-748d-55b1-b79a-54042991b900",
+   "type": "heart.resource",
+   "code": "R4",
+   "title": "Punched Timetable Cards",
+   "body": "",
+   "props": {
+    "die": "d6",
+    "tags": [
+     "Niche"
+    ],
+    "domains": [
+     "Technology"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "78bf97ab-834a-5c63-8789-d05bf3c8240d",
+   "type": "heart.resource",
+   "code": "R5",
+   "title": "Orchard Graft",
+   "body": "",
+   "props": {
+    "die": "d8",
+    "tags": [
+     "Deteriorating"
+    ],
+    "domains": [
+     "Wild"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "f0ff399a-09e7-54a5-89bb-0534b6fb1491",
+   "type": "heart.resource",
+   "code": "R6",
+   "title": "Black Water Pearls",
+   "body": "",
+   "props": {
+    "die": "d10",
+    "tags": [
+     "Fragile"
+    ],
+    "domains": [
+     "Cursed"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "5e7da639-4ff9-5579-9b63-b757a9994df2",
+   "type": "heart.resource",
+   "code": "R7",
+   "title": "A Favour from the Guild",
+   "body": "",
+   "props": {
+    "die": "d6",
+    "tags": [],
+    "domains": [
+     "Haven"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "deb9e9cd-a1a3-52ab-8ae8-f2d91bff4b32",
+   "type": "heart.resource",
+   "code": "R8",
+   "title": "Crate of Tinned Peaches",
+   "body": "",
+   "props": {
+    "die": "d4",
+    "tags": [
+     "Awkward"
+    ],
+    "domains": [
+     "Haven"
+    ]
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "580dce76-1579-5d46-9580-7274f88f3576",
+   "type": "core.fact",
+   "code": "F1",
+   "title": "The lift still works",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "5dcefd17-226b-57ae-b85f-e358bb5ff9b1",
+   "type": "core.fact",
+   "code": "F2",
+   "title": "Silvia fed the Hound",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "33c3cbb5-8a31-5396-b1ec-2e0dd92092d1",
+   "type": "core.fact",
+   "code": "F3",
+   "title": "The Engine pumps both ways",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "ae49daaf-cdbe-5790-9079-208c3374a162",
+   "type": "core.fact",
+   "code": "F4",
+   "title": "Madam Ashgrove owns the Guild’s debts",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "5991cfaa-20f5-5253-a0f6-ae1ec7f2cb07",
+   "type": "core.fact",
+   "code": "F5",
+   "title": "Captain Dannow’s orders are forged",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "70342c94-43a1-50de-be07-8cf33911324f",
+   "type": "core.fact",
+   "code": "F6",
+   "title": "The Red Door opens for a name",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "ef6e702b-c557-52ad-886a-4d48bc46f627",
+   "type": "core.fact",
+   "code": "F7",
+   "title": "Brother Tallow was a Hound",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "ec9648d6-b46b-5139-980f-0aef644073d3",
+   "type": "core.fact",
+   "code": "F8",
+   "title": "Three of the seven lines are real",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "e1b6be3c-bbd1-5e0b-94db-b134c4184899",
+   "type": "core.fact",
+   "code": "F9",
+   "title": "The Gardener is not alone in the orchard",
+   "body": "",
+   "props": {},
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "5cd50ae0-0440-5639-aabb-2e65ab549a9b",
+   "type": "core.session",
+   "code": "S1",
+   "title": "Down the Long Stair",
+   "body": "",
+   "props": {
+    "date": "2026-09-08",
+    "recap": "They met [[Silvia Rust]] and heard the Hound.",
+    "number": 1
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "91d08209-8777-5aa2-8488-1e5a22bd9292",
+   "type": "core.session",
+   "code": "S2",
+   "title": "The Drowned Arcade",
+   "body": "",
+   "props": {
+    "date": "2026-09-22",
+    "recap": "A deal with the Guild, and a debt.",
+    "number": 2
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "95c61d77-328b-5d09-a74e-0e9f1073d170",
+   "type": "core.session",
+   "code": "S3",
+   "title": "Saint Verrin’s Bones",
+   "body": "",
+   "props": {
+    "date": "2026-10-06",
+    "recap": "",
+    "number": 3
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "7be9e8e8-5703-58bc-af8d-dd446cec919e",
+   "type": "core.session",
+   "code": "S4",
+   "title": "Timetables",
+   "body": "",
+   "props": {
+    "date": "2026-10-20",
+    "recap": "",
+    "number": 4
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "041df214-3728-5a83-bbe3-d8e4f9e4fbe2",
+   "type": "core.session",
+   "code": "S5",
+   "title": "What the Gardener Grows",
+   "body": "",
+   "props": {
+    "date": "2026-11-03",
+    "recap": "",
+    "number": 5
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  },
+  {
+   "id": "ae3aa285-cf5a-5907-b2b8-f456b974a3e1",
+   "type": "core.session",
+   "code": "S6",
+   "title": "The Red Door",
+   "body": "",
+   "props": {
+    "date": "2026-11-17",
+    "recap": "",
+    "number": 6
+   },
+   "tags": [],
+   "visibility": "gm",
+   "createdAt": "2026-11-02T18:00:00+02:00",
+   "updatedAt": "2026-11-02T18:00:00+02:00"
+  }
+ ],
+ "edges": [
+  {
+   "from": "e7da21bf-f0eb-555a-bba6-edcb54616ad2",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "part_of",
+   "props": {}
+  },
+  {
+   "from": "5c03d69e-e0e8-57ad-bb20-90e3994e3ada",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "part_of",
+   "props": {}
+  },
+  {
+   "from": "1d1af9c0-66c2-53e4-b1bc-1674314d5ab4",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "part_of",
+   "props": {}
+  },
+  {
+   "from": "e3265076-a0cc-5f13-93b1-7609223eb983",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "part_of",
+   "props": {}
+  },
+  {
+   "from": "5c889689-6293-5633-83ef-136392cac02a",
+   "to": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "part_of",
+   "props": {}
+  },
+  {
+   "from": "6059faba-c0d7-5e60-aeb9-b3a4a37f5a18",
+   "to": "6c0a884f-b9c6-52e8-b936-6865b2bb2f7e",
+   "type": "part_of",
+   "props": {}
+  },
+  {
+   "from": "a4546a13-0bd4-5ee8-ab1b-18154c9172cb",
+   "to": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "part_of",
+   "props": {}
+  },
+  {
+   "from": "71428a79-2d03-52f5-8f8d-74a2bb597976",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "71428a79-2d03-52f5-8f8d-74a2bb597976",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "c27e7fe2-d2dc-5587-bb90-a60fcf135d3f",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "c27e7fe2-d2dc-5587-bb90-a60fcf135d3f",
+   "to": "6c0a884f-b9c6-52e8-b936-6865b2bb2f7e",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "d547219d-52cb-5ee4-81e1-c7d1ba163dc3",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "d547219d-52cb-5ee4-81e1-c7d1ba163dc3",
+   "to": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "9b1fc81c-2595-5125-b9e1-2c94f8f77b2c",
+   "to": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "9b1fc81c-2595-5125-b9e1-2c94f8f77b2c",
+   "to": "03c9ce98-6ab2-5b4b-a925-2f9c884cdad1",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "02f187e8-b966-510b-ba53-f98857150be0",
+   "to": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "02f187e8-b966-510b-ba53-f98857150be0",
+   "to": "0cc57f9f-fa63-5d37-8043-d48006eec373",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "0b16d141-dbcb-5aaf-9794-843bfdea9a49",
+   "to": "6c0a884f-b9c6-52e8-b936-6865b2bb2f7e",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "0b16d141-dbcb-5aaf-9794-843bfdea9a49",
+   "to": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "connects",
+   "props": {}
+  },
+  {
+   "from": "d27baaa6-84dc-55da-ac0a-9223693658a8",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "ab8926ef-3358-52a6-8a0f-2bd609d34cdf",
+   "to": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "e34e2a64-bb2a-5965-90c5-2f80b36c216f",
+   "to": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "66725e10-51c5-51c4-9ce1-4d0f4ead6145",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "e34e2a64-bb2a-5965-90c5-2f80b36c216f",
+   "to": "d4e16e2e-c01c-5681-875a-449c0f92c21e",
+   "type": "member_of",
+   "props": {}
+  },
+  {
+   "from": "269584a4-8a28-5bc1-aaa4-3b6b93f7b7b0",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "7b6d6faa-ad93-5425-a5ac-a7448b023ff7",
+   "to": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "e8aae631-977b-5c2d-813a-9fbe80bbc091",
+   "to": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "0005116d-ab1d-5171-b990-71557a574b66",
+   "to": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "fc79bdde-ce99-5b9b-a321-e5a71fd65ef3",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "34341258-e5d1-57ac-b9f8-ba9707138698",
+   "to": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "5033981f-484f-59d1-a94b-b87f47eed7d8",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "20ddf770-59ec-5007-851a-496bb6c68fed",
+   "to": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "8ceb3d11-5cbe-5905-ada1-7963ae82ff6b",
+   "to": "0cc57f9f-fa63-5d37-8043-d48006eec373",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "f5ec6871-4b7d-5820-8e24-8a38e0c5bcaf",
+   "to": "6c0a884f-b9c6-52e8-b936-6865b2bb2f7e",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "27652353-faa6-53c2-addd-c7a90c2b5ea3",
+   "to": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "a5984f31-5c28-52c7-94f5-6a2cf907a57f",
+   "to": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "512b86f9-2b11-5ec3-9306-d5b500055104",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "fc4876ee-69d9-59a0-9559-bc121b85289c",
+   "to": "6c0a884f-b9c6-52e8-b936-6865b2bb2f7e",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "269584a4-8a28-5bc1-aaa4-3b6b93f7b7b0",
+   "to": "d4e16e2e-c01c-5681-875a-449c0f92c21e",
+   "type": "member_of",
+   "props": {}
+  },
+  {
+   "from": "8ceb3d11-5cbe-5905-ada1-7963ae82ff6b",
+   "to": "d4e16e2e-c01c-5681-875a-449c0f92c21e",
+   "type": "member_of",
+   "props": {}
+  },
+  {
+   "from": "0005116d-ab1d-5171-b990-71557a574b66",
+   "to": "99a8c780-bfdc-531d-847b-57b8e4d667bc",
+   "type": "member_of",
+   "props": {}
+  },
+  {
+   "from": "e8aae631-977b-5c2d-813a-9fbe80bbc091",
+   "to": "16ad4cc5-c681-5101-9501-4f7e060f486a",
+   "type": "member_of",
+   "props": {}
+  },
+  {
+   "from": "27652353-faa6-53c2-addd-c7a90c2b5ea3",
+   "to": "16ad4cc5-c681-5101-9501-4f7e060f486a",
+   "type": "member_of",
+   "props": {}
+  },
+  {
+   "from": "a5984f31-5c28-52c7-94f5-6a2cf907a57f",
+   "to": "d38e2c06-b394-50de-bc26-a8e7e3f33641",
+   "type": "member_of",
+   "props": {}
+  },
+  {
+   "from": "4730f70f-02b1-5aef-bee9-17330c1127ed",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "fd01c357-08a0-5fa2-a3ec-975ffe512140",
+   "to": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "e820a3d0-457c-5fd3-9dac-5f42b22938e8",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "f63714f0-0069-5e85-a9a1-757b14a2a799",
+   "to": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "0f9da42d-1cc0-5ea0-87e9-33a9638403d9",
+   "to": "6c0a884f-b9c6-52e8-b936-6865b2bb2f7e",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "186a6262-8df4-50e9-aa1c-c901c79cb692",
+   "to": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "9a3cf8cb-229c-5539-985e-1610ef0caf62",
+   "to": "03c9ce98-6ab2-5b4b-a925-2f9c884cdad1",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "d27baaa6-84dc-55da-ac0a-9223693658a8",
+   "to": "f1b943cd-29a9-5756-915e-821331bc7679",
+   "type": "suffers",
+   "props": {}
+  },
+  {
+   "from": "d27baaa6-84dc-55da-ac0a-9223693658a8",
+   "to": "4437bf6b-6c33-531a-998a-7021d2ae0028",
+   "type": "suffers",
+   "props": {}
+  },
+  {
+   "from": "ab8926ef-3358-52a6-8a0f-2bd609d34cdf",
+   "to": "64c4cc32-b4c8-5fae-8cc1-8f1db3a097cf",
+   "type": "suffers",
+   "props": {}
+  },
+  {
+   "from": "e34e2a64-bb2a-5965-90c5-2f80b36c216f",
+   "to": "713c5d0f-45f4-5b43-9bda-fbd755504173",
+   "type": "suffers",
+   "props": {}
+  },
+  {
+   "from": "66725e10-51c5-51c4-9ce1-4d0f4ead6145",
+   "to": "1c2961f6-70d5-55d0-9e2b-dd551403a81f",
+   "type": "suffers",
+   "props": {}
+  },
+  {
+   "from": "66725e10-51c5-51c4-9ce1-4d0f4ead6145",
+   "to": "2a806800-26d1-5964-a65b-a9a16fcd323d",
+   "type": "suffers",
+   "props": {}
+  },
+  {
+   "from": "d27baaa6-84dc-55da-ac0a-9223693658a8",
+   "to": "5e146c50-37f4-5e36-b2b7-e3717b3744f7",
+   "type": "carries",
+   "props": {}
+  },
+  {
+   "from": "7b6d6faa-ad93-5425-a5ac-a7448b023ff7",
+   "to": "975379bb-c995-5cd9-ad59-b5d621a511c5",
+   "type": "carries",
+   "props": {}
+  },
+  {
+   "from": "e34e2a64-bb2a-5965-90c5-2f80b36c216f",
+   "to": "a0d8da75-8b75-5078-9566-292b01410733",
+   "type": "carries",
+   "props": {}
+  },
+  {
+   "from": "5033981f-484f-59d1-a94b-b87f47eed7d8",
+   "to": "dc0f1844-c9fc-5dd1-b18b-22a4bbc19f19",
+   "type": "carries",
+   "props": {}
+  },
+  {
+   "from": "ab8926ef-3358-52a6-8a0f-2bd609d34cdf",
+   "to": "f7dae559-6965-557a-9a0a-7d9edf90a9c2",
+   "type": "carries",
+   "props": {}
+  },
+  {
+   "from": "fc4876ee-69d9-59a0-9559-bc121b85289c",
+   "to": "c0861872-1351-5294-b7f8-bbc70e67558d",
+   "type": "carries",
+   "props": {}
+  },
+  {
+   "from": "076f3489-e44a-5fca-b081-e122942d4607",
+   "to": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "fcd6557c-685a-535e-a000-03303a347284",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "18e97cc4-7ebc-5f76-85e7-9772c7b1f3d3",
+   "to": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "7339cd36-d064-5833-bee0-9922103b8f15",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "67e605be-94c7-5124-a6f4-824c115d0ee0",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "362db6de-0708-52db-863b-942bd2ae2bd0",
+   "to": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "1c4a8ec1-b0a0-5581-b961-98cc6992e6cc",
+   "to": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "ac79dcc6-748d-55b1-b79a-54042991b900",
+   "to": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "78bf97ab-834a-5c63-8789-d05bf3c8240d",
+   "to": "6c0a884f-b9c6-52e8-b936-6865b2bb2f7e",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "f0ff399a-09e7-54a5-89bb-0534b6fb1491",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "5e7da639-4ff9-5579-9b63-b757a9994df2",
+   "to": "aedab57b-3e41-520a-b153-83ca4852d2a0",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "deb9e9cd-a1a3-52ab-8ae8-f2d91bff4b32",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "located_at",
+   "props": {}
+  },
+  {
+   "from": "580dce76-1579-5d46-9580-7274f88f3576",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "about",
+   "props": {}
+  },
+  {
+   "from": "5dcefd17-226b-57ae-b85f-e358bb5ff9b1",
+   "to": "269584a4-8a28-5bc1-aaa4-3b6b93f7b7b0",
+   "type": "about",
+   "props": {}
+  },
+  {
+   "from": "33c3cbb5-8a31-5396-b1ec-2e0dd92092d1",
+   "to": "0cc57f9f-fa63-5d37-8043-d48006eec373",
+   "type": "about",
+   "props": {}
+  },
+  {
+   "from": "ae49daaf-cdbe-5790-9079-208c3374a162",
+   "to": "e8aae631-977b-5c2d-813a-9fbe80bbc091",
+   "type": "about",
+   "props": {}
+  },
+  {
+   "from": "5991cfaa-20f5-5253-a0f6-ae1ec7f2cb07",
+   "to": "8ceb3d11-5cbe-5905-ada1-7963ae82ff6b",
+   "type": "about",
+   "props": {}
+  },
+  {
+   "from": "70342c94-43a1-50de-be07-8cf33911324f",
+   "to": "03c9ce98-6ab2-5b4b-a925-2f9c884cdad1",
+   "type": "about",
+   "props": {}
+  },
+  {
+   "from": "ef6e702b-c557-52ad-886a-4d48bc46f627",
+   "to": "0005116d-ab1d-5171-b990-71557a574b66",
+   "type": "about",
+   "props": {}
+  },
+  {
+   "from": "ec9648d6-b46b-5139-980f-0aef644073d3",
+   "to": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "about",
+   "props": {}
+  },
+  {
+   "from": "e1b6be3c-bbd1-5e0b-94db-b134c4184899",
+   "to": "fc4876ee-69d9-59a0-9559-bc121b85289c",
+   "type": "about",
+   "props": {}
+  },
+  {
+   "from": "5cd50ae0-0440-5639-aabb-2e65ab549a9b",
+   "to": "3004bb7f-9d12-5a13-8eb1-fcb184d935ee",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "5cd50ae0-0440-5639-aabb-2e65ab549a9b",
+   "to": "269584a4-8a28-5bc1-aaa4-3b6b93f7b7b0",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "5cd50ae0-0440-5639-aabb-2e65ab549a9b",
+   "to": "d27baaa6-84dc-55da-ac0a-9223693658a8",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "5cd50ae0-0440-5639-aabb-2e65ab549a9b",
+   "to": "ab8926ef-3358-52a6-8a0f-2bd609d34cdf",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "91d08209-8777-5aa2-8488-1e5a22bd9292",
+   "to": "246edf8a-3ff4-59f6-9d9d-6f96ca07fac3",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "91d08209-8777-5aa2-8488-1e5a22bd9292",
+   "to": "512b86f9-2b11-5ec3-9306-d5b500055104",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "91d08209-8777-5aa2-8488-1e5a22bd9292",
+   "to": "66725e10-51c5-51c4-9ce1-4d0f4ead6145",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "95c61d77-328b-5d09-a74e-0e9f1073d170",
+   "to": "7a3487fc-7eff-5306-947c-f4bad7071ac0",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "95c61d77-328b-5d09-a74e-0e9f1073d170",
+   "to": "0005116d-ab1d-5171-b990-71557a574b66",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "95c61d77-328b-5d09-a74e-0e9f1073d170",
+   "to": "fd01c357-08a0-5fa2-a3ec-975ffe512140",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "7be9e8e8-5703-58bc-af8d-dd446cec919e",
+   "to": "a3f81cbe-62f1-5a6b-9468-3e678e6547dd",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "7be9e8e8-5703-58bc-af8d-dd446cec919e",
+   "to": "f63714f0-0069-5e85-a9a1-757b14a2a799",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "7be9e8e8-5703-58bc-af8d-dd446cec919e",
+   "to": "7b6d6faa-ad93-5425-a5ac-a7448b023ff7",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "041df214-3728-5a83-bbe3-d8e4f9e4fbe2",
+   "to": "6c0a884f-b9c6-52e8-b936-6865b2bb2f7e",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "041df214-3728-5a83-bbe3-d8e4f9e4fbe2",
+   "to": "fc4876ee-69d9-59a0-9559-bc121b85289c",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "041df214-3728-5a83-bbe3-d8e4f9e4fbe2",
+   "to": "0f9da42d-1cc0-5ea0-87e9-33a9638403d9",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "ae3aa285-cf5a-5907-b2b8-f456b974a3e1",
+   "to": "03c9ce98-6ab2-5b4b-a925-2f9c884cdad1",
+   "type": "features",
+   "props": {}
+  },
+  {
+   "from": "ae3aa285-cf5a-5907-b2b8-f456b974a3e1",
+   "to": "9a3cf8cb-229c-5539-985e-1610ef0caf62",
+   "type": "features",
+   "props": {}
+  }
+ ],
+ "randomTables": [
+  {
+   "name": "Names",
+   "items": "Silvia Rust\nOrlo Vane\nMeret Ash\nJessamy Coil\nIres Dannow",
+   "mix": true,
+   "fields": [
+    "core.npc:title",
+    "heart.adversary:title"
+   ]
+  }
+ ]
+}

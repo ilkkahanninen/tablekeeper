@@ -31,6 +31,20 @@ class OverviewTest {
     }
 
     @Test
+    fun `short lists go beside the wide tables, in the order of the page`() {
+        fun section(id: String, columns: Int) = OverviewSection(id, id, List(columns) { PropColumn("p$it", "P$it") }, emptyList())
+        val sessions = section("sessions", 1); val landmarks = section("landmarks", 3); val factions = section("factions", 0)
+        val npcs = section("npcs", 4); val facts = section("facts", 0)
+        val layout = Overview.layout(listOf(sessions, landmarks, factions, npcs, facts))
+        assertEquals(listOf(sessions), layout.before)
+        assertEquals(listOf(landmarks, npcs), layout.main)
+        assertEquals(listOf(factions, facts), layout.after)
+        // Nothing to put beside: one column
+        assertEquals(OverviewLayout(emptyList(), listOf(landmarks, npcs), emptyList()), Overview.layout(listOf(landmarks, npcs)))
+        assertEquals(OverviewLayout(emptyList(), listOf(sessions, facts), emptyList()), Overview.layout(listOf(sessions, facts)))
+    }
+
+    @Test
     fun `sessions are listed by date, undated last`() {
         data class S(val title: String, val date: String?)
         val sessions = listOf(S("Session 3", "2026-11-20"), S("Prep", null), S("Session 1", "2026-10-30"), S("Session 2", "2026-11-06"))

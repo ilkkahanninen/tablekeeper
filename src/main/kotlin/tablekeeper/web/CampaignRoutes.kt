@@ -22,7 +22,8 @@ import java.time.LocalDate
 fun Route.campaignRoutes(d: Deps) = with(d) {
     get {
         val (c, m) = call.game()
-        call.html("campaign.peb", mapOf("campaign" to c, "module" to m, "sections" to Overview.sections(m, graph.snapshot(c.id)),
+        val sections = Overview.sections(m, graph.snapshot(c.id))
+        call.html("campaign.peb", mapOf("campaign" to c, "module" to m, "sections" to sections, "layout" to Overview.layout(sections),
             "canPrint" to (m.campaignPacketType != null)))
     }
 

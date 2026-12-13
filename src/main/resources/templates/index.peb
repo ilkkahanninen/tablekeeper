@@ -5,9 +5,13 @@
 {% block content %}
 <h1>Campaigns</h1>
 
+{# With campaigns to show, the list is the page and the two forms are a side column in an extra-large window (the design
+   system's P7.16). Without any, the forms are the page. #}
 {% if campaigns is not empty %}
+<div class="ds-page__split">
+<div class="ds-page__main">
   <div class="ds-table-scroll" role="region" aria-label="Campaigns" tabindex="0">
-    <table class="ds-table ds-table--fit">
+    <table class="ds-table ds-table--lead">
       <thead><tr><th scope="col">Campaign</th><th scope="col">Game</th></tr></thead>
       <tbody>
         {% for c in campaigns %}
@@ -16,6 +20,8 @@
       </tbody>
     </table>
   </div>
+</div>
+<div class="ds-page__aside">
 {% endif %}
 
 <section class="ds-page__section" aria-labelledby="new-campaign">
@@ -59,6 +65,11 @@
     </div>
   </form>
 </section>
+
+{% if campaigns is not empty %}
+</div>
+</div>
+{% endif %}
 
 {# Legal notices for the games' content (also in LICENSE and README) #}
 <footer class="ds-page__section">
