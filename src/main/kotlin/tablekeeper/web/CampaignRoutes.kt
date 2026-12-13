@@ -81,14 +81,12 @@ fun Route.campaignRoutes(d: Deps) = with(d) {
         ))
     }
 
-    // Quick find (top bar): nodes whose title or code matches what's typed
+    // Find (the header's command palette): nodes whose title or code matches what's typed, as plain links
     get("/find") {
         val (c, m) = call.game()
         val q = call.request.queryParameters["q"].orEmpty().trim()
         val choices = if (q.isEmpty()) emptyList() else nodePage.choices(c, m, q, exclude = null, limit = 12)
-        // links=1: for the design system's command palette, which wants plain links (shell.peb's Find)
-        val template = if (call.request.queryParameters["links"] == "1") "_find_links.peb" else "_find.peb"
-        call.html(template, mapOf("campaign" to c, "module" to m, "choices" to choices))
+        call.html("_find.peb", mapOf("campaign" to c, "module" to m, "choices" to choices))
     }
 
     // Campaign map (linked above the campaign page's title): places drawn by a server-side layout, so the PDF matches the screen.

@@ -194,11 +194,8 @@ class ResolvedModule(
     /** The type's shape on the map; null = not drawn (no shape, or "none" to leave out an inherited one). */
     fun mapShape(typeId: String): String? = types[typeId]?.campaignMap?.shape?.takeIf { it != "none" }
 
-    /** The type's icon on screen, e.g. "castle" for a landmark (an id in static/icons.svg); "circle" if none is set. */
+    /** The type's icon on screen, e.g. "building-castle" for a landmark (a name in the design system's set); "circle" if none is set. */
     fun icon(typeId: String): String = types[typeId]?.icon ?: "circle"
-
-    /** [icon] as the design system names it (an id in /static/ds/dist/icons.svg), for the pages that have moved to it. */
-    fun dsIcon(typeId: String): String = icon(typeId).let { DS_ICONS[it] ?: it }
 
     fun mapDepth(typeId: String): String? = types[typeId]?.campaignMap?.depth
 

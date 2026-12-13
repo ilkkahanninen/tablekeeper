@@ -56,7 +56,7 @@
       ]
     },
     {
-      "id": "core.npc", "icon": "drama",
+      "id": "core.npc", "icon": "masks-theater",
       "quickCreate": [
         {"type": "heart.resource", "rel": "carries:out"},
         {"type": "heart.equipment", "rel": "carries:out"},
@@ -66,7 +66,7 @@
   ],
   "nodeTypes": [
     {
-      "id": "heart.landmark", "icon": "castle", "overview": {"columns": ["tier", "stress", "domains"]},
+      "id": "heart.landmark", "icon": "building-castle", "overview": {"columns": ["tier", "stress", "domains"]},
       "extends": "core.place", "label": "Landmark", "codePrefix": "L", "campaignMap": {"depth": "tier"},
       "print": {"nested": [{"rel": "part_of:in", "show": "located_at:in"}]},
       "linkOrder": ["Reached via", "Resources", "Equipment", "*", "Featured in"],
@@ -233,7 +233,7 @@
       }
     },
     {
-      "id": "heart.fallout", "icon": "heart-crack", "label": "Fallout", "codePrefix": "FO",
+      "id": "heart.fallout", "icon": "heart-broken", "label": "Fallout", "codePrefix": "FO",
       "checklists": [{"rel": "suffers:in", "types": ["heart.pc"]}],
       "print": {"summary": {"group": "Fallouts", "parts": ["{type}", "{resistance}", "{description}"]}},
       "overview": {"columns": ["type", "resistance", "@suffers:in"]},
@@ -257,7 +257,7 @@
       }
     },
     {
-      "id": "heart.resource", "icon": "gem", "print": {"summary": {"parts": ["{die.value}", "{tags}"]}},
+      "id": "heart.resource", "icon": "diamond", "print": {"summary": {"parts": ["{die.value}", "{tags}"]}},
       "overview": {"columns": ["die", "tags"]}, "extends": "core.item", "label": "Resource", "codePrefix": "R",
       "props": {
         "die": {

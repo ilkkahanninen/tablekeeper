@@ -1,5 +1,4 @@
-// Tablekeeper's own behaviour on the pages that have moved to the design system (shell.peb). Everything a component does
-// is the design system's (/static/ds/components). app.js is for the pages that haven't moved, and goes with them.
+// Tablekeeper's own behaviour. Everything a component does is the design system's (/static/ds/components).
 
 // Campaign page filter: hide the rows that don't hold the typed text, and the sections left empty. The count under the box
 // says how many are shown, and is spoken when the typing stops.

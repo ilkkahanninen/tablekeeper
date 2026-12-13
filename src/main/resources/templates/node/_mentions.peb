@@ -1,2 +1,2 @@
 {# Choices for the [[ completion in long texts: each one writes [[Title]] (the design system's complete.js). #}
-{% for ch in choices %}<span data-ds-insert="[[{{ ch.title }}]]"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.dsIcon(ch.type) }}"/></svg> {{ ch.label }}</span>{% endfor %}
+{% for ch in choices %}<span data-ds-insert="[[{{ ch.title }}]]"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.icon(ch.type) }}"/></svg> {{ ch.label }}</span>{% endfor %}

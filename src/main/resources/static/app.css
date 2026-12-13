@@ -1,6 +1,6 @@
-/* Tablekeeper's own styles on top of the design system (designsystem/, served under /static/ds).
-   Only where things sit and how much room they take, in --ds-* tokens. No colours, fonts, text sizes or radii, and
-   nothing that restyles a .ds-* class: what's missing is added to the design system (the visual tests check this). */
+/* Tablekeeper's own layout glue on top of the design system (/static/ds).
+   Where things sit and how much room they take. Every colour, font, text size, radius and gap is a --ds-* token, and
+   nothing here restyles a .ds-* class: what's missing is added to the design system (AppCssTest checks this). */
 
 /* Blocks under each other, a group's gap apart: where a page's parts are not a form and not a pane's own children. */
 .tk-stack {

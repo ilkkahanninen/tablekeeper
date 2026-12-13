@@ -175,7 +175,7 @@
       }
     },
     {
-      "id": "mb.room", "icon": "door-open", "extends": "core.place", "label": "Room", "codePrefix": "R",
+      "id": "mb.room", "icon": "door", "extends": "core.place", "label": "Room", "codePrefix": "R",
       "campaignMap": {"shape": "none"}, "overview": {"hidden": true}, "context": "room_in:out",
       "linkSlots": [{"label": "Dungeon", "rels": ["room_in:out"]}], "linkOrder": ["Connects to", "*"],
       "print": {"summary": {"parts": ["{entrance}", "{description}", "Trap: {trap}"]}},

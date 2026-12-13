@@ -9,15 +9,15 @@ Games: **Heart: The City Beneath** and **MÖRK BORG**. Games are data-only modul
 ## Features
 
 - **Campaign page:** one table per type (Sessions, Landmarks, Delves, Characters, NPCs, Fallouts, Equipment, Resources, Factions…), with key columns, a filter box and a **Create** button under each table. Minor locations sit under their landmark, sessions are in date order, and dead NPCs are greyed out.
-- **Campaigns** are renamed by editing the name at the top of their page, and deleted with **Delete** in the **⋯** menu at its right (it asks first).
+- **Campaigns** are renamed by editing the name at the top of their page, and deleted with **Delete** in the **More** menu at its right (it asks first).
 - **Accounts** (with `AUTH_MODE=session`): sign up, log in, and change your password or log out from the menu under your name. Everyone sees only their own campaigns.
-- **Export and import:** **Export** in the campaign page's **⋯** menu downloads the whole campaign as one JSON file (nodes, links, random tables); **Import** on the home page makes a new campaign from such a file, so it works as a backup and as a way to copy a campaign.
-- **Quick find:** press `/` (or Ctrl/⌘ K) on any campaign page and type part of a name or code; arrows and Enter open the node.
+- **Export and import:** **Export** in the campaign page's **More** menu downloads the whole campaign as one JSON file (nodes, links, random tables); **Import** on the home page makes a new campaign from such a file, so it works as a backup and as a way to copy a campaign.
+- **Find:** press Ctrl or ⌘ K on any campaign page (or the **Find** button) and type part of a name or code; arrows and Enter open the node. The same box runs the page's commands, such as *Create landmark*.
 - **Node pages:**
-  - Fields save as you leave them.
-  - The **⋯** menu at the title's right has **Duplicate** (a copy without links) and **Delete** (it asks first).
-  - **Notes** and every other long-text field (Haunts, Events, What happened, a fallout's description…) show formatted until you click them: `**bold**`, `*italic*`, `- ` lists, and `[[Red Market]]` (or `[[L3]]`) as a link. Typing `[[` offers matching nodes; renaming a node updates its mentions. A mentioned node lists who mentions it under **Mentioned in**. Prints show the same formatting, mentions in bold.
-  - The **Link** box finds something to link: click a result to link it (if it can be linked several ways, pick one from its menu). **Add new** has a button per type: it creates a linked node and opens it with its name selected, to type over.
+  - Fields save as you leave them, and the status line at the foot of the window says so, or why a change was refused. With scripts off each form shows a **Save** button.
+  - The **More** menu at the title's right has **Print**, **Map** where the type has one, **Duplicate** (a copy without links) and **Delete** (it asks first).
+  - **Notes** and every other long-text field (Haunts, Events, What happened, a fallout's description…) show formatted until you click them or press **Edit**: `**bold**`, `*italic*`, `- ` lists, and `[[Red Market]]` (or `[[L3]]`) as a link. Typing `[[` offers matching nodes; renaming a node updates its mentions. A mentioned node lists who mentions it under **Mentioned in**. Prints show the same formatting, mentions in bold.
+  - **Find a page to link** finds something to link: click a result to link it (if it can be linked several ways, pick one from its menu). **Create linked page** lists the types: it creates a linked node and opens it with its name selected, to type over.
   - Dropdowns like **Location** or **Location / carried by** handle "one of these" links.
   - **Links** lists everything connected, grouped by type (*NPCs*, *Resources*…).
 - **Heart:**
@@ -37,15 +37,15 @@ Games: **Heart: The City Beneath** and **MÖRK BORG**. Games are data-only modul
   - **Creatures:** one type for monsters and people, as in the rules: HP, morale, armor, attack, special, worth, and dead.
   - **Characters:** player, class (the book's six plus Scvmbirther's extras), terrible trait, broken body, bad habit, troubling tale, and dead.
   - **Items:** weapons, armor, scrolls and treasure, with damage, armor tier, value and effect.
-  - **Generate dungeon** (in **Create ▾**): a whole dungeon in one click, from the book's tables. It gets a name ("The Plague maze"), a state and who lurks there. Its ten rooms each have a feature, and some have a trap. They grow from the entrance (filled red on the map) in corridors and side branches, with a loop or two. Two to four creatures wait in rooms, each made by **Generate creature**.
-  - **Generate creature** (in **Create ▾**): one of the book's creatures with its whole stat block (HP, morale, armor, attack, special, worth), from the **Bestiary** table, one creature per line: `Goblin | 6 | 7 | Ropy skin -d2 | Knife/shortbow d4 | … | Head 7s, …`. Add your own monsters there in the same columns.
+  - **Generate dungeon** (in **Create**): a whole dungeon in one click, from the book's tables. It gets a name ("The Plague maze"), a state and who lurks there. Its ten rooms each have a feature, and some have a trap. They grow from the entrance (filled red on the map) in corridors and side branches, with a loop or two. Two to four creatures wait in rooms, each made by **Generate creature**.
+  - **Generate creature** (in **Create**): one of the book's creatures with its whole stat block (HP, morale, armor, attack, special, worth), from the **Bestiary** table, one creature per line: `Goblin | 6 | 7 | Ropy skin -d2 | Knife/shortbow d4 | … | Head 7s, …`. Add your own monsters there in the same columns.
   - A new campaign gets the tables on its **Tables** page (an older one: **Add the game's tables**), so you can edit or extend them.
   - **Miseries:** the Calendar of Nechrubel. Add one from the session it came to pass in, pick its verse (the psalm shows on hover), and the campaign page lists them in verse order.
 - **Random tables:** your own lists, with one item per line, linked to fields like *NPC: Title*.
   - A **Random** button fills the field; with several tables, it shows a menu.
   - New nodes are named by a roll.
-  - *Mix first and last words* turns 20 "First Last" names into 400.
-- **Map:** **Map** above the campaign page's title (next to **Print**, the campaign print below). An automatic, repeatable layout: landmarks sit in their tier's band (not on one line, so the map uses the page), delves between them, and minor locations around them. Available on screen and as an A4 PDF. Some node types have a map of their own (a MÖRK BORG dungeon's rooms), linked next to **Print** on their page.
+  - Mixing the first word of one item with the last word of another turns 20 "First Last" names into 400.
+- **Map:** **Map** in the campaign's navigation. An automatic, repeatable layout: landmarks sit in their tier's band (not on one line, so the map uses the page), delves between them, and minor locations around them. On screen it is cut down to its places and scrolls sideways in a narrow window, and **Print** on its page makes an A4 PDF. Some node types have a map of their own (a MÖRK BORG dungeon's rooms), under **Map** in their page's **More** menu.
 - **Inspiration:** what the party wants from play. Beats by calling, the rule book's class texts, and each character's fallouts.
 - **Session packet** and **debrief:** see below.
 - **Print:** any node as an A4 GM sheet (as many pages as it needs).
@@ -140,7 +140,7 @@ src/main/kotlin/tablekeeper/
   map/                    map layout and model
   print/                  print model, session packets, imposition
   web/                    routes by area (htmx), node page and campaign home view models
-src/main/resources/       Flyway migrations, templates, static (htmx 2.0.11 vendored, app.css, app.js)
+src/main/resources/       Flyway migrations, templates, static (htmx 2.0.11 vendored, app.css, ui.js)
 ```
 
 ## Writing a game module
@@ -172,7 +172,7 @@ Links are written as `rel`: `<edge type>:out` (this node → the other) or `:in`
 | `props` | The type's fields as JSON Schema properties (the object around them is added); generates the form. A field can be a shared one from the module's `fields`: `"@stress"`, or `{ "use": "severity", "x-row": "Beat 1" }` with changes | landmark tier, `"@stress"`, `"@domains"` |
 | `plural` | Heading label (default: label + "s") | `"Equipment"` |
 | `linkOrder` | Order of the Links box and print list headings; `"*"` = the others in default order | landmark `["Reached via", "Resources", "Equipment", "*", "Featured in"]` |
-| `icon` | Shown for the type's nodes on screen instead of their code (hover: "Landmark L1"); a name from `static/icons.svg` | landmark `castle`, NPC `drama` |
+| `icon` | Shown for the type's nodes on screen instead of their code (hover: "Landmark L1"); a name from the design system's icons (`ICONS` in `ModuleDef.kt`) | landmark `building-castle`, NPC `masks-theater` |
 | `displayTitle` | How the name is shown everywhere but its own title field | `["{title}", "({player})"]` → "Thonal (Jori)" |
 | `quickCreate` | Create choices in the **Link** box | landmark → Delve, NPC, Resource… |
 | `linkSlots` | "One of these" links as a dropdown, with a "— Pool —" choice | Location / carried by |
@@ -196,7 +196,7 @@ Links are written as `rel`: `<edge type>:out` (this node → the other) or `:in`
 - `fields`: field schemas shared by several types' `props` (`"@name"`), inherited from the modules a game extends and overridden by name.
 - `views` can add `print`: a template partial drawing the view in session packets (Heart's characters).
 - `tables`: starter random tables (`name`, `items`, `mix`, `fields` as `"<type>:<field>"`), added to the game's new campaigns.
-- `generators`: one-click **Generate …** entries in **Create ▾**. Each `nodes` group makes `count` nodes (`n` or `[min, max]`) of a `type`:
+- `generators`: one-click **Generate …** entries in **Create**. Each `nodes` group makes `count` nodes (`n` or `[min, max]`) of a `type`:
   - `fill` rolls fields on the campaign's tables (an enum without one gets a random value), and `chance` fills a field only that often.
   - `first` sets values on the group's first node, `title` is a fallback pattern (`"Room {n}"`), and `link` (`rel`, `to` an earlier group, `pick` `first` or `random`) links each node.
   - `row` (`table` by name, `columns`) fills several fields from one roll on a table of `|`-separated rows, typed by the props schema; without that table the group falls back to `fill` and `title`.
@@ -244,7 +244,7 @@ Unit tests (`./gradlew test`, no database) cover module loading and settings, th
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The type icons in `static/icons.svg` are from [Lucide](https://lucide.dev) (ISC License, included in the file). The print fonts in `src/main/resources/fonts/` (Alegreya and Alegreya Sans by Huerta Tipográfica, Noto Sans Symbols 2 by Google) are under the SIL Open Font License 1.1, included next to them with their sources in `SOURCES.txt`.
+The code is released under the [MIT License](LICENSE). The screen's stylesheets, scripts, fonts (Fira Sans, Barlow) and icons (Tabler) come from the design system in `designsystem/`, a git submodule with its own licence files. The print fonts in `src/main/resources/fonts/` (Alegreya and Alegreya Sans by Huerta Tipográfica, Noto Sans Symbols 2 by Google) are under the SIL Open Font License 1.1, included next to them with their sources in `SOURCES.txt`.
 
 **Heart: The City Beneath** is © Rowan, Rook and Decard. The game text in `modules/heart/` (class inspiration texts, equipment and resource tag descriptions, resource die descriptions and similar) comes from the rule book. It belongs to its publisher and is **not** covered by the MIT License. Tablekeeper is an unofficial fan tool, not affiliated with or endorsed by Rowan, Rook and Decard.
 

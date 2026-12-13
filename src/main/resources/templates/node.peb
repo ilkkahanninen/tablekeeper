@@ -38,7 +38,7 @@
 <div class="ds-panes">
   <section class="ds-pane" aria-labelledby="node-title">
     <div class="ds-pane__body">
-      <p class="ds-caption"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.dsIcon(node.type) }}"/></svg> {{ typeLabel }}</p>
+      <p class="ds-caption"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.icon(node.type) }}"/></svg> {{ typeLabel }}</p>
       {% include "node/_slots.peb" %}
       {% include "node/_checklists.peb" %}
       {% include "node/_linked_props.peb" %}

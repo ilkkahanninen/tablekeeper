@@ -1,3 +1,0 @@
-{# Find's results for the design system's command palette (shell.peb): one link for each matching node, with its type icon. #}
-{% for ch in choices %}<a href="/c/{{ campaign.id }}/n/{{ ch.id }}"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.dsIcon(ch.type) }}"/></svg> {{ ch.label }}</a>
-{% endfor %}

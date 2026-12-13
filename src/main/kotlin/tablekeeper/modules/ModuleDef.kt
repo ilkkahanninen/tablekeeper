@@ -164,14 +164,14 @@ val MAP_ORIENTATIONS = setOf("landscape", "portrait")
 val GEN_LAYOUTS = setOf("dungeon")
 
 /**
- * The same icons in the design system's set (Tabler, /static/ds/dist/icons.svg), where the name differs. For the pages
- * that have moved to the design system. It goes when the modules name the design system's icons themselves.
+ * The icons a type can show: names in the design system's set (Tabler, served at /static/ds/dist/icons.svg). A type's
+ * `icon` must be one of them. To offer another, add it to the design system's set first, then name it here.
  */
-val DS_ICONS = mapOf("castle" to "building-castle", "drama" to "masks-theater", "gem" to "diamond", "heart-crack" to "heart-broken",
-    "scroll-text" to "script", "door-open" to "door")
+val ICONS = setOf("map-pin", "building-castle", "route", "user", "masks-theater", "package", "diamond", "sword", "heart-broken", "flag", "script", "calendar", "skull", "door", "ghost", "hourglass", "swords", "circle")
 
-/** Icons bundled in static/icons.svg (from Lucide); a type's `icon` must be one of them. */
-val ICONS = setOf("map-pin", "castle", "route", "user", "drama", "package", "gem", "sword", "heart-crack", "flag", "scroll-text", "calendar", "skull", "door-open", "ghost", "hourglass", "swords", "circle")
+/** Icons that changed name when the app took the design system's set, so a module still naming the old one is told the new. */
+val RENAMED_ICONS = mapOf("castle" to "building-castle", "drama" to "masks-theater", "gem" to "diamond", "heart-crack" to "heart-broken",
+    "scroll-text" to "script", "door-open" to "door")
 
 /**
  * On the card, under each node linked via [rel], list the nodes linked to *it* via [show].

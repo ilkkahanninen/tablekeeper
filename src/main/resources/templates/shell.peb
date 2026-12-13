@@ -30,7 +30,7 @@
     {% if campaign is not null and module is not null %}
       {# Find: the command palette, which also asks the server for the campaign's pages by name (Ctrl or ⌘ K) #}
       <button type="button" class="ds-button" data-ds-palette-open data-ds-shortcut="Mod+K"
-              data-ds-palette-source="/c/{{ campaign.id }}/find?links=1&amp;q={q}" data-ds-palette-source-label="Pages">
+              data-ds-palette-source="/c/{{ campaign.id }}/find?q={q}" data-ds-palette-source-label="Pages">
         <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#search"/></svg> Find <kbd>Ctrl+K</kbd>
       </button>
       {# Create: a menu of node types. A plain button: a page's own form has the one primary button. Picking one posts its type and opens the new node (named from its random tables, or
@@ -41,7 +41,7 @@
       <div class="ds-menu" id="create-menu" role="menu" aria-label="Create" popover="manual">
         {% for t in module.nodeTypes %}
           <button type="submit" form="create" name="type" value="{{ t.id }}" class="ds-menu__item" role="menuitem" data-ds-command="Create: {{ t.label }}">
-            <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.dsIcon(t.id) }}"/></svg> {{ t.label }}
+            <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.icon(t.id) }}"/></svg> {{ t.label }}
           </button>
         {% endfor %}
         {% if module.generators is not empty %}<hr class="ds-menu__separator">{% endif %}

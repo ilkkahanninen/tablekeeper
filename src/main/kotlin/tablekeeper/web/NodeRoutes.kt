@@ -20,7 +20,7 @@ import tablekeeper.modules.PropsForm
 fun Route.nodeRoutes(d: Deps) = with(d) {
     get {
         val (c, m) = call.game()
-        // "new": just created, so the title is focused and selected, ready to type over (app.js)
+        // "new": just created, so the title is focused and selected, ready to type over (ui.js)
         call.html("node.peb", nodePage.model(c, m, call.node(c)) + ("isNew" to (call.request.queryParameters["new"] == "1")))
     }
 
