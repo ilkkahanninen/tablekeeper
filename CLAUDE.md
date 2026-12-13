@@ -21,13 +21,47 @@ CI (`.github/workflows/ci.yml`, on pushes and PRs to `main`): `./gradlew check` 
 
 Tests load the real `./modules` directory (passed as the `modulesDir` system property in `build.gradle.kts`) and need no database. Smoke tests (`src/smokeTest`, `Smoke.kt`) run the real `Application.app` (`App.kt`) in-process against a throwaway Postgres 16 container, so routes, SQL and templates are checked too. The `X-Smoke-User` header picks the user (default `alice`), and every test makes its own campaigns. Add one for a new route or query, and an ownership check (`OwnershipSmokeTest`) for anything that takes an id. Under docker compose, `./modules` is mounted and `TEMPLATE_CACHE=false`, so print templates reload live; `module.json` changes need an app restart.
 
-## UI rules
+## The UI
 
-- Cut taglines, helper text and secondary labels (subtitles, "No X yet." messages, placeholders, type labels next to codes). If a screen needs them to make sense, fix the layout instead: table headers, grouping, ordering.
-- On screen a node is shown by its type icon (`node/_icon.peb`, needs `module` in the model; tip "Landmark L1"), never by its code; dropdown options show just the name. Prints keep codes. New icons: copy the Lucide SVG body into `static/icons.svg` and add the name to `ICONS`.
-- Two button levels, one size (`static/app.css`): primary (a plain `<button>`, or `.primary` on a menu's summary) only for the action that completes a small form you just filled in (Add, Create) and the top bar's Create ▾; `class="secondary"` for everything else. `×` icons (`.unlink`) and dropdown rows (`.menu` / `.menu-item`) aren't buttons. No per-feature button styles.
-- Make the decision that improves UX, DX and AX together, without breaking anything. Prefer module data and shared partials over one-off markup.
-- Node pages autosave: `_form.peb` posts on `change` with `autosave=1`, and only `#save-status` is swapped. Never swap the form there, or focus and typed text are lost. The title is first on the page in its own form (`node/_title.peb`, posting `only=` so nothing else changes); the main form doesn't post a title, and the save keeps the stored one.
+Every screen is built from the design system in `designsystem/` (a git submodule of https://github.com/ilkkahanninen/designsystem, copied under `/static/ds` by the build). Its rules are the UI rules here: `designsystem/principles.md` for why, `designsystem/components/README.md` for the markup of each component, and `designsystem/checklists/visual-quality.md` for how a screen is judged. Prints are apart from this and keep their own typography.
+
+**The loop**
+
+- Never work around the design system here. When a component, variant, token, icon or rule is missing or wrong, change it in the design system (try it with `-PdesignSystem=../designsystem`), log it in `designsystem/integrations/tablekeeper.md`, then move the submodule to that commit.
+- `static/app.css` only places things. Every colour, font, text size, radius and gap in it is a `--ds-*` token, and no rule restyles a `.ds-*` class (`AppCssTest`). It holds four layout classes (`tk-stack`, `tk-group`, `tk-row`, `tk-indent`) and the map's drawing (`.tk-map`).
+- `static/ui.js` holds Tablekeeper's own behaviour: the campaign page's filter, field conditions, the Random buttons. What a component does is the design system's script.
+- `VisualTest.kt` opens every screen at 500, 900 and 1300 px, runs the design system's audit on it and fails on any finding. Add a screen for each new page and each state that matters (errors, an open menu, a refused save). The pages with tables are also opened at 1700 px with a full campaign in them (`src/smokeTest/resources/visual/heart-full.json`, 89 pages): judge balance and alignment on those, never on a page with one row in each table. The report with screenshots is `build/reports/visual/index.html`. The audit's exceptions are in `VisualTest.ALLOW`, each with its reason.
+- `./gradlew smokeTest --tests 'tablekeeper.VisualTest' -PvisualOnly=node-` runs only the screens whose name holds that text.
+- The audit can't judge everything. Look at the screenshots of a page you changed, against the checklist: spacing that groups, alignment, nothing boxed that a heading and space would separate.
+
+**Pages**
+
+- Every page extends `shell.peb` and uses only `ds-*` components, a game's view included (`modules/heart/views/inspiration.peb`).
+- `shell.peb` gives every campaign page (one whose model has `campaign` and `module`) the campaign's navigation, Find and the Create menu. A page marks its own navigation item with a block, e.g. `{% block nav_tables %}aria-current="page"{% endblock %}`.
+- Find is the design system's command palette (Ctrl or ⌘ K). It lists the page's commands (`data-ds-command`) and asks `/c/{id}/find` for the campaign's pages, which `_find.peb` returns as plain links.
+- A view has one primary button: the page's own form's. Create in the header is a plain button.
+- A page of several sections sits on one grid (the design system's P7.16). Tables that follow each other are `ds-table--lead`, a section's Create is in its `ds-page__section-header`, and short lists go in `ds-page__aside` beside `ds-page__main`. On the campaign page `Overview.layout` decides which sections are short lists: a name and at most one more column. Text to look things up in is a `ds-sheet` (the Inspiration view).
+- On screen a node is shown by its type icon (`_type_icon.peb`, needs `module` in the model, named "Landmark L1", in the accent), never by its code. Prints keep codes. A type's `icon` is a name in the design system's set and one of `ICONS` (`ModuleDef.kt`). A new icon is added to the design system first.
+- Copy follows the design system's rules (P9): no taglines or helper text a better layout would make needless, no centre dots, dashes or semicolons in the interface's own words. A game's rule texts are quoted as the book words them.
+- Prefer module data and shared partials over one-off markup.
+
+**Forms**
+
+- A form with a Save button that is refused shows every error at once: throw `FormErrors` (field name to message) and render `_errors.peb` and `_field_error.peb`.
+- A form that saves by itself carries `data-ds-autosave`, with `method`, `action`, `hx-post`, `hx-trigger="change, submit"`, `hx-swap="none"` and a `ds-autosave__save` submit button. The design system marks the saved field and tells the status line. Nothing is swapped into the form, so focus and typed text stay.
+- An autosave posts `autosave=ds` and gets nothing back, or 422 with the reason as plain text. With scripts off the Save button shows, and the route answers the plain post by going back to the page (`linksChanged`, `backTo`).
+- Routes read a posted form with `call.receiveForm()`, which turns a browser's CR LF line breaks into LF, so a text is stored the same from a plain post and from a script's.
+- Deleting something for good asks in the design system's Confirm dialog, whose opener is a link to a page that asks the same question.
+- The node page: the title is first, in its own form (`node/_title.peb`, posting `only=` so nothing else changes). The main form posts no title. A long text is the design system's edit in place, and `[[` in it is its completion (`node/_mentions.peb` answers with `data-ds-insert` choices). A free-text field is one line that wraps (`ds-input--line`). Links, slots, checklists and the debrief are autosave forms too.
+
+**The map**
+
+- Drawn at its own size inside `ds-scroll`, cut down to its places (`MapService.crop(map, roomy = false)`). `map/_svg.peb` is shared with the prints: the colours and sizes in its markup are the print's, and its classes take tokens on screen.
+
+**Running**
+
+- The app serves the design system pinned in `designsystem/`. A page that uses design system work not yet committed there gets 404 for the new files (the browser says a module was blocked for its MIME type): run with `./gradlew run -PdesignSystem=../designsystem` until the submodule has moved. The IntelliJ run configuration always builds with the pinned copy.
+- Don't run the app from this folder while the tests run: both builds write `build/resources`, and the app's build puts the pinned design system back under the tests.
 
 ## Architecture
 
@@ -55,9 +89,9 @@ Prefer adding game-specific behaviour to module JSON/templates over adding Kotli
 
 **Notes** (`core/Notes.kt`): a node's `body` and its long-text props ("textarea", "list") are stored as typed and rendered by `Notes.html` (`Notes.inline` for fact text and print summaries) into escaped HTML with paragraphs, `- ` lists, `**bold**`, `*italic*` and `[[mentions]]`, which `Mentions` resolves by code, title or display title (any case). Templates print it with `| raw` (`notes` and `fieldViews` in the node page model, `notes`, `PropLine.html`/`items` and summaries in print models), so never put user text in there unescaped. Mentions aren't edges: "Mentioned in" is a query (`GraphService.mentioning`), and a rename rewrites `[[old]]` in all notes (`renameMentions`). On the page, every long text uses `node/_long_text.peb` (formatted view, then a textarea on click); its `#view-<key>` is swapped out-of-band after a full-form autosave; the edit toggle and the `[[` picker (`/n/{id}/mentions`) are in `static/app.js`.
 
-**Random tables** (`core/RandomTableService.kt`, migration V3) are campaign data the user types; a module's `tables` are only starters, seeded into its new campaigns (`RandomTableService.seed`, and the Tables page's "Add the game's tables"). Fields are keyed `"<type id>:<field>"` (`title` or a prop name); a field can have several tables (`node/_random.peb` then shows a menu). All rolls happen on the server in `RandomTables.roll`: new node titles (`Deps.newTitle` in `web/Routes.kt`) and the Random buttons, which fetch `/tables/{id}/roll`. `static/app.js` then fills the field and fires `change`, so autosave stores it. Don't duplicate the roll logic in JS.
+**Random tables** (`core/RandomTableService.kt`, migration V3) are campaign data the user types; a module's `tables` are only starters, seeded into its new campaigns (`RandomTableService.seed`, and the Tables page's "Add the game's tables"). Fields are keyed `"<type id>:<field>"` (`title` or a prop name); a field can have several tables (`node/_random.peb` then shows a menu). All rolls happen on the server in `RandomTables.roll`: new node titles (`Deps.newTitle` in `web/Routes.kt`) and the Random buttons, which fetch `/tables/{id}/roll`. `static/ui.js` then fills the field and fires `change`, so autosave stores it. Don't duplicate the roll logic in JS.
 
-**Generators** (`generate/`): a module's `generators` make a set of linked nodes in one click (Create ▾ → `POST /c/{id}/generate/{gid}`). `Generator.plan` decides everything up front and is pure (a `Rolls` passed in, seeded `Random` in tests); a group can take several fields from one `|`-separated table `row` (MÖRK BORG's Bestiary, by table name), or be made by another `generator` (its plan appended, its first node the member; cycles fail module load). `GenerateService` rolls on the campaign's tables (same `RandomTables.roll`) and stores the plan through `GraphService` and `Linker`. Built-in `connect` layouts (`DungeonLayout`) are listed in `GEN_LAYOUTS`. A module's `starter` (not inherited) is a generator run once when a campaign is created, after its tables are seeded (`POST /campaigns`); imports get neither. Links on pages and prints are sorted by type, then code in number order (`codeOrder`: R2 before R10).
+**Generators** (`generate/`): a module's `generators` make a set of linked nodes in one click (Create → `POST /c/{id}/generate/{gid}`). `Generator.plan` decides everything up front and is pure (a `Rolls` passed in, seeded `Random` in tests); a group can take several fields from one `|`-separated table `row` (MÖRK BORG's Bestiary, by table name), or be made by another `generator` (its plan appended, its first node the member; cycles fail module load). `GenerateService` rolls on the campaign's tables (same `RandomTables.roll`) and stores the plan through `GraphService` and `Linker`. Built-in `connect` layouts (`DungeonLayout`) are listed in `GEN_LAYOUTS`. A module's `starter` (not inherited) is a generator run once when a campaign is created, after its tables are seeded (`POST /campaigns`); imports get neither. Links on pages and prints are sorted by type, then code in number order (`codeOrder`: R2 before R10).
 
 **Templates** (`templates/Templates.kt`): one Pebble engine (auto-escaping on) for screen and print. Names resolve against the classpath (`src/main/resources/templates/`) first, then the modules directory, so module templates are referenced like `heart/views/inspiration.peb`. Screen UI is server-rendered with htmx partials (`templates/node/_*.peb`); htmx is vendored in `static/`.
 

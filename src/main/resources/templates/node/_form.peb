@@ -1,24 +1,20 @@
-{# Autosaves on change (blur/select) and Enter; only #save-status is swapped, so focus and typed text survive. #}
-<form id="node-form" class="node-form" method="post"
-      action="/c/{{ campaign.id }}/n/{{ node.id }}"
-      hx-post="/c/{{ campaign.id }}/n/{{ node.id }}" hx-trigger="change, submit"
-      hx-vals='{"autosave": "1"}' hx-target="#save-status">
+{# Autosaves on change (leaving a field, choosing) and on Enter. Nothing is swapped, so focus and typed text stay put:
+   the design system's autosave marks the saved field and tells the status line, and the formatted long texts come back
+   out-of-band (_save_status.peb). #}
+<form id="node-form" class="ds-form" method="post" action="/c/{{ campaign.id }}/n/{{ node.id }}" data-ds-autosave novalidate
+      hx-post="/c/{{ campaign.id }}/n/{{ node.id }}" hx-trigger="change, submit" hx-vals='{"autosave": "ds"}' hx-swap="none">
+  {% for r in rows %}
+    {% if r.label is null %}
+      {% for f in r.fields %}{% include "node/_field.peb" with {"idPrefix": "f", "inline": false} %}{% endfor %}
+    {% else %}
+      <fieldset class="ds-fieldset ds-fieldset--row">
+        <legend class="ds-fieldset__legend">{{ r.label }}</legend>
+        {% for f in r.fields %}{% include "node/_field.peb" with {"idPrefix": "f", "inline": false} %}{% endfor %}
+      </fieldset>
+    {% endif %}
+  {% endfor %}
 
-  <div id="save-status" aria-live="polite">{% include "node/_save_status.peb" %}</div>
-
-  <div class="fields">
-    {% for r in rows %}
-      {% if r.label is null %}
-        {% for f in r.fields %}{% include "node/_field.peb" %}{% endfor %}
-      {% else %}
-        <fieldset class="field-row">
-          <legend>{{ r.label }}</legend>
-          {% for f in r.fields %}{% include "node/_field.peb" %}{% endfor %}
-        </fieldset>
-      {% endif %}
-    {% endfor %}
-  </div>
-
-  {% include "node/_long_text.peb" with {"key": "body", "label": "Notes", "name": "body", "value": node.body, "html": notes, "rows": 10,
+  {% include "node/_long_text.peb" with {"key": "body", "label": "Notes", "name": "body", "value": node.body, "html": notes,
       "random": null, "append": false} %}
+  <button type="submit" class="ds-button ds-autosave__save">Save</button>
 </form>

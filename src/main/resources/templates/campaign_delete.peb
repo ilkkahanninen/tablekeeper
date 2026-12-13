@@ -1,0 +1,9 @@
+{% extends "shell.peb" %}
+
+{% block title %}Delete {{ campaign.name }} | Tablekeeper{% endblock %}
+{% block nav_campaign %}aria-current="page"{% endblock %}
+
+{% block content %}
+<h1>Delete the campaign {{ campaign.name }}?</h1>
+{% include "_delete_campaign.peb" with {"inDialog": false} %}
+{% endblock %}

@@ -1,15 +1,23 @@
-{% extends "layout.peb" %}
+{% extends "shell.peb" %}
 
-{% block title %}Log in · Tablekeeper{% endblock %}
+{% block title %}{% if error is not null %}Error: {% endif %}Log in | Tablekeeper{% endblock %}
 
 {% block content %}
-<form class="card stack auth-form" method="post" action="/login">
-  <h1>Log in</h1>
-  {% if error is not null %}<ul class="errors"><li>{{ error }}</li></ul>{% endif %}
-  <label>Name <input name="username" value="{{ username }}" autocomplete="username" autocapitalize="none" required autofocus></label>
-  <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+<h1>Log in</h1>
+<form class="ds-form" method="post" action="/login" novalidate>
+  {% include "_errors.peb" with {"summary": "You are not logged in"} %}
+  <div class="ds-field">
+    <label class="ds-field__label" for="username">Name</label>
+    <input class="ds-input" id="username" name="username" value="{{ username }}" autocomplete="username" autocapitalize="none"{% if error is null %} autofocus{% endif %}>
+  </div>
+  <div class="ds-field">
+    <label class="ds-field__label" for="password">Password</label>
+    <input class="ds-input" id="password" type="password" name="password" autocomplete="current-password">
+  </div>
   {% if next is not null %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-  <button>Log in</button>
-  <a href="/signup">Sign up</a>
+  <div class="ds-form__actions">
+    <button type="submit" class="ds-button ds-button--primary">Log in</button>
+  </div>
 </form>
+<p>No account yet? <a href="/signup">Sign up</a></p>
 {% endblock %}

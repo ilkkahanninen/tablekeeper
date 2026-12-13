@@ -1,0 +1,9 @@
+{% extends "shell.peb" %}
+
+{% block title %}Delete {{ table.name }} | {{ campaign.name }}{% endblock %}
+{% block nav_tables %}aria-current="page"{% endblock %}
+
+{% block content %}
+<h1>Delete {{ table.name }}?</h1>
+{% include "_delete_table.peb" with {"inDialog": false} %}
+{% endblock %}

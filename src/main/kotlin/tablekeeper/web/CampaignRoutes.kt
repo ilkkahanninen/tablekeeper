@@ -1,8 +1,8 @@
 package tablekeeper.web
 
+import io.ktor.http.HttpStatusCode
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
-import io.ktor.server.request.receiveParameters
 import io.ktor.server.response.header
 import io.ktor.server.response.respondBytes
 import io.ktor.server.response.respondRedirect
@@ -22,16 +22,30 @@ import java.time.LocalDate
 fun Route.campaignRoutes(d: Deps) = with(d) {
     get {
         val (c, m) = call.game()
-        call.html("campaign.peb", mapOf("campaign" to c, "module" to m, "sections" to Overview.sections(m, graph.snapshot(c.id)),
+        val sections = Overview.sections(m, graph.snapshot(c.id))
+        call.html("campaign.peb", mapOf("campaign" to c, "module" to m, "sections" to sections, "layout" to Overview.layout(sections),
             "canPrint" to (m.campaignPacketType != null)))
     }
 
-    // Rename (the page's title autosaves, like a node's); an empty name keeps the old one
+    // Rename (the page's title autosaves, like a node's). An empty name is refused with the reason as text, which the
+    // design system's autosave shows in the status line.
     post {
         val (c, _) = call.game()
-        val name = call.receiveParameters()["name"]?.trim().orEmpty()
-        if (name.isNotEmpty()) campaigns.rename(call.user, c.id, name)
-        call.html("node/_save_status.peb", mapOf("errors" to emptyList<String>()))
+        val name = call.receiveForm()["name"]?.trim().orEmpty()
+        // A plain post (scripts off, the form's Save button) goes back to the page. An empty name keeps the old one there.
+        if (!call.isHtmx()) {
+            if (name.isNotEmpty()) campaigns.rename(call.user, c.id, name)
+            return@post call.respondRedirect("/c/${c.id}")
+        }
+        if (name.isEmpty()) return@post call.respondText("Enter a name for the campaign", status = HttpStatusCode.UnprocessableEntity)
+        campaigns.rename(call.user, c.id, name)
+        call.respondText("")
+    }
+
+    // The question the Delete dialog asks, as a page of its own: where the menu's Delete link leads without the script
+    get("/delete") {
+        val (c, m) = call.game()
+        call.html("campaign_delete.peb", mapOf("campaign" to c, "module" to m))
     }
 
     // Delete the campaign and everything in it, then back to the campaign list
@@ -43,7 +57,7 @@ fun Route.campaignRoutes(d: Deps) = with(d) {
 
     post("/nodes") {
         val (c, m) = call.game()
-        val p = call.receiveParameters()
+        val p = call.receiveForm()
         val type = m.nodeTypes.firstOrNull { it.id == p["type"] } ?: throw BadRequest("Unknown type")
         val n = graph.createNode(c.id, type.id, type.codePrefix, newTitle(c, type.id, type.label, p["title"]))
         call.respondRedirect("/c/${c.id}/n/${n.id}?new=1")   // a new node opens with its title selected
@@ -68,7 +82,7 @@ fun Route.campaignRoutes(d: Deps) = with(d) {
         ))
     }
 
-    // Quick find (top bar): nodes whose title or code matches what's typed
+    // Find (the header's command palette): nodes whose title or code matches what's typed, as plain links
     get("/find") {
         val (c, m) = call.game()
         val q = call.request.queryParameters["q"].orEmpty().trim()
@@ -79,7 +93,10 @@ fun Route.campaignRoutes(d: Deps) = with(d) {
     // Campaign map (linked above the campaign page's title): places drawn by a server-side layout, so the PDF matches the screen.
     get("/map") {
         val (c, m) = call.game()
-        call.html("map.peb", mapOf("campaign" to c, "module" to m, "map" to MapService.view(graph.snapshot(c.id), m), "base" to "/c/${c.id}"))
+        // On screen the drawing is cut down to its places. The print keeps the whole page.
+        val kinds = m.types.keys.filter { m.mapShape(it) != null }.map { m.plural(it) }
+        call.html("map.peb", mapOf("campaign" to c, "module" to m, "map" to MapService.crop(MapService.view(graph.snapshot(c.id), m), roomy = false),
+            "base" to "/c/${c.id}", "emptyText" to "Nothing is on the map yet. ${kinds.joinToString(", ")} are drawn here once the campaign has them."))
     }
 
     // The whole campaign as a JSON file, to keep as a backup or import elsewhere (home page)

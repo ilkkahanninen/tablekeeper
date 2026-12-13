@@ -11,6 +11,7 @@ import io.ktor.server.routing.route
 import tablekeeper.auth.user
 import tablekeeper.auth.userOrNull
 import tablekeeper.core.BadRequest
+import tablekeeper.core.FormErrors
 
 /** Log in, sign up (open to anyone), log out and change password: AUTH_MODE=session only. */
 fun Route.authRoutes(d: Deps) = with(d) {
@@ -47,8 +48,8 @@ fun Route.authRoutes(d: Deps) = with(d) {
             val username = p["username"].orEmpty()
             val user = try {
                 accounts.signUp(username, p["password"].orEmpty())
-            } catch (e: BadRequest) {
-                return@post call.html("signup.peb", mapOf("username" to username, "error" to e.message), HttpStatusCode.BadRequest)
+            } catch (e: FormErrors) {
+                return@post call.html("signup.peb", mapOf("username" to username, "errors" to e.fields), HttpStatusCode.BadRequest)
             }
             sessionCookie.set(call, accounts.newSession(user))
             call.respondRedirect("/")
@@ -70,8 +71,8 @@ fun Route.authRoutes(d: Deps) = with(d) {
             val p = call.receiveParameters()
             try {
                 accounts.changePassword(user, sessionCookie.token(call).orEmpty(), p["current"].orEmpty(), p["password"].orEmpty())
-            } catch (e: BadRequest) {
-                return@post call.html("account.peb", mapOf("user" to user, "error" to e.message), HttpStatusCode.BadRequest)
+            } catch (e: FormErrors) {
+                return@post call.html("account.peb", mapOf("user" to user, "errors" to e.fields), HttpStatusCode.BadRequest)
             }
             call.respondRedirect("/")
         }

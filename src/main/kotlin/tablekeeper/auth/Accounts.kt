@@ -1,7 +1,7 @@
 package tablekeeper.auth
 
 import org.jooq.DSLContext
-import tablekeeper.core.BadRequest
+import tablekeeper.core.FormErrors
 import tablekeeper.core.User
 import java.security.MessageDigest
 import java.security.SecureRandom
@@ -21,14 +21,15 @@ class Accounts(private val db: DSLContext) {
     /** Checked when a name doesn't exist, so a login takes as long either way. */
     private val dummyHash by lazy { Passwords.hash("not anyone's password") }
 
-    /** A new account, or a [BadRequest] saying why not. */
+    /** A new account, or [FormErrors] saying why not: "username", "password" or both. */
     fun signUp(username: String, password: String): User {
         val name = username.trim()
-        (nameProblem(name) ?: passwordProblem(password))?.let { throw BadRequest(it) }
+        listOfNotNull(nameProblem(name)?.let { "username" to it }, passwordProblem(password)?.let { "password" to it })
+            .takeIf { it.isNotEmpty() }?.let { throw FormErrors(it.toMap()) }
         val r = db.fetchOne(
             "insert into users (username, password_hash) values (?, ?) on conflict do nothing returning id, username",
             name, Passwords.hash(password),
-        ) ?: throw BadRequest("That name is taken")
+        ) ?: throw FormErrors(mapOf("username" to "That name is taken"))
         return User(r.get("id", UUID::class.java), r.get("username", String::class.java))
     }
 
@@ -72,8 +73,10 @@ class Accounts(private val db: DSLContext) {
     /** A new password for [user], given the current one; ends their other sessions (all but [token]'s). */
     fun changePassword(user: User, token: String, current: String, new: String) {
         val stored = db.fetchOne("select password_hash from users where id = ?", user.id)?.get("password_hash", String::class.java)
-        if (stored == null || !Passwords.verify(current, stored)) throw BadRequest("The current password is wrong")
-        passwordProblem(new)?.let { throw BadRequest(it) }
+        listOfNotNull(
+            ("current" to "The current password is wrong").takeIf { stored == null || !Passwords.verify(current, stored) },
+            passwordProblem(new)?.let { "password" to it },
+        ).takeIf { it.isNotEmpty() }?.let { throw FormErrors(it.toMap()) }
         db.execute("update users set password_hash = ? where id = ?", Passwords.hash(new), user.id)
         db.execute("delete from sessions where user_id = ? and token_hash <> ?", user.id, sha256(token))
     }

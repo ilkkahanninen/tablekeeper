@@ -1,20 +1,22 @@
 {# A map drawing (the campaign's, or a node's own). Variables: map (MapView), campaign, links (on screen: places link to their pages and labels leave out codes).
-   Highlighted places (selected in a session packet) are filled red. #}
+   Highlighted places (selected in a session packet) are filled red.
+   The colours and sizes written here are the print's. On screen the classes take theirs from the design system's
+   tokens (app.css, .tk-map), and the drawing may be cut down to its places (map.x, map.y). #}
 <svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="{{ map.x }} {{ map.y }} {{ map.width }} {{ map.height }}"{% if svgWidth is not null %} width="{{ svgWidth }}" height="{{ svgHeight }}"{% endif %} font-family="serif">
   {# Depth bands (Heart's tiers): each labelled at its top left, a dotted line between neighbouring bands #}
-  {% for lv in map.levels %}
-    {% if not loop.first %}<line x1="0" y1="{{ lv.top }}" x2="{{ map.width }}" y2="{{ lv.top }}" stroke="#d9d0c2" stroke-width="1.5" stroke-dasharray="2 8"/>{% endif %}
-    <text x="12" y="{{ lv.top + 24 }}" font-size="15" fill="#9a9086" letter-spacing="1">{{ lv.label | upper }}</text>
-  {% endfor %}
+  {% for lv in map.levels %}{% if lv.bottom > map.y and lv.top < map.y + map.height %}
+    {% if not loop.first %}<line class="map-level" x1="{{ map.x }}" y1="{{ lv.top }}" x2="{{ map.x + map.width }}" y2="{{ lv.top }}" stroke="#d9d0c2" stroke-width="1.5" stroke-dasharray="2 8"/>{% endif %}
+    <text class="map-level-label" x="{{ map.x + 12 }}" y="{{ max(lv.top, map.y) + 24 }}" font-size="15" fill="#9a9086"{% if not links %} letter-spacing="1"{% endif %}>{% if links %}{{ lv.label }}{% else %}{{ lv.label | upper }}{% endif %}</text>
+  {% endif %}{% endfor %}
   {% for l in map.lines %}
     {% set stroke = l.minor ? '#9a9086' : '#1d1a17' %}
     {% set strokeWidth = l.minor ? '1.5' : '3' %}
     {% set dash = l.minor ? '6 5' : 'none' %}
     {% if l.cx is null %}
-      <line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="{{ stroke }}" stroke-width="{{ strokeWidth }}" stroke-dasharray="{{ dash }}"/>
+      <line class="map-line{% if l.minor %} map-line--minor{% endif %}" x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="{{ stroke }}" stroke-width="{{ strokeWidth }}" stroke-dasharray="{{ dash }}"/>
     {% else %}
       {# Curved around a place it would otherwise run through #}
-      <path d="M {{ l.x1 }} {{ l.y1 }} Q {{ l.cx }} {{ l.cy }} {{ l.x2 }} {{ l.y2 }}" fill="none" stroke="{{ stroke }}" stroke-width="{{ strokeWidth }}" stroke-dasharray="{{ dash }}"/>
+      <path class="map-line{% if l.minor %} map-line--minor{% endif %}" d="M {{ l.x1 }} {{ l.y1 }} Q {{ l.cx }} {{ l.cy }} {{ l.x2 }} {{ l.y2 }}" fill="none" stroke="{{ stroke }}" stroke-width="{{ strokeWidth }}" stroke-dasharray="{{ dash }}"/>
     {% endif %}
   {% endfor %}
   {% for p in map.places %}
@@ -35,7 +37,7 @@
       {# Each label twice: a paper-coloured outline first, so lines passing underneath don't cut through the text.
          Places drawn without a name (Heart's delves) keep their hover tip on screen. #}
       {% if p.label %}{% for halo in [true, false] %}
-      <text x="{{ p.x }}" y="{{ labelY }}" text-anchor="middle" font-size="{% if p.shape == 'dot' %}15{% else %}19{% endif %}" fill="#1d1a17"{% if halo %} stroke="#fffdf8" stroke-width="5" stroke-linejoin="round"{% endif %}>{% if not links %}<tspan font-family="monospace" font-size="{% if p.shape == 'dot' %}12{% else %}15{% endif %}"{% if not halo %} fill="#7a7166"{% endif %}>{{ p.code }}</tspan> {% endif %}{{ p.title }}</text>
+      <text x="{{ p.x }}" y="{{ labelY }}" text-anchor="middle" font-size="{% if p.shape == 'dot' %}15{% else %}19{% endif %}" fill="#1d1a17"{% if halo %} class="map-halo" stroke="#fffdf8" stroke-width="5" stroke-linejoin="round"{% endif %}>{% if not links %}<tspan font-family="monospace" font-size="{% if p.shape == 'dot' %}12{% else %}15{% endif %}"{% if not halo %} fill="#7a7166"{% endif %}>{{ p.code }}</tspan> {% endif %}{{ p.title }}</text>
       {% endfor %}{% endif %}
     </g>
     {% if links %}</a>{% endif %}

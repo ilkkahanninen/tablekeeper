@@ -1,29 +1,32 @@
-{# Link box results: click a node to link it. With one possible relation that's it; with several, a menu of them.
-   A relation already full (a link limit, e.g. a delve with two landmarks) is disabled, its reason as the tip. #}
-<ul class="plain results">
+{# Link box results: press a page to link it. With one possible relation that's it. With several, a menu of them.
+   A relation already full (a link limit, e.g. a delve with two landmarks) can't be chosen, and says why. #}
+{% if results is not empty %}
+<ul class="ds-list" aria-label="Pages to link">
   {% for r in results %}
-    <li class="result">
+    <li>
       {% if r.choices | length == 1 %}
         {% set ch = r.choices[0] %}
-        <form hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/links" hx-target="#linked" hx-swap="outerHTML">
-          <input type="hidden" name="rel" value="{{ ch.option.key }}">
-          <input type="hidden" name="other" value="{{ r.id }}">
-          <button class="result-pick"{% if ch.blocked is not null %} disabled title="{{ ch.blocked }}"{% else %} title="{{ ch.option.label | capitalize }}"{% endif %}>{% include "node/_icon.peb" with {"type": r.type, "code": r.code} %} {{ r.title }}</button>
-        </form>
+        {% if ch.blocked is not null %}
+          <div class="ds-list__item"><span>{% include "_type_icon.peb" with {"type": r.type, "code": r.code} %} {{ r.title }}</span><span class="ds-list__meta">{{ ch.blocked }}</span></div>
+        {% else %}
+          <form data-ds-autosave data-ds-autosave-saved="Linked {{ r.title }}." hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/links" hx-target="#linked" hx-swap="outerHTML">
+            <input type="hidden" name="rel" value="{{ ch.option.key }}">
+            <input type="hidden" name="other" value="{{ r.id }}">
+            <button class="ds-list__item"><span>{% include "_type_icon.peb" with {"type": r.type, "code": r.code} %} {{ r.title }}</span><span class="ds-list__meta">Link as {{ ch.option.label }}</span></button>
+          </form>
+        {% endif %}
       {% else %}
-        <details class="dropdown">
-          <summary class="result-pick">{% include "node/_icon.peb" with {"type": r.type, "code": r.code} %} {{ r.title }} ▾</summary>
-          <div class="menu dropdown-choices">
-            {% for ch in r.choices %}
-              <form hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/links" hx-target="#linked" hx-swap="outerHTML">
-                <input type="hidden" name="rel" value="{{ ch.option.key }}">
-                <input type="hidden" name="other" value="{{ r.id }}">
-                <button class="menu-item"{% if ch.blocked is not null %} disabled title="{{ ch.blocked }}"{% endif %}>{{ ch.option.label | capitalize }}</button>
-              </form>
-            {% endfor %}
-          </div>
-        </details>
+        <button type="button" class="ds-list__item" aria-haspopup="menu" aria-controls="rel-{{ r.id }}" popovertarget="rel-{{ r.id }}"><span>{% include "_type_icon.peb" with {"type": r.type, "code": r.code} %} {{ r.title }}</span></button>
+        <div class="ds-menu" id="rel-{{ r.id }}" role="menu" aria-label="Link {{ r.title }} as" popover="manual">
+          {% for ch in r.choices %}<button type="submit" form="link-{{ r.id }}" name="rel" value="{{ ch.option.key }}" class="ds-menu__item" role="menuitem"{% if ch.blocked is not null %} disabled{% endif %}>{{ ch.option.label | capitalize }}{% if ch.blocked is not null %} ({{ ch.blocked }}){% endif %}</button>{% endfor %}
+        </div>
+        <form id="link-{{ r.id }}" data-ds-autosave data-ds-autosave-saved="Linked {{ r.title }}." hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/links" hx-target="#linked" hx-swap="outerHTML" hidden>
+          <input type="hidden" name="other" value="{{ r.id }}">
+        </form>
       {% endif %}
     </li>
   {% endfor %}
 </ul>
+{% elseif q is not empty %}
+<p class="ds-caption">No pages match.</p>
+{% endif %}

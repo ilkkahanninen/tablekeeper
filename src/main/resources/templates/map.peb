@@ -1,15 +1,30 @@
-{% extends "layout.peb" %}
-{# A map page: the campaign's (base = the campaign), or a node's own, e.g. a dungeon's rooms (node set, base = the node). #}
-{% block title %}Map · {% if node is not null %}{{ displayTitle }}{% else %}{{ campaign.name }}{% endif %}{% endblock %}
-{% block crumbs %}
-  <span class="sep">/</span> <a href="/c/{{ campaign.id }}">{{ campaign.name }}</a>
-  {% if node is not null %}<span class="sep">/</span> <a href="{{ base }}">{{ displayTitle }}</a>{% endif %}
-  <span class="sep">/</span> Map
-{% endblock %}
+{% extends "shell.peb" %}
+{# A map page: the campaign's (base = the campaign), or a node's own, e.g. a dungeon's rooms (node set, base = the node).
+   The drawing is at its own size, so its names keep theirs, and scrolls inside its region when the window is narrower. #}
+{% block title %}Map | {% if node is not null %}{{ displayTitle }}{% else %}{{ campaign.name }}{% endif %}{% endblock %}
+{% block nav_map %}{% if node is null %}aria-current="page"{% endif %}{% endblock %}
+{% block nav_campaign %}{% if node is not null %}aria-current="page"{% endif %}{% endblock %}
 
 {% block content %}
-<h1>Map{% if map.places is not empty %} <a class="small" href="{{ base }}/map.pdf" target="_blank">Print</a>{% endif %}</h1>
+<nav class="ds-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/c/{{ campaign.id }}">{{ campaign.name }}</a></li>
+    {% if node is not null %}<li><a href="{{ base }}">{{ displayTitle }}</a></li>{% endif %}
+  </ol>
+</nav>
+<div class="ds-page__header">
+  <h1 id="map-title">{% if node is not null %}Map of {{ displayTitle }}{% else %}Map{% endif %}</h1>
+  {% if map.places is not empty %}
+    <div class="ds-page__actions">
+      <a class="ds-button" href="{{ base }}/map.pdf" target="_blank">Print (opens a PDF in a new tab)</a>
+    </div>
+  {% endif %}
+</div>
 {% if map.places is not empty %}
-  <div class="card map-card">{% include "map/_svg.peb" with {"links": true} %}</div>
+  <div class="ds-scroll tk-map" role="region" aria-labelledby="map-title" tabindex="0">
+    {% include "map/_svg.peb" with {"links": true, "svgWidth": map.width, "svgHeight": map.height} %}
+  </div>
+{% else %}
+  <p>{{ emptyText }}</p>
 {% endif %}
 {% endblock %}

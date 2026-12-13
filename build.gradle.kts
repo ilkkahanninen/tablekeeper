@@ -66,6 +66,20 @@ val installChromium by tasks.registering(JavaExec::class) {
 }
 tasks.named("run") { dependsOn(installChromium) }
 
+// The design system (the designsystem/ submodule, https://github.com/ilkkahanninen/designsystem): the three folders an
+// app serves, under /static/ds with their layout kept. Never edited here: a change is made in the design system.
+// -PdesignSystem=../designsystem builds against a working copy instead, to try a change there before it's committed.
+val designSystemDir = (findProperty("designSystem") as String?)?.let { file(it) } ?: file("designsystem")
+tasks.processResources {
+    doFirst {
+        require(designSystemDir.resolve("dist/tokens.css").exists()) { "No design system in $designSystemDir: run `git submodule update --init`" }
+    }
+    from(designSystemDir) {
+        include("dist/**", "fonts/**", "components/*.js")
+        into("static/ds")
+    }
+}
+
 // Smoke tests (src/smokeTest): the whole app, routes and SQL, against Postgres in Docker (Testcontainers)
 testing {
     suites {
@@ -81,6 +95,13 @@ testing {
                 testTask.configure {
                     systemProperty("modulesDir", rootProject.file("modules").absolutePath)
                     systemProperty("exportsDir", rootProject.file("src/test/resources/exports").absolutePath)
+                    // The visual tests (VisualTest.kt): the design system's audit script, and where the screenshots go
+                    systemProperty("designSystemDir", designSystemDir.absolutePath)
+                    // -PvisualOnly=node-mention runs the screens whose name holds that text, to work on one
+                    (findProperty("visualOnly") as String?)?.let { systemProperty("visualOnly", it) }
+                    systemProperty("visualReportDir", layout.buildDirectory.dir("reports/visual").get().asFile.absolutePath)
+                    inputs.dir(designSystemDir.resolve("audit"))
+                    outputs.dir(layout.buildDirectory.dir("reports/visual"))
                     shouldRunAfter(tasks.test)
                     dependsOn(installChromium)
                 }

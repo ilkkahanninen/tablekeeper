@@ -163,8 +163,15 @@ val MAP_ORIENTATIONS = setOf("landscape", "portrait")
 /** Built-in ways a generator's `connect` links a group (generate/), e.g. a dungeon's rooms. */
 val GEN_LAYOUTS = setOf("dungeon")
 
-/** Icons bundled in static/icons.svg (from Lucide); a type's `icon` must be one of them. */
-val ICONS = setOf("map-pin", "castle", "route", "user", "drama", "package", "gem", "sword", "heart-crack", "flag", "scroll-text", "calendar", "skull", "door-open", "ghost", "hourglass", "swords", "circle")
+/**
+ * The icons a type can show: names in the design system's set (Tabler, served at /static/ds/dist/icons.svg). A type's
+ * `icon` must be one of them. To offer another, add it to the design system's set first, then name it here.
+ */
+val ICONS = setOf("map-pin", "building-castle", "route", "user", "masks-theater", "package", "diamond", "sword", "heart-broken", "flag", "script", "calendar", "skull", "door", "ghost", "hourglass", "swords", "circle")
+
+/** Icons that changed name when the app took the design system's set, so a module still naming the old one is told the new. */
+val RENAMED_ICONS = mapOf("castle" to "building-castle", "drama" to "masks-theater", "gem" to "diamond", "heart-crack" to "heart-broken",
+    "scroll-text" to "script", "door-open" to "door")
 
 /**
  * On the card, under each node linked via [rel], list the nodes linked to *it* via [show].

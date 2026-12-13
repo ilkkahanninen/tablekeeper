@@ -49,6 +49,9 @@ class ResolvedModule(
 
     fun label(typeId: String): String = types[typeId]?.label ?: typeId
 
+    /** [label] inside a sentence or after a verb: "landmark", "player character", but "NPC". */
+    fun labelInText(typeId: String): String = label(typeId).let { if (it.length > 1 && it[1].isUpperCase()) it else it.replaceFirstChar(Char::lowercase) }
+
     fun plural(typeId: String): String = types[typeId]?.let { it.plural ?: it.label + "s" } ?: typeId
 
     /** A node's props as form fields by name, leaving out those hidden by "x-hideIf" / "x-showIf". */
@@ -191,7 +194,7 @@ class ResolvedModule(
     /** The type's shape on the map; null = not drawn (no shape, or "none" to leave out an inherited one). */
     fun mapShape(typeId: String): String? = types[typeId]?.campaignMap?.shape?.takeIf { it != "none" }
 
-    /** The type's icon on screen, e.g. "castle" for a landmark (an id in static/icons.svg); "circle" if none is set. */
+    /** The type's icon on screen, e.g. "building-castle" for a landmark (a name in the design system's set); "circle" if none is set. */
     fun icon(typeId: String): String = types[typeId]?.icon ?: "circle"
 
     fun mapDepth(typeId: String): String? = types[typeId]?.campaignMap?.depth

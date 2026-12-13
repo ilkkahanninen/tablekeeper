@@ -1,10 +1,17 @@
-{# One debrief line (variables target: the node it saves to, r: DebriefRow). Saves just its own fields ("only"), so the
-   rest of the node is untouched; Done empties them (e.g. a finished beat) and reloads the debrief. #}
-<form class="debrief-row" hx-post="/c/{{ campaign.id }}/n/{{ target.id }}" hx-trigger="change"
-      hx-vals='{"autosave": "1"}' hx-target="#debrief-status">
+{# One debrief line (variables target: the node it saves to, of: that node's name, r: DebriefRow). Saves just its own
+   fields ("only"), so the rest of the node is untouched. Done empties them (e.g. a finished beat) and reloads the debrief. #}
+<form method="post" action="/c/{{ campaign.id }}/n/{{ target.id }}" data-ds-autosave data-ds-autosave-saved="{{ of }} saved."
+      hx-post="/c/{{ campaign.id }}/n/{{ target.id }}" hx-trigger="change, submit" hx-vals='{"autosave": "ds"}' hx-swap="none" novalidate>
   {% for f in r.fields %}<input type="hidden" name="only" value="{{ f.name }}">{% endfor %}
-  {% if r.label is not null %}<span class="row-label">{{ r.label }}</span>{% endif %}
-  {% for f in r.fields %}{% include "node/_field.peb" %}{% endfor %}
-  {% if r.done %}<button type="button" class="secondary" hx-post="/c/{{ campaign.id }}/n/{{ target.id }}"
-                         hx-vals='{"autosave": "1", "clear": "1", "refresh": "1"}' hx-target="#debrief-status">Done</button>{% endif %}
+  {% if r.label is not null %}
+    <fieldset class="ds-fieldset ds-fieldset--row">
+      <legend class="ds-fieldset__legend">{{ r.label }}</legend>
+      {% for f in r.fields %}{% include "node/_field.peb" with {"idPrefix": "d-" ~ target.id, "inline": false} %}{% endfor %}
+      {% if r.done %}<button type="button" class="ds-button" hx-post="/c/{{ campaign.id }}/n/{{ target.id }}"
+                             hx-vals='{"autosave": "ds", "clear": "1", "refresh": "1"}' hx-swap="none">Done<span class="ds-visually-hidden">: {{ r.label }} of {{ of }}</span></button>{% endif %}
+    </fieldset>
+  {% else %}
+    {% for f in r.fields %}{% include "node/_field.peb" with {"idPrefix": "d-" ~ target.id, "inline": true} %}{% endfor %}
+  {% endif %}
+  <button type="submit" class="ds-button ds-autosave__save">Save<span class="ds-visually-hidden"> {{ of }}</span></button>
 </form>

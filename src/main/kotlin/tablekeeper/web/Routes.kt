@@ -107,9 +107,15 @@ class Deps(
 
     /** After a link change: the node page's link parts, and an event that refreshes the Link box (limits may have changed). */
     suspend fun ApplicationCall.linksChanged(g: Game, n: Node) {
+        // A plain form post (scripts off) has no parts to swap: back to the page it came from
+        if (!isHtmx()) return respondRedirect(backTo("/c/${g.campaign.id}/n/${n.id}"))
         response.header("HX-Trigger", "links-changed")
         html("node/_links_changed.peb", nodePage.model(g.campaign, g.module, n))
     }
+
+    /** Where a plain form post goes back to: the campaign page it was sent from, or [fallback] when the browser doesn't say. */
+    fun ApplicationCall.backTo(fallback: String): String =
+        request.headers[HttpHeaders.Referrer]?.let { runCatching { java.net.URI(it).rawPath }.getOrNull() }?.takeIf { it.startsWith("/c/") } ?: fallback
 
     /**
      * Done, for a change made from another node's page (a session's debrief), so there are no page parts to swap.
@@ -140,6 +146,14 @@ const val DEBRIEF_CHANGED = "debrief-changed"
 private fun String?.toUuid(): UUID? = this?.let { runCatching { UUID.fromString(it) }.getOrNull() }
 
 /** The login page, then back to [next] (a path here) after. */
+/**
+ * A posted form. A browser's own submit sends a text area's line breaks as CR LF, and a script's request sends LF:
+ * both arrive here as LF, so a text is stored the same whichever way it was saved.
+ */
+suspend fun ApplicationCall.receiveForm(): Parameters = receiveParameters().let { posted ->
+    Parameters.build { posted.forEach { name, values -> appendAll(name, values.map { it.replace("\r\n", "\n") }) } }
+}
+
 fun loginUrl(next: String?): String =
     if (next == null || next == "/") "/login" else "/login?next=${next.encodeURLParameter()}"
 
@@ -155,17 +169,19 @@ fun Application.routes(d: Deps) = with(d) {
         staticResources("/static", "static")
         staticResources("/fonts", "fonts")   // the print fonts, for the print preview (Chromium serves them itself)
 
-        get("/") {
-            call.html("index.peb", mapOf(
-                "campaigns" to campaigns.list(call.user),
-                "modules" to modules.all,
-                "games" to modules.all.associate { it.id to it.name },   // module id -> name, for the Game column
-            ))
-        }
+        /** The home page. [refused]: the form that was refused ("create" or "import"), with [errors] by field. */
+        suspend fun ApplicationCall.home(refused: String? = null, errors: Map<String, String>? = null, name: String = "") = html("index.peb", mapOf(
+            "campaigns" to campaigns.list(user),
+            "modules" to modules.all,
+            "games" to modules.all.associate { it.id to it.name },   // module id -> name, for the Game column
+            "refused" to refused, "errors" to errors, "name" to name,
+        ), if (errors == null) HttpStatusCode.OK else HttpStatusCode.BadRequest)
+
+        get("/") { call.home() }
 
         post("/campaigns") {
-            val p = call.receiveParameters()
-            val name = p["name"]?.trim().orEmpty().ifEmpty { throw BadRequest("Name is required") }
+            val p = call.receiveForm()
+            val name = p["name"]?.trim().orEmpty().ifEmpty { return@post call.home("create", mapOf("name" to "Enter a name for the campaign")) }
             val module = modules.get(p["module"] ?: "heart")
             val c = campaigns.create(call.user, name, module.id)
             tables.seed(c.id, module.tables)   // the game's starter random tables, e.g. MÖRK BORG's dungeon tables
@@ -180,12 +196,18 @@ fun Application.routes(d: Deps) = with(d) {
                 if (part is PartData.FileItem && part.name == "file") bytes = part.provider().readRemaining().readByteArray()
                 part.dispose()
             }
-            val export = CampaignImport.parse(bytes?.takeIf { it.isNotEmpty() } ?: throw BadRequest("Choose a campaign file to import"))
-            val module = modules.all.firstOrNull { it.id == export.campaign.module }
-                ?: throw BadRequest("The file is for a game this Tablekeeper doesn't have: ${export.campaign.module}")
-            export.nodes.map { it.type }.distinct().filter { module.type(it) == null }.takeIf { it.isNotEmpty() }
-                ?.let { throw BadRequest("The file has node types ${module.name} doesn't know: ${it.joinToString()}") }
-            call.respondRedirect("/c/${transfer.import(call.user, export)}")
+            // A file that can't be imported: the home page again, saying why at the file field
+            val id = try {
+                val export = CampaignImport.parse(bytes?.takeIf { it.isNotEmpty() } ?: throw BadRequest("Choose a campaign file to import"))
+                val module = modules.all.firstOrNull { it.id == export.campaign.module }
+                    ?: throw BadRequest("The file is for a game this Tablekeeper doesn't have: ${export.campaign.module}")
+                export.nodes.map { it.type }.distinct().filter { module.type(it) == null }.takeIf { it.isNotEmpty() }
+                    ?.let { throw BadRequest("The file has node types ${module.name} doesn't know: ${it.joinToString()}") }
+                transfer.import(call.user, export)
+            } catch (e: BadRequest) {
+                return@post call.home("import", mapOf("file" to (e.message ?: "The file can't be imported")))
+            }
+            call.respondRedirect("/c/$id")
         }
 
         if (authMode == AuthMode.SESSION) authRoutes(d)

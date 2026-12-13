@@ -108,7 +108,7 @@ class Smoke(val client: HttpClient, val deps: Deps) {
 
     /** An autosave of [nid]'s form; the save status, which lists the errors if there are any. */
     suspend fun save(cid: UUID, nid: UUID, vararg form: Pair<String, String>): String =
-        post("/c/$cid/n/$nid", "autosave" to "1", *form).also { assertEquals(HttpStatusCode.OK, it.status) }.bodyAsText()
+        post("/c/$cid/n/$nid", "autosave" to "ds", *form).also { assertEquals(HttpStatusCode.OK, it.status) }.bodyAsText()
 
     fun node(cid: UUID, nid: UUID): Node = deps.graph.getNode(cid, nid) ?: error("No node $nid")
     fun nodes(cid: UUID): List<Node> = deps.graph.listNodesWithProps(cid)

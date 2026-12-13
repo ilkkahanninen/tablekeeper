@@ -7,7 +7,7 @@
       "linkSlots": [{"label": "Location", "rels": ["located_at:out"]}]
     },
     {
-      "id": "core.npc", "icon": "drama", "label": "NPC", "codePrefix": "N",
+      "id": "core.npc", "icon": "masks-theater", "label": "NPC", "codePrefix": "N",
       "linkSlots": [{"label": "Location", "rels": ["located_at:out"]}],
       "overview": {"columns": ["voice", "appearance", "dead"], "muted": "dead"},
       "print": {"summary": {"parts": ["{voice}", "{appearance}", "{dead}"]}, "subtitle": ["{@located_at:out}"]},
@@ -22,7 +22,7 @@
       "linkSlots": [{"label": "Location / carried by", "rels": ["located_at:out", "carries:in"]}]
     },
     {"id": "core.faction", "icon": "flag", "label": "Faction", "codePrefix": "G"},
-    {"id": "core.fact", "icon": "scroll-text", "label": "Fact", "codePrefix": "F"},
+    {"id": "core.fact", "icon": "script", "label": "Fact", "codePrefix": "F"},
     {
       "id": "core.session", "icon": "calendar", "label": "Session", "codePrefix": "S",
       "overview": {"sort": "date", "columns": ["date"]},

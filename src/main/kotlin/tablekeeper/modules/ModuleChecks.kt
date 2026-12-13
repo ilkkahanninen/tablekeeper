@@ -37,7 +37,7 @@ internal fun ResolvedModule.configErrors(): List<String> = types.values.flatMap 
         rel("context", def.context) +
         def.linkOrder.orEmpty().filter { it != "*" && it !in possibleLinkGroups(t) }
             .map { "$t: linkOrder '$it' is not a heading its links can have (${possibleLinkGroups(t).sorted().joinToString()})" } +
-        def.icon?.takeIf { it !in ICONS }?.let { "$t: icon '$it' is not one of ${ICONS.joinToString()}" } +
+        def.icon?.takeIf { it !in ICONS }?.let { RENAMED_ICONS[it]?.let { now -> "$t: icon '$it' is now '$now'" } ?: "$t: icon '$it' is not one of ${ICONS.joinToString()}" } +
         def.campaignMap?.shape?.takeIf { it !in MAP_SHAPES }?.let { "$t: campaignMap shape '$it' is not one of ${MAP_SHAPES.joinToString()}" } +
         def.campaignMap?.depth?.takeIf { p ->
             val s = props?.get(p)

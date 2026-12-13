@@ -69,7 +69,8 @@ class TransferSmokeTest {
     @Test
     fun `files that aren't campaigns, or are for a game it doesn't have, are refused with a reason`() = smoke {
         suspend fun refused(bytes: ByteArray) = import(bytes).also { assertEquals(HttpStatusCode.BadRequest, it.status) }.bodyAsText()
-        assertEquals("Not a Tablekeeper campaign file", refused("hello".toByteArray()))
+        // The reason comes back on the home page, at the file field
+        assertTrue("Not a Tablekeeper campaign file" in refused("hello".toByteArray()))
         val export = CampaignExport(campaign = tablekeeper.core.ExportedCampaign("Other", "nope"))
         assertTrue("nope" in refused(Json.bytes(export)))
         val unknownType = export.copy(campaign = tablekeeper.core.ExportedCampaign("Other", "heart"),

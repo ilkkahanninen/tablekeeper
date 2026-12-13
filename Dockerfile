@@ -9,6 +9,8 @@ WORKDIR /src
 # Dependencies first, so code changes don't re-download them
 COPY settings.gradle.kts build.gradle.kts gradle.properties ./
 RUN gradle dependencies --no-daemon -q > /dev/null || true
+# The design system submodule: its dist/, fonts/ and components/ are copied into the app's static files
+COPY designsystem ./designsystem
 COPY src ./src
 RUN gradle installDist --no-daemon -q
 # Just the Playwright jars, for installing Chromium below: unchanged by code changes, so that step stays cached

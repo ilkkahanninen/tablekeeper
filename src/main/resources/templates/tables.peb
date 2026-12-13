@@ -1,32 +1,25 @@
-{% extends "layout.peb" %}
+{% extends "shell.peb" %}
 
-{% block title %}Tables · {{ campaign.name }}{% endblock %}
-{% block crumbs %}
-  <span class="sep">/</span> <a href="/c/{{ campaign.id }}">{{ campaign.name }}</a>
-  <span class="sep">/</span> Tables
-{% endblock %}
+{% block title %}{% if errors is not null %}Error: {% endif %}Tables | {{ campaign.name }}{% endblock %}
+{% block nav_tables %}aria-current="page"{% endblock %}
 
 {% block content %}
+<nav class="ds-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/c/{{ campaign.id }}">{{ campaign.name }}</a></li>
+  </ol>
+</nav>
 <h1>Tables</h1>
 
-<form class="card inline" method="post" action="/c/{{ campaign.id }}/tables">
-  <input name="name" aria-label="Name" required>
-  <button>Add</button>
-</form>
-
-{% if missingSeeds > 0 %}
-  <form method="post" action="/c/{{ campaign.id }}/tables/seed"><button class="secondary">Add the game's tables</button></form>
-{% endif %}
-
 {% if tables is not empty %}
-  <div class="table-scroll">
-    <table class="overview">
-      <thead><tr><th></th><th>Items</th><th>Fields</th></tr></thead>
+  <div class="ds-table-scroll" role="region" aria-label="Tables" tabindex="0">
+    <table class="ds-table ds-table--fit">
+      <thead><tr><th scope="col">Table</th><th scope="col" class="ds-table__num">Items</th><th scope="col">Fills the fields</th></tr></thead>
       <tbody>
         {% for t in tables %}
           <tr>
-            <td><a href="/c/{{ campaign.id }}/tables/{{ t.id }}">{{ t.name }}</a></td>
-            <td>{{ t.list | length }}</td>
+            <th scope="row"><a href="/c/{{ campaign.id }}/tables/{{ t.id }}">{{ t.name }}</a></th>
+            <td class="ds-table__num">{{ t.list | length }}</td>
             <td>{% for f in t.fields %}{{ labels[f] | default(f) }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
           </tr>
         {% endfor %}
@@ -34,4 +27,22 @@
     </table>
   </div>
 {% endif %}
+
+<section class="ds-page__section" aria-labelledby="new-table">
+  <h2 id="new-table">New table</h2>
+  <form class="ds-form" method="post" action="/c/{{ campaign.id }}/tables" novalidate>
+    {% include "_errors.peb" with {"summary": "The table wasn’t added"} %}
+    <div class="ds-field">
+      <label class="ds-field__label" for="name">Name</label>
+      {% include "_field_error.peb" with {"field": "name"} %}
+      <input class="ds-input" id="name" name="name" autocomplete="off"{% if errors.name is not null %} aria-describedby="name-error" aria-invalid="true"{% endif %}>
+    </div>
+    <div class="ds-form__actions">
+      <button type="submit" class="ds-button ds-button--primary">Add table</button>
+      {# The game's starter tables this campaign hasn't got #}
+      {% if missingSeeds > 0 %}<button type="submit" form="seed" class="ds-button">Add the game’s tables</button>{% endif %}
+    </div>
+  </form>
+  {% if missingSeeds > 0 %}<form id="seed" method="post" action="/c/{{ campaign.id }}/tables/seed" hidden></form>{% endif %}
+</section>
 {% endblock %}

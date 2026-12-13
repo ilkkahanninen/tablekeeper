@@ -586,12 +586,13 @@ class GameModulesTest {
     }
 
     @Test
-    fun `every type has an icon that is in the bundled sprite`() {
-        val sprite = File("src/main/resources/static/icons.svg").readText()
-        assertEquals("castle", heart.icon("heart.landmark"))
+    fun `every type has an icon that is in the design system's set`() {
+        // The sprite the app serves: the design system's, copied under static/ds by the build
+        val sprite = javaClass.getResource("/static/ds/dist/icons.svg")?.readText() ?: error("The design system's icons are not in the build")
+        assertEquals("building-castle", heart.icon("heart.landmark"))
         assertEquals("map-pin", heart.icon("heart.minor_location"), "inherited from core.place")
         assertEquals("user", heart.icon("heart.pc"), "inherited from core.pc")
-        for (icon in ICONS) assertTrue("<symbol id=\"$icon\"" in sprite, "$icon is in icons.svg")
+        for (icon in ICONS) assertTrue("<symbol id=\"$icon\"" in sprite, "$icon is in the design system's icons")
         for (t in heart.nodeTypes) assertTrue(heart.icon(t.id) in ICONS, "${t.id}: ${heart.icon(t.id)}")
     }
 
@@ -791,6 +792,20 @@ class GameModulesTest {
         val e = assertFailsWith<IllegalArgumentException> { GameModules.load(dir.path) }.message.orEmpty()
         assertTrue("'mapShape' is now 'campaignMap.shape'" in e, e)
         assertTrue("its list is 'overview.columns'" in e, e)
+        dir.deleteRecursively()
+    }
+
+    @Test
+    fun `an icon's old name fails module load with its new name`() {
+        val dir = Files.createTempDirectory("modules").toFile()
+        File(dir, "bad").mkdirs()
+        File(dir, "bad/module.json").writeText(
+            """{"id": "bad", "name": "Bad", "nodeTypes": [{"id": "bad.place", "label": "Place", "codePrefix": "P", "icon": "castle"}, {"id": "bad.thing", "label": "Thing", "codePrefix": "T", "icon": "nonsense"}]}"""
+        )
+        val e = assertFailsWith<IllegalArgumentException> { GameModules.load(dir.path) }.message.orEmpty()
+        assertTrue("icon 'castle' is now 'building-castle'" in e, e)
+        assertTrue("icon 'nonsense' is not one of" in e, e)
+        for ((old, now) in RENAMED_ICONS) assertTrue(old !in ICONS && now in ICONS, "$old to $now")
         dir.deleteRecursively()
     }
 

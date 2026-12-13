@@ -1,0 +1,9 @@
+{% extends "shell.peb" %}
+
+{% block title %}Delete {{ displayTitle }} | {{ campaign.name }}{% endblock %}
+{% block nav_campaign %}aria-current="page"{% endblock %}
+
+{% block content %}
+<h1>Delete {{ displayTitle }}?</h1>
+{% include "node/_delete.peb" with {"inDialog": false} %}
+{% endblock %}

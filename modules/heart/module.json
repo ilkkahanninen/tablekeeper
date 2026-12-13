@@ -56,7 +56,7 @@
       ]
     },
     {
-      "id": "core.npc", "icon": "drama",
+      "id": "core.npc", "icon": "masks-theater",
       "quickCreate": [
         {"type": "heart.resource", "rel": "carries:out"},
         {"type": "heart.equipment", "rel": "carries:out"},
@@ -66,7 +66,7 @@
   ],
   "nodeTypes": [
     {
-      "id": "heart.landmark", "icon": "castle", "overview": {"columns": ["tier", "stress", "domains"]},
+      "id": "heart.landmark", "icon": "building-castle", "overview": {"columns": ["tier", "stress", "domains"]},
       "extends": "core.place", "label": "Landmark", "codePrefix": "L", "campaignMap": {"depth": "tier"},
       "print": {"nested": [{"rel": "part_of:in", "show": "located_at:in"}]},
       "linkOrder": ["Reached via", "Resources", "Equipment", "*", "Featured in"],
@@ -142,14 +142,14 @@
           ],
           "title": "Class",
           "x-enumNotes": {
-            "Cleaver": "Opportunities to hunt and to explore Wild and Cursed domains; Normal-ish people to compare themselves to so they can feel monstrous; Weaker enemies to terrify and huge enemies to bring down with a concerted effort; Body-horror; Havens to be unsettling in and places where they're welcome.",
+            "Cleaver": "Opportunities to hunt and to explore Wild and Cursed domains; Normal-ish people to compare themselves to so they can feel monstrous; Weaker enemies to terrify and huge enemies to bring down with a concerted effort; Body-horror; Havens to be unsettling in and places where they’re welcome.",
             "Deadwalker": "Travel; Mysticism and ritual; Ghosts and the undead; Otherworlds and fractures; Practical applications of religious rites; Meeting weird hermits who dispense semi-useless wisdom; Stealing things from heaven.",
-            "Deep Apiarist": "Technology sufficiently advanced as to be indistinguishable from magic; To encounter chaos and attempt to control it; To create and build structures; To help others, even if it creeps out the people they're helping; To understand and combat the machinations of the Heart Itself.",
+            "Deep Apiarist": "Technology sufficiently advanced as to be indistinguishable from magic; To encounter chaos and attempt to control it; To create and build structures; To help others, even if it creeps out the people they’re helping; To understand and combat the machinations of the Heart Itself.",
             "Heretic": "The Moon Beneath, and the temple of the same; Weird cults and sects within the Damnic church to explore and exploit; Religion and different ways of dealing with the stresses of living in the City Beneath; Opportunities to be helpful and opportunities to be weird, potentially both at the same time.",
-            "Hound": "Havens with problems to solve; People who need things; Mortal concerns, a hot meal and a strong drink; Defending the defenceless, especially if they get to reinforce a structure as part of it; Living up to the expectations of those who've come before you.",
+            "Hound": "Havens with problems to solve; People who need things; Mortal concerns, a hot meal and a strong drink; Defending the defenceless, especially if they get to reinforce a structure as part of it; Living up to the expectations of those who’ve come before you.",
             "Incarnadine": "Fallible people with limited power and exploitable flaws; Establishing connections and strengthening havens; Talking to and taking advantage of rubes; People who underestimate them then receive their comeuppance; Schemes, gambits and ruses; The finer things in life; Markets, traders and deals.",
             "Junk Mage": "The occult, in all its forms, especially if those forms can be used for personal gain; An opportunity to use their very specific abilities (eat gold, breathe water, mould stone like sand, etc.); Trouble to dramatically run away from or cunningly avoid; Stores of knowledge and hidden secrets; Someone telling them that this magic is Too Powerful For Them, almost as a dare.",
-            "Vermissian Knight": "To explore and witness strange and unseen sights; To protect others, whether they're NPCs or PCs; To venture into the twisted world of the Vermissian network; To find uncanny technology and try to use it; To fight, and win by the skin of their teeth.",
+            "Vermissian Knight": "To explore and witness strange and unseen sights; To protect others, whether they’re NPCs or PCs; To venture into the twisted world of the Vermissian network; To find uncanny technology and try to use it; To fight, and win by the skin of their teeth.",
             "Witch": "To misbehave and freak people out; To be respected and feared by NPCs; To meet emissaries of the Heart Itself and engage in its machinations; To unleash their True Form in the most effective possible place; To meet heartsblood creatures and bond with them."
           }
         },
@@ -179,7 +179,7 @@
             "Delve": "Kit that makes moving through unstable or unusual terrain easier.",
             "Kill": "Weapons, or things that can be used as weapons.",
             "Mend": "Gear that lets a character heal or resupply whilst on a journey.",
-            "Miscellaneous": "Anything that doesn't fit into one of the three above categories."
+            "Miscellaneous": "Anything that doesn’t fit into one of the three above categories."
           }
         },
         "quality": {
@@ -202,17 +202,17 @@
           "x-enumDescriptions": {
             "Block": "+1 Blood protection.",
             "Bloodbound": "Mark D4 stress to Blood to roll with mastery when using this equipment for the rest of the situation.",
-            "Brutal": "When you roll for stress against an adversary when using this item, roll two dice and pick the highest. Multiple instances of this tag stack: if you managed to get it three times, you'd roll four dice and pick the highest when calculating stress.",
+            "Brutal": "When you roll for stress against an adversary when using this item, roll two dice and pick the highest. Multiple instances of this tag stack: if you managed to get it three times, you’d roll four dice and pick the highest when calculating stress.",
             "Conduit": "Mark D4 stress to Mind to roll with mastery when using this equipment for the rest of the situation.",
-            "Dangerous": "When you roll this item's dice and roll the maximum amount, mark D6 stress to Blood.",
+            "Dangerous": "When you roll this item’s dice and roll the maximum amount, mark D6 stress to Blood.",
             "Debilitating": "Once per situation, when you inflict stress with this item to one or more targets, the next attack made against them is rolled with mastery.",
             "Degenerating": "If you take damage from a weapon with this tag, roll Endure+[Domain] at the end of the situation. On a failure, mark D6 stress; on a partial success, mark D4 stress; on a success, mark none.",
-            "Distressing": "When you roll this item's dice and roll the maximum amount, mark D6 stress to Mind.",
+            "Distressing": "When you roll this item’s dice and roll the maximum amount, mark D6 stress to Mind.",
             "Double-Barreled": "As Reload, but you can use the item twice before reloading.",
-            "Expensive": "When you roll this item's dice and roll the maximum amount, mark D6 stress to Supplies.",
+            "Expensive": "When you roll this item’s dice and roll the maximum amount, mark D6 stress to Supplies.",
             "Extreme Range": "This item can be used at extreme range.",
             "Limited X": "You can use this X times before it gives out.",
-            "Loud": "When you roll this item's dice and roll the maximum amount, mark D6 stress to Fortune.",
+            "Loud": "When you roll this item’s dice and roll the maximum amount, mark D6 stress to Fortune.",
             "Obscuring": "The bearer and any nearby allies reduce the damage of incoming and outgoing ranged weapons by 1 step.",
             "One-shot": "This equipment takes a very long time to prepare, so you can only use it once per situation.",
             "Piercing": "You cannot reduce stress inflicted by this equipment with Blood protection, and adversaries do not benefit from their Protection value.",
@@ -226,14 +226,14 @@
             "Tiring": "When you fail an action using this equipment, the size of its stress dice decreases by 1 for the remainder of the situation.",
             "Trusty": "When you roll for stress marked against a delve while using this item, roll two dice and pick the highest. Multiple instances of this tag stack as per the Brutal tag.",
             "Unreliable": "When you fail an action using this equipment, it cannot be used for the remainder of the situation if in a landmark or for the remainder of the journey if on a delve.",
-            "Wyrd": "When you roll this item's dice and roll the maximum amount, mark D6 stress to Echo."
+            "Wyrd": "When you roll this item’s dice and roll the maximum amount, mark D6 stress to Echo."
           }
         },
         "limitedUses": {"type": "integer", "title": "Limited uses", "minimum": 1, "x-showIf": {"tags": ["Limited X"]}}
       }
     },
     {
-      "id": "heart.fallout", "icon": "heart-crack", "label": "Fallout", "codePrefix": "FO",
+      "id": "heart.fallout", "icon": "heart-broken", "label": "Fallout", "codePrefix": "FO",
       "checklists": [{"rel": "suffers:in", "types": ["heart.pc"]}],
       "print": {"summary": {"group": "Fallouts", "parts": ["{type}", "{resistance}", "{description}"]}},
       "overview": {"columns": ["type", "resistance", "@suffers:in"]},
@@ -257,7 +257,7 @@
       }
     },
     {
-      "id": "heart.resource", "icon": "gem", "print": {"summary": {"parts": ["{die.value}", "{tags}"]}},
+      "id": "heart.resource", "icon": "diamond", "print": {"summary": {"parts": ["{die.value}", "{tags}"]}},
       "overview": {"columns": ["die", "tags"]}, "extends": "core.item", "label": "Resource", "codePrefix": "R",
       "props": {
         "die": {
@@ -273,12 +273,12 @@
           "x-enumDescriptions": {
             "Awkward": "The resource is heavy or hard to carry.",
             "Beacon": "The resource attracts something dangerous towards its position.",
-            "Deteriorating": "The resource is breaking down, rotting or rusting and you'll need to get it to a new owner quickly.",
+            "Deteriorating": "The resource is breaking down, rotting or rusting and you’ll need to get it to a new owner quickly.",
             "Fragile": "The resource will be destroyed if dropped or damaged.",
             "Harmful": "The resource has the capacity to harm those who carry it via black magic, illness or strange energies.",
             "Niche": "The resource is only valuable to a very select group of people.",
             "Mobile": "If left unattended, the resource will leave of its own accord.",
-            "Taboo": "The resource isn't accepted for barter in most haunts (e.g. organs from heartsblooded people, gold teeth or certain narcotics).",
+            "Taboo": "The resource isn’t accepted for barter in most haunts (e.g. organs from heartsblooded people, gold teeth or certain narcotics).",
             "Volatile": "The resource may explode if mistreated."
           }
         }

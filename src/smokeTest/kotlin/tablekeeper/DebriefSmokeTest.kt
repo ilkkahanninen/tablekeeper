@@ -20,7 +20,7 @@ class DebriefSmokeTest {
         assertEquals(listOf("Cleaver", "Found the Hound", "Pay the debt"), node(cid, pc).props.let { listOf(it["class"], it["beat1"], it["beat2"]) })
 
         // Done: the beat's fields emptied, and the debrief told to reload
-        val done = post("/c/$cid/n/$pc", "autosave" to "1", "only" to "beat1Type", "only" to "beat1", "clear" to "1", "refresh" to "1")
+        val done = post("/c/$cid/n/$pc", "autosave" to "ds", "only" to "beat1Type", "only" to "beat1", "clear" to "1", "refresh" to "1")
         assertEquals("debrief-changed", done.headers["HX-Trigger"])
         assertEquals(listOf("Cleaver", null, "Pay the debt"), node(cid, pc).props.let { listOf(it["class"], it["beat1"], it["beat2"]) })
 

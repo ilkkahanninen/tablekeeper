@@ -1,50 +1,57 @@
 {# After play (module "debrief"): the packet's characters, NPCs and items, editable in place. Every control saves to its
-   own node; adding something or pressing Done reloads this section (event "debrief-changed"). Errors land in #debrief-status. #}
-<section id="debrief" class="card debrief" hx-get="/c/{{ campaign.id }}/n/{{ node.id }}/debrief"
+   own node: the design system's autosave marks it and tells the status line, and says why when a change is refused (a full
+   link limit). Adding something or pressing Done reloads this section (event "debrief-changed"). It takes the focus then,
+   if the control that had it is gone (ui.js). #}
+<section id="debrief" class="tk-stack" tabindex="-1" aria-labelledby="debrief-title" hx-get="/c/{{ campaign.id }}/n/{{ node.id }}/debrief"
          hx-trigger="debrief-changed from:body" hx-swap="outerHTML">
-  <h2>Debrief</h2>
-  <div id="debrief-status" aria-live="polite"></div>
+  <h2 id="debrief-title">Debrief</h2>
   {% for sec in debrief %}
-    <h3>{{ sec.label }}</h3>
-    {% for it in sec.items %}
-      <div class="debrief-item{% if it.muted %} muted{% endif %}">
-        <div class="debrief-head">
-          {% include "node/_icon.peb" with {"type": it.node.type, "code": it.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ it.node.id }}">{{ it.display }}</a>
-          {% for s in it.slots %}
-            <form class="debrief-slot" hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/slot" hx-trigger="change"
-                  hx-vals='{"quiet": "1"}' hx-swap="none">
-              <input type="hidden" name="slot" value="{{ s.index }}">
-              {% include "node/_slot_select.peb" with {"s": s, "label": true} %}
-            </form>
-          {% endfor %}
-          {% for r in it.rows %}{% if r.label is null %}{% include "node/_debrief_row.peb" with {"target": it.node, "r": r} %}{% endif %}{% endfor %}
-        </div>
-        {% for r in it.rows %}{% if r.label is not null %}{% include "node/_debrief_row.peb" with {"target": it.node, "r": r} %}{% endif %}{% endfor %}
-        {% for l in it.links %}
-          <div class="debrief-links">
-            <h4>{{ l.label }}</h4>
-            {% for li in l.items %}
-              <div class="debrief-linked">
-                {% include "node/_icon.peb" with {"type": li.node.type, "code": li.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ li.node.id }}">{{ li.display }}</a>
-                {% for r in li.rows %}{% include "node/_debrief_row.peb" with {"target": li.node, "r": r} %}{% endfor %}
-                {# Removes it from this character only; the fallout itself stays, to reuse later #}
-                {% if l.remove %}<button class="unlink" aria-label="Remove {{ li.display }}" title="Remove"
-                        hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/unlink"
-                        hx-vals='{"quiet": "1", "refresh": "1", "rel": "{{ l.option.key }}", "other": "{{ li.node.id }}"}' hx-swap="none"
-                        hx-confirm="Remove {{ li.node.code }} {{ li.display }} from {{ it.display }}?">×</button>{% endif %}
-              </div>
-            {% endfor %}
-            {% if l.createKey is not null %}
-              <form class="create-row" hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create"
-                    hx-vals='{"quiet": "1", "refresh": "1"}' hx-swap="none">
-                <input type="hidden" name="choice" value="{{ l.createKey }}">
-                <input name="title" aria-label="New {{ l.label }}" autocomplete="off">
-                <button>Add</button>
+    <section class="tk-stack" aria-labelledby="debrief-{{ loop.index }}">
+      <h3 id="debrief-{{ loop.index }}">{{ sec.label }}</h3>
+      {% for it in sec.items %}
+        {% set item = loop.index %}
+        <div class="tk-group">
+          <div class="tk-row">
+            <span>{% include "_type_icon.peb" with {"type": it.node.type, "code": it.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ it.node.id }}">{{ it.display }}</a></span>
+            {% for s in it.slots %}
+              <form method="post" action="/c/{{ campaign.id }}/n/{{ it.node.id }}/slot" data-ds-autosave data-ds-autosave-saved="{{ s.label }} of {{ it.display }} saved."
+                    hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/slot" hx-trigger="change, submit" hx-vals='{"quiet": "1"}' hx-swap="none">
+                <input type="hidden" name="slot" value="{{ s.index }}">
+                {% include "node/_slot_select.peb" with {"s": s, "label": true, "id": null} %}
+                <button type="submit" class="ds-button ds-autosave__save">Save<span class="ds-visually-hidden"> {{ s.label }} of {{ it.display }}</span></button>
               </form>
-            {% endif %}
+            {% endfor %}
+            {% for r in it.rows %}{% if r.label is null %}{% include "node/_debrief_row.peb" with {"target": it.node, "of": it.display, "r": r} %}{% endif %}{% endfor %}
           </div>
-        {% endfor %}
-      </div>
-    {% endfor %}
+          {% for r in it.rows %}{% if r.label is not null %}{% include "node/_debrief_row.peb" with {"target": it.node, "of": it.display, "r": r} %}{% endif %}{% endfor %}
+          {% for l in it.links %}
+            <section class="tk-group tk-indent" aria-labelledby="debrief-{{ it.node.id }}-{{ loop.index }}">
+              <h4 class="ds-list__label" id="debrief-{{ it.node.id }}-{{ loop.index }}">{{ l.label }}</h4>
+              {% for li in l.items %}
+                <div class="tk-row">
+                  <span>{% include "_type_icon.peb" with {"type": li.node.type, "code": li.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ li.node.id }}">{{ li.display }}</a></span>
+                  {% for r in li.rows %}{% include "node/_debrief_row.peb" with {"target": li.node, "of": li.display, "r": r} %}{% endfor %}
+                  {# Takes it from this character only. The thing itself stays, to use again. #}
+                  {% if l.remove %}<span data-ds-autosave data-ds-autosave-saved="{{ li.display }} removed from {{ it.display }}."><button type="button" class="ds-icon-button" aria-label="Remove {{ li.display }} from {{ it.display }}" data-ds-tooltip
+                          hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/unlink"
+                          hx-vals='{"quiet": "1", "refresh": "1", "rel": "{{ l.option.key }}", "other": "{{ li.node.id }}"}' hx-swap="none"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#x"/></svg></button></span>{% endif %}
+                </div>
+              {% endfor %}
+              {% if l.createKey is not null %}
+                <form class="ds-field" method="post" action="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create" data-ds-autosave data-ds-autosave-saved="Added to {{ it.display }}." hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create"
+                      hx-vals='{"quiet": "1", "refresh": "1"}' hx-swap="none">
+                  <input type="hidden" name="choice" value="{{ l.createKey }}">
+                  <label class="ds-field__label" for="add-{{ it.node.id }}-{{ loop.index }}">Add to {{ l.label }}</label>
+                  <div class="ds-field__row">
+                    <input class="ds-input ds-input--chars-20" id="add-{{ it.node.id }}-{{ loop.index }}" name="title" autocomplete="off">
+                    <button type="submit" class="ds-button">Add</button>
+                  </div>
+                </form>
+              {% endif %}
+            </section>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </section>
   {% endfor %}
 </section>

@@ -1,16 +1,20 @@
 {# Checklists (module "checklists"), e.g. a session's landmarks and characters: ticking links, unticking unlinks.
    Sent out-of-band after link changes, so unlinking under Links unticks the box. #}
-<div id="checklists"{% if oob %} hx-swap-oob="true"{% endif %}>
+<div id="checklists" class="tk-stack"{% if oob %} hx-swap-oob="true"{% endif %}{% if checklists is empty %} hidden{% endif %}>
   {% for cl in checklists %}
-    <fieldset class="checklist">
-      <legend>{{ cl.label }}</legend>
-      {% for it in cl.items %}
-        <form hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/check" hx-trigger="change" hx-target="#linked" hx-swap="outerHTML">
-          <input type="hidden" name="rel" value="{{ cl.option.key }}">
-          <input type="hidden" name="other" value="{{ it.id }}">
-          <label class="check"><input type="checkbox" name="checked"{% if it.checked %} checked{% endif %}> {% include "node/_icon.peb" with {"type": it.type, "code": it.code} %} {{ it.title }}</label>
-        </form>
-      {% endfor %}
+    <fieldset class="ds-fieldset">
+      <legend class="ds-fieldset__legend">{{ cl.label }}</legend>
+      <div class="ds-choices">
+        {% for it in cl.items %}
+          <form method="post" action="/c/{{ campaign.id }}/n/{{ node.id }}/check" data-ds-autosave data-ds-autosave-saved="{{ cl.label }} saved."
+                hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/check" hx-trigger="change, submit" hx-target="#linked" hx-swap="outerHTML">
+            <input type="hidden" name="rel" value="{{ cl.option.key }}">
+            <input type="hidden" name="other" value="{{ it.id }}">
+            <label class="ds-choice"><input type="checkbox" name="checked"{% if it.checked %} checked{% endif %}> <span>{% include "_type_icon.peb" with {"type": it.type, "code": it.code} %} {{ it.title }}</span></label>
+            <button type="submit" class="ds-button ds-autosave__save">Save<span class="ds-visually-hidden"> {{ it.title }}</span></button>
+          </form>
+        {% endfor %}
+      </div>
     </fieldset>
   {% endfor %}
 </div>

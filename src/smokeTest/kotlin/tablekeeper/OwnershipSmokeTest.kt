@@ -18,7 +18,7 @@ class OwnershipSmokeTest {
         listOf("", "/map", "/map.pdf", "/print", "/print.pdf", "/export.json", "/tables", "/tables/$tid", "/find?q=D", "/n/$l", "/n/$l/print.pdf", "/n/$l/debrief")
             .forEach { assertEquals(HttpStatusCode.NotFound, get("/c/$cid$it", user = "bob").status, "GET $it") }
         listOf("" to arrayOf("name" to "Bob's now"), "/nodes" to arrayOf("type" to "core.npc"), "/delete" to emptyArray(),
-            "/n/$l" to arrayOf("autosave" to "1", "body" to "Bob was here"), "/n/$l/delete" to emptyArray(),
+            "/n/$l" to arrayOf("autosave" to "ds", "body" to "Bob was here"), "/n/$l/delete" to emptyArray(),
             "/tables/$tid/delete" to emptyArray(), "/generate/x" to emptyArray())
             .forEach { (path, form) -> assertEquals(HttpStatusCode.NotFound, post("/c/$cid$path", *form, user = "bob").status, "POST $path") }
 
