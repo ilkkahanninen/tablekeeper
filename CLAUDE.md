@@ -41,7 +41,7 @@ Every screen is built from the design system in `designsystem/` (a git submodule
 - Find is the design system's command palette (Ctrl or ⌘ K). It lists the page's commands (`data-ds-command`) and asks `/c/{id}/find` for the campaign's pages, which `_find.peb` returns as plain links.
 - A view has one primary button: the page's own form's. Create in the header is a plain button.
 - A page of several sections sits on one grid (the design system's P7.16). Tables that follow each other are `ds-table--lead`, a section's Create is in its `ds-page__section-header`, and short lists go in `ds-page__aside` beside `ds-page__main`. On the campaign page `Overview.layout` decides which sections are short lists: a name and at most one more column. Text to look things up in is a `ds-sheet` (the Inspiration view).
-- On screen a node is shown by its type icon (`_type_icon.peb`, needs `module` in the model, named "Landmark L1", in the accent), never by its code. Prints keep codes. A type's `icon` is a name in the design system's set and one of `ICONS` (`ModuleDef.kt`). A new icon is added to the design system first.
+- On screen a node is shown by its type icon (`_type_icon.peb`, needs `module` in the model, named "Landmark L1", in the complement), never by its code. Prints keep codes. A type's `icon` is a name in the design system's set and one of `ICONS` (`ModuleDef.kt`). A new icon is added to the design system first.
 - Copy follows the design system's rules (P9): no taglines or helper text a better layout would make needless, no centre dots, dashes or semicolons in the interface's own words. A game's rule texts are quoted as the book words them.
 - Prefer module data and shared partials over one-off markup.
 
