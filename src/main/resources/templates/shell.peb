@@ -84,7 +84,8 @@
       </ul>
     </nav>
   {% endif %}
-  <main id="main" tabindex="-1">
+  {# main_class: "task" for a page of one short task, such as signing in: its column sits in the middle #}
+  <main id="main" tabindex="-1"{% block main_class %}{% endblock %}>
     {% block content %}{% endblock %}
   </main>
   {# The page's one live region and status line, present and empty from the start #}

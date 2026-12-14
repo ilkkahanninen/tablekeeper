@@ -2,6 +2,8 @@
 
 {% block title %}{% if error is not null %}Error: {% endif %}Log in | Tablekeeper{% endblock %}
 
+{% block main_class %} class="task"{% endblock %}
+
 {% block content %}
 <h1>Log in</h1>
 <form method="post" action="/login" novalidate>

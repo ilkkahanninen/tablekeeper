@@ -2,6 +2,8 @@
 
 {% block title %}{% if errors is not null %}Error: {% endif %}Change password | Tablekeeper{% endblock %}
 
+{% block main_class %} class="task"{% endblock %}
+
 {% block content %}
 {# Change password; the other browsers logged in as this user are logged out #}
 <h1>Change password</h1>
