@@ -102,7 +102,7 @@ class VisualTest {
                 p.click("button[aria-controls=create-menu]"); p.waitForSelector("#create-menu:popover-open")
             })
             add(Screen("campaign-find", "/c/$morkborg", enforced = true) { p ->
-                p.click("[data-ds-palette-open]"); p.fill("dialog.ds-palette input", "a"); p.waitForSelector("dialog.ds-palette .ds-palette__group-label >> text=Pages")
+                p.click("[data-ds-palette-open]"); p.fill("dialog[data-ds-palette] input", "a"); p.waitForSelector("dialog[data-ds-palette] li[role=presentation] >> text=Pages")
             })
             add(Screen("campaign-menu", "/c/$heart", enforced = true) { p ->
                 p.click("button[aria-controls=campaign-menu]"); p.waitForSelector("#campaign-menu:popover-open")
@@ -118,11 +118,11 @@ class VisualTest {
             add(Screen("campaign-name-saved", "/c/$fresh", enforced = true) { p ->
                 val name = p.inputValue("input[name=name]")
                 p.fill("input[name=name]", if (name.endsWith(" II")) name.removeSuffix(" II") else "$name II"); p.press("input[name=name]", "Tab")
-                p.waitForSelector(".ds-status [role=status] >> text=Name saved.")
+                p.waitForSelector("[data-ds-status] [role=status] >> text=Name saved.")
             })
             add(Screen("campaign-name-refused", "/c/$fresh", enforced = true) { p ->
                 p.fill("input[name=name]", ""); p.press("input[name=name]", "Tab")
-                p.waitForSelector(".ds-status [role=alert] >> text=Not saved")
+                p.waitForSelector("[data-ds-status] [role=alert] >> text=Not saved")
             })
             // A page of each type. A session's page holds the debrief.
             for (cid in listOf(heart, morkborg)) for (n in SmokeDb.deps.graph.listNodesWithProps(cid).distinctBy { it.type }.sortedBy { it.type })
@@ -142,10 +142,10 @@ class VisualTest {
             add(Screen("node-mention", landmark, enforced = true) { p ->
                 p.click("[data-ds-inplace]:has(#input-body) [data-ds-inplace-edit]"); p.waitForSelector("#input-body:focus")
                 p.keyboard().type(" [[S")
-                p.waitForSelector(".ds-combobox__popup:popover-open [role=option]")
+                p.waitForSelector("[popover]:popover-open [role=option]")
             })
             add(Screen("node-link-search", landmark, enforced = true) { p ->
-                p.fill("#link-q", "s"); p.waitForSelector("#link-results .ds-list__item")
+                p.fill("#link-q", "s"); p.waitForSelector("#link-results li > :first-child")
             })
             add(Screen("node-create-linked", landmark, enforced = true) { p ->
                 p.click("button[aria-controls=create-linked]"); p.waitForSelector("#create-linked:popover-open")
@@ -157,14 +157,14 @@ class VisualTest {
                 val text = p.inputValue("#input-body")
                 val next = if (text.endsWith(" Again.")) text.removeSuffix(" Again.") else "$text Again."
                 p.fill("#input-body", next); p.press("#input-body", "Tab")
-                p.waitForSelector(".ds-status [role=status] >> text=Changes saved.")
+                p.waitForSelector("[data-ds-status] [role=status] >> text=Changes saved.")
                 p.waitForSelector("#view-body:not([hidden])")
                 check(next.endsWith(" Again.") == (p.textContent("#view-body") ?: "").contains("Again.")) { "The formatted notes don't show the saved text: ${p.textContent("#view-body")}" }
                 check(p.isHidden("#input-body")) { "The notes' text box is still showing after the save" }
             })
             add(Screen("node-title-refused", landmark, enforced = true) { p ->
                 p.fill("input[name=title]", ""); p.press("input[name=title]", "Tab")
-                p.waitForSelector(".ds-status [role=alert] >> text=Not saved")
+                p.waitForSelector("[data-ds-status] [role=alert] >> text=Not saved")
             })
             add(Screen("view-inspiration", "/c/$heart/v/inspiration", enforced = true))
             add(Screen("view-inspiration-empty", "/c/$freshHeart/v/inspiration", enforced = true))
@@ -183,7 +183,7 @@ class VisualTest {
                 p.click("button[aria-controls=create-menu]"); p.waitForSelector("#create-menu:popover-open")
             })
             add(Screen("tables-find", "/c/$morkborg/tables", enforced = true) { p ->
-                p.click("[data-ds-palette-open]"); p.fill("dialog.ds-palette input", "a"); p.waitForSelector("dialog.ds-palette .ds-palette__group-label >> text=Pages")
+                p.click("[data-ds-palette-open]"); p.fill("dialog[data-ds-palette] input", "a"); p.waitForSelector("dialog[data-ds-palette] li[role=presentation] >> text=Pages")
             })
             // A table's page, its Delete question as a dialog and as a page, and a name the server refuses
             SmokeDb.deps.tables.list(fresh).firstOrNull()?.let { t ->
@@ -193,12 +193,12 @@ class VisualTest {
                 add(Screen("table-delete-page", "$table/delete", enforced = true))
                 add(Screen("table-name-refused", table, enforced = true) { p ->
                     p.fill("input[name=name]", ""); p.press("input[name=name]", "Tab")
-                    p.waitForSelector(".ds-status [role=alert] >> text=Not saved: Enter a name for the table")
+                    p.waitForSelector("[data-ds-status] [role=alert] >> text=Not saved: Enter a name for the table")
                 })
                 // A change saves, and the page says so
                 add(Screen("table-saved", table, enforced = true) { p ->
-                    p.check("input[name=mix]"); p.waitForSelector(".ds-status [role=status] >> text=Table saved.")
-                    p.uncheck("input[name=mix]"); p.waitForSelector(".ds-status [role=status] >> text=Table saved.")
+                    p.check("input[name=mix]"); p.waitForSelector("[data-ds-status] [role=status] >> text=Table saved.")
+                    p.uncheck("input[name=mix]"); p.waitForSelector("[data-ds-status] [role=status] >> text=Table saved.")
                 })
             }
             add(Screen("tables-empty", "/c/$heart/tables", enforced = true))
@@ -261,18 +261,18 @@ class VisualTest {
         browser.newContext(Browser.NewContextOptions().setViewportSize(900, 800).setJavaScriptEnabled(false).setExtraHTTPHeaders(headers)).use { context ->
             val page = context.newPage()
             page.navigate("${VisualApp.open}/c/$tables/tables/${table.id}")
-            assertTrue(page.isVisible("#table-form .ds-autosave__save"), "The table's Save button doesn't show with scripts off")
+            assertTrue(page.isVisible("#table-form [data-ds-autosave-save]"), "The table's Save button doesn't show with scripts off")
             page.fill("input[name=name]", "Renamed without scripts")
-            page.click("#table-form .ds-autosave__save")
+            page.click("#table-form [data-ds-autosave-save]")
             page.waitForLoadState(LoadState.NETWORKIDLE)
             assertTrue(page.url().endsWith("/tables/${table.id}"), "After the save the browser is at ${page.url()}")
             assertEquals("Renamed without scripts", SmokeDb.deps.tables.get(tables, table.id)?.name)
             assertEquals(table.items, SmokeDb.deps.tables.get(tables, table.id)?.items, "Saving with the button changed the table's items")
 
             page.navigate("${VisualApp.open}/c/$cid/n/${node.id}")
-            assertTrue(page.isVisible("#title-form .ds-autosave__save"), "The title's Save button doesn't show with scripts off")
+            assertTrue(page.isVisible("#title-form [data-ds-autosave-save]"), "The title's Save button doesn't show with scripts off")
             page.fill("input[name=title]", "Titled without scripts")
-            page.click("#title-form .ds-autosave__save")
+            page.click("#title-form [data-ds-autosave-save]")
             page.waitForLoadState(LoadState.NETWORKIDLE)
             assertEquals("Titled without scripts", SmokeDb.deps.graph.getNode(cid, node.id)?.title)
             assertEquals(node.props, SmokeDb.deps.graph.getNode(cid, node.id)?.props, "Saving the title alone changed the page's fields")
@@ -280,7 +280,7 @@ class VisualTest {
         browser.newContext(Browser.NewContextOptions().setViewportSize(900, 800).setExtraHTTPHeaders(headers)).use { context ->
             val page = context.newPage()
             page.navigate("${VisualApp.open}/c/$tables/tables/${table.id}")
-            assertTrue(page.isHidden("#table-form .ds-autosave__save"), "The table's Save button shows though scripts are on")
+            assertTrue(page.isHidden("#table-form [data-ds-autosave-save]"), "The table's Save button shows though scripts are on")
         }
     }
 
@@ -318,7 +318,7 @@ class VisualTest {
         val WIDE = listOf(900, 1300, 1700)
         /** What the audit leaves alone, each with its reason: text that is not the interface's own. */
         private const val ALLOW = """[
-            { check: "copy", selector: ".ds-inplace__view, .ds-inplace__view *", reason: "the user's own text, formatted" },
+            { check: "copy", selector: "[data-ds-inplace-view], [data-ds-inplace-view] *", reason: "the user's own text, formatted" },
             { check: "copy", selector: "#node-form [title]", reason: "a game's rule text, as its book words it" },
             { check: "copy", selector: "[data-rule-text], [data-rule-text] *", reason: "a game's rule text, as its book words it" }
         ]"""

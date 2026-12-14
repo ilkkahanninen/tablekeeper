@@ -4,14 +4,14 @@
       hx-post="/c/{{ campaign.id }}/n/{{ target.id }}" hx-trigger="change, submit" hx-vals='{"autosave": "ds"}' hx-swap="none" novalidate>
   {% for f in r.fields %}<input type="hidden" name="only" value="{{ f.name }}">{% endfor %}
   {% if r.label is not null %}
-    <fieldset class="ds-fieldset ds-fieldset--row">
-      <legend class="ds-fieldset__legend">{{ r.label }}</legend>
+    <fieldset class="row">
+      <legend>{{ r.label }}</legend>
       {% for f in r.fields %}{% include "node/_field.peb" with {"idPrefix": "d-" ~ target.id, "inline": false} %}{% endfor %}
-      {% if r.done %}<button type="button" class="ds-button" hx-post="/c/{{ campaign.id }}/n/{{ target.id }}"
-                             hx-vals='{"autosave": "ds", "clear": "1", "refresh": "1"}' hx-swap="none">Done<span class="ds-visually-hidden">: {{ r.label }} of {{ of }}</span></button>{% endif %}
+      {% if r.done %}<button type="button" hx-post="/c/{{ campaign.id }}/n/{{ target.id }}"
+                             hx-vals='{"autosave": "ds", "clear": "1", "refresh": "1"}' hx-swap="none">Done<span class="visually-hidden">: {{ r.label }} of {{ of }}</span></button>{% endif %}
     </fieldset>
   {% else %}
     {% for f in r.fields %}{% include "node/_field.peb" with {"idPrefix": "d-" ~ target.id, "inline": true} %}{% endfor %}
   {% endif %}
-  <button type="submit" class="ds-button ds-autosave__save">Save<span class="ds-visually-hidden"> {{ of }}</span></button>
+  <button type="submit" data-ds-autosave-save>Save<span class="visually-hidden"> {{ of }}</span></button>
 </form>

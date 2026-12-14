@@ -115,6 +115,10 @@ tasks.check { dependsOn(testing.suites.named("smokeTest")) }
 
 tasks.test {
     useJUnitPlatform()
+    // AppCssTest reads the design system's stylesheet and its reserved class names (dist/classes.json)
+    systemProperty("designSystemDir", designSystemDir.absolutePath)
+    inputs.file(designSystemDir.resolve("dist/classes.json"))
+    inputs.file(designSystemDir.resolve("dist/components.css"))
     // Tests read the real module definitions from ./modules
     systemProperty("modulesDir", rootProject.file("modules").absolutePath)
     // Saved exports of every file version, read back by ExportCompatibilityTest

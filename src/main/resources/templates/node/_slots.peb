@@ -1,12 +1,14 @@
 {# Link slot dropdowns (module "linkSlots"), e.g. Location = a place or a carrier. Sent out-of-band after link changes. #}
 <div id="link-slots" class="tk-stack"{% if oob %} hx-swap-oob="true"{% endif %}{% if slots is empty %} hidden{% endif %}>
   {% for s in slots %}
-    <form class="ds-field" method="post" action="/c/{{ campaign.id }}/n/{{ node.id }}/slot" data-ds-autosave data-ds-autosave-saved="{{ s.label }} saved."
+    <form method="post" action="/c/{{ campaign.id }}/n/{{ node.id }}/slot" data-ds-autosave data-ds-autosave-saved="{{ s.label }} saved."
           hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/slot" hx-trigger="change, submit" hx-target="#linked" hx-swap="outerHTML">
       <input type="hidden" name="slot" value="{{ s.index }}">
-      <label class="ds-field__label" for="slot-{{ s.index }}">{{ s.label }}</label>
-      {% include "node/_slot_select.peb" with {"s": s, "label": false, "id": "slot-" ~ s.index} %}
-      <button type="submit" class="ds-button ds-autosave__save">Save {{ s.label }}</button>
+      <div>
+        <label for="slot-{{ s.index }}">{{ s.label }}</label>
+        {% include "node/_slot_select.peb" with {"s": s, "label": false, "id": "slot-" ~ s.index} %}
+      </div>
+      <button type="submit" data-ds-autosave-save>Save {{ s.label }}</button>
     </form>
   {% endfor %}
 </div>

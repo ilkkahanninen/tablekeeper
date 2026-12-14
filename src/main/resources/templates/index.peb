@@ -8,10 +8,10 @@
 {# With campaigns to show, the list is the page and the two forms are a side column in an extra-large window (the design
    system's P7.16). Without any, the forms are the page. #}
 {% if campaigns is not empty %}
-<div class="ds-page__split">
-<div class="ds-page__main">
-  <div class="ds-table-scroll" role="region" aria-label="Campaigns" tabindex="0">
-    <table class="ds-table ds-table--lead">
+<div class="split">
+<div>
+  <div role="region" aria-label="Campaigns" tabindex="0">
+    <table class="lead">
       <thead><tr><th scope="col">Campaign</th><th scope="col">Game</th></tr></thead>
       <tbody>
         {% for c in campaigns %}
@@ -21,60 +21,57 @@
     </table>
   </div>
 </div>
-<div class="ds-page__aside">
+<aside aria-labelledby="new-campaign import-campaign">
 {% endif %}
 
-<section class="ds-page__section" aria-labelledby="new-campaign">
+<section aria-labelledby="new-campaign">
   <h2 id="new-campaign">New campaign</h2>
-  <form class="ds-form" method="post" action="/campaigns" novalidate>
+  <form method="post" action="/campaigns" novalidate>
     {% if refused == "create" %}{% include "_errors.peb" with {"summary": "The campaign wasn’t made"} %}{% endif %}
-    <div class="ds-field">
-      <label class="ds-field__label" for="name">Name</label>
+    <div>
+      <label for="name">Name</label>
       {% if refused == "create" %}{% include "_field_error.peb" with {"field": "name"} %}{% endif %}
-      <input class="ds-input" id="name" name="name" autocomplete="off"{% if refused == "create" %} aria-describedby="name-error" aria-invalid="true"{% endif %}>
+      <input id="name" name="name" autocomplete="off"{% if refused == "create" %} aria-describedby="name-error" aria-invalid="true"{% endif %}>
     </div>
-    <div class="ds-field">
-      <label class="ds-field__label" for="module">Game</label>
-      <span class="ds-select">
-        <select id="module" name="module">
-          {% for m in modules %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
-        </select>
-        <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#selector"/></svg>
-      </span>
+    <div>
+      <label for="module">Game</label>
+      <select id="module" name="module">
+        {% for m in modules %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
+      </select>
     </div>
-    <div class="ds-form__actions">
-      <button type="submit" class="ds-button ds-button--primary">Create campaign</button>
+    <div>
+      <button type="submit" class="primary">Create campaign</button>
     </div>
   </form>
 </section>
 
 {# A file from a campaign's Export, always as a new campaign #}
-<section class="ds-page__section" aria-labelledby="import-campaign">
+<section aria-labelledby="import-campaign">
   <h2 id="import-campaign">Import campaign</h2>
-  <form class="ds-form" method="post" action="/campaigns/import" enctype="multipart/form-data" novalidate>
+  <form method="post" action="/campaigns/import" enctype="multipart/form-data" novalidate>
     {% if refused == "import" %}{% include "_errors.peb" with {"summary": "The campaign wasn’t imported"} %}{% endif %}
-    <div class="ds-field">
-      <label class="ds-field__label" for="file">File</label>
-      <p class="ds-field__hint" id="file-hint">A file from a campaign’s Export. It becomes a new campaign.</p>
+    <div>
+      <label for="file">File</label>
+      <small id="file-hint">A file from a campaign’s Export. It becomes a new campaign.</small>
       {% if refused == "import" %}{% include "_field_error.peb" with {"field": "file"} %}{% endif %}
-      <input class="ds-file" id="file" type="file" name="file" accept=".json,application/json"
+      <input id="file" type="file" name="file" accept=".json,application/json"
              aria-describedby="file-hint{% if refused == "import" %} file-error{% endif %}"{% if refused == "import" %} aria-invalid="true"{% endif %}>
     </div>
-    <div class="ds-form__actions">
-      <button type="submit" class="ds-button">Import campaign</button>
+    <div>
+      <button type="submit">Import campaign</button>
     </div>
   </form>
 </section>
 
 {% if campaigns is not empty %}
-</div>
+</aside>
 </div>
 {% endif %}
 
 {# Legal notices for the games' content (also in LICENSE and README) #}
-<footer class="ds-page__section">
-  <p class="ds-caption">Heart: The City Beneath is © Rowan, Rook and Decard. Tablekeeper is an unofficial fan tool, not affiliated with or endorsed by Rowan, Rook and Decard.</p>
-  <p class="ds-caption">Tablekeeper is an independent production by Ilkka Hänninen and is not affiliated with Ockult Örtmästare Games or Stockholm Kartell. It is published under the MÖRK BORG Third Party License.</p>
-  <p class="ds-caption">MÖRK BORG is copyright Ockult Örtmästare Games and Stockholm Kartell.</p>
+<footer class="tk-legal">
+  <small>Heart: The City Beneath is © Rowan, Rook and Decard. Tablekeeper is an unofficial fan tool, not affiliated with or endorsed by Rowan, Rook and Decard.</small>
+  <small>Tablekeeper is an independent production by Ilkka Hänninen and is not affiliated with Ockult Örtmästare Games or Stockholm Kartell. It is published under the MÖRK BORG Third Party License.</small>
+  <small>MÖRK BORG is copyright Ockult Örtmästare Games and Stockholm Kartell.</small>
 </footer>
 {% endblock %}

@@ -7,34 +7,34 @@
 {# The name autosaves on change: the design system's autosave marks the field and tells the status line. The More menu as on
    node pages: Print (a session packet with every checklist box ticked, when the game has one), Export (the whole campaign as
    one file, a backup or to import as a copy on the home page) and Delete. #}
-<div class="ds-page__header">
+<header>
   <form method="post" action="/c/{{ campaign.id }}" data-ds-autosave data-ds-autosave-saved="Name saved." hx-post="/c/{{ campaign.id }}" hx-trigger="change, submit" hx-swap="none" novalidate>
-    <h1><input class="ds-input ds-input--heading" name="name" value="{{ campaign.name }}" aria-label="Campaign name" autocomplete="off"></h1>
-    <button type="submit" class="ds-button ds-autosave__save">Save name</button>
+    <h1><input name="name" value="{{ campaign.name }}" aria-label="Campaign name" autocomplete="off"></h1>
+    <button type="submit" data-ds-autosave-save>Save name</button>
   </form>
-  <div class="ds-page__actions">
-    <button type="button" class="ds-icon-button" aria-label="More" aria-haspopup="menu" aria-controls="campaign-menu" popovertarget="campaign-menu" data-ds-tooltip>
-      <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#dots"/></svg>
+  <div>
+    <button type="button" aria-label="More" aria-haspopup="menu" aria-controls="campaign-menu" popovertarget="campaign-menu" data-ds-tooltip>
+      <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#dots"/></svg>
     </button>
-    <div class="ds-menu" id="campaign-menu" role="menu" aria-label="Campaign" popover="manual">
-      {% if canPrint %}<a class="ds-menu__item" role="menuitem" href="/c/{{ campaign.id }}/print.pdf" target="_blank" data-ds-command="Print the campaign">Print (opens a PDF in a new tab)</a>{% endif %}
-      <a class="ds-menu__item" role="menuitem" href="/c/{{ campaign.id }}/export.json" data-ds-command="Export the campaign">Export</a>
-      <a class="ds-menu__item" role="menuitem" href="/c/{{ campaign.id }}/delete" data-ds-dialog="delete-campaign" data-ds-command="Delete the campaign">Delete</a>
+    <div id="campaign-menu" role="menu" aria-label="Campaign" popover="manual">
+      {% if canPrint %}<a role="menuitem" href="/c/{{ campaign.id }}/print.pdf" target="_blank" data-ds-command="Print the campaign">Print (opens a PDF in a new tab)</a>{% endif %}
+      <a role="menuitem" href="/c/{{ campaign.id }}/export.json" data-ds-command="Export the campaign">Export</a>
+      <a role="menuitem" href="/c/{{ campaign.id }}/delete" data-ds-dialog="delete-campaign" data-ds-command="Delete the campaign">Delete</a>
     </div>
   </div>
-</div>
+</header>
 
-<dialog class="ds-dialog" id="delete-campaign" aria-labelledby="delete-campaign-title">
-  <h2 class="ds-dialog__title" id="delete-campaign-title">Delete the campaign {{ campaign.name }}?</h2>
+<dialog id="delete-campaign" aria-labelledby="delete-campaign-title">
+  <h2 id="delete-campaign-title">Delete the campaign {{ campaign.name }}?</h2>
   {% include "_delete_campaign.peb" with {"inDialog": true} %}
 </dialog>
 
 {% if sections is not empty %}
   {# Hides the rows that don't hold the typed text, and the sections left empty (ui.js) #}
-  <div class="ds-field">
-    <label class="ds-field__label" for="filter">Filter pages</label>
-    <input class="ds-input" id="filter" type="search" autocomplete="off" data-filter-rows aria-describedby="filter-count">
-    <p class="ds-field__hint" id="filter-count" hidden></p>
+  <div>
+    <label for="filter">Filter pages</label>
+    <input id="filter" type="search" autocomplete="off" data-filter-rows aria-describedby="filter-count">
+    <small id="filter-count" hidden></small>
   </div>
 {% endif %}
 
@@ -42,28 +42,28 @@
    one grid (the design system's P7.16): the wide ones in the main column, and the lists of a name and at most one more
    column in a side column when the window is extra-large. The order here is the order in one column. #}
 {% macro section(s, campaign, module) %}
-  <section class="ds-page__section" aria-labelledby="section-{{ s.typeId }}" data-filter-section>
-    <div class="ds-page__section-header">
+  <section aria-labelledby="section-{{ s.typeId }}" data-filter-section>
+    <header>
       <h2 id="section-{{ s.typeId }}">{{ s.label }}</h2>
       {# Same as Create in the header, for this table's type: named from its random tables (or "New ..."), then opened #}
       {% if s.creatable %}
         <form method="post" action="/c/{{ campaign.id }}/nodes">
           <input type="hidden" name="type" value="{{ s.typeId }}">
-          <button type="submit" class="ds-button">Create {{ module.labelInText(s.typeId) }}</button>
+          <button type="submit">Create {{ module.labelInText(s.typeId) }}</button>
         </form>
       {% endif %}
-    </div>
-    <div class="ds-table-scroll" role="region" aria-labelledby="section-{{ s.typeId }}" tabindex="0">
-      <table class="ds-table ds-table--lead{% if s.columns is empty %} ds-table--list{% endif %}">
+    </header>
+    <div role="region" aria-labelledby="section-{{ s.typeId }}" tabindex="0">
+      <table class="lead{% if s.columns is empty %} list{% endif %}">
         <thead><tr><th scope="col">Name</th>{% for col in s.columns %}<th scope="col">{{ col.label }}</th>{% endfor %}</tr></thead>
         <tbody>
           {% for r in s.rows %}
-            <tr data-filter-row{% if r.muted %} class="ds-table__row--muted"{% endif %}>
+            <tr data-filter-row{% if r.muted %} class="muted"{% endif %}>
               <th scope="row">{% include "_type_icon.peb" with {"type": r.type, "code": r.code, "module": module} %} <a href="/c/{{ campaign.id }}/n/{{ r.id }}">{{ r.title }}</a></th>
               {% for cell in r.cells %}<td>{{ cell }}</td>{% endfor %}
             </tr>
             {% for ch in r.children %}
-              <tr data-filter-row class="ds-table__row--child{% if ch.muted %} ds-table__row--muted{% endif %}">
+              <tr data-filter-row class="child{% if ch.muted %} muted{% endif %}">
                 <th scope="row" colspan="{{ (s.columns | length) + 1 }}">{% include "_type_icon.peb" with {"type": ch.type, "code": ch.code, "module": module} %} <a href="/c/{{ campaign.id }}/n/{{ ch.id }}">{{ ch.title }}</a></th>
               </tr>
             {% endfor %}
@@ -75,14 +75,12 @@
 {% endmacro %}
 
 {% if layout.before is empty and layout.after is empty %}
-  <div class="ds-page__main">
-    {% for s in layout.main %}{{ section(s, campaign, module) }}{% endfor %}
-  </div>
+  {% for s in layout.main %}{{ section(s, campaign, module) }}{% endfor %}
 {% else %}
-  <div class="ds-page__split">
-    {% if layout.before is not empty %}<div class="ds-page__aside">{% for s in layout.before %}{{ section(s, campaign, module) }}{% endfor %}</div>{% endif %}
-    <div class="ds-page__main">{% for s in layout.main %}{{ section(s, campaign, module) }}{% endfor %}</div>
-    {% if layout.after is not empty %}<div class="ds-page__aside">{% for s in layout.after %}{{ section(s, campaign, module) }}{% endfor %}</div>{% endif %}
+  <div class="split">
+    {% if layout.before is not empty %}<aside aria-labelledby="{% for s in layout.before %}section-{{ s.typeId }}{% if not loop.last %} {% endif %}{% endfor %}">{% for s in layout.before %}{{ section(s, campaign, module) }}{% endfor %}</aside>{% endif %}
+    <div>{% for s in layout.main %}{{ section(s, campaign, module) }}{% endfor %}</div>
+    {% if layout.after is not empty %}<aside aria-labelledby="{% for s in layout.after %}section-{{ s.typeId }}{% if not loop.last %} {% endif %}{% endfor %}">{% for s in layout.after %}{{ section(s, campaign, module) }}{% endfor %}</aside>{% endif %}
   </div>
 {% endif %}
 {% endblock %}

@@ -3,9 +3,9 @@
    Sent out-of-band after link changes (a full link type drops out of the choices). #}
 <div id="create-row"{% if oob %} hx-swap-oob="true"{% endif %}{% if quickCreate is empty %} hidden{% endif %}>
   {% if quickCreate is not empty %}
-    <button type="button" class="ds-button" aria-haspopup="menu" aria-controls="create-linked" popovertarget="create-linked">Create linked page<svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg></button>
-    <div class="ds-menu" id="create-linked" role="menu" aria-label="Create linked page" popover="manual">
-      {% for c in quickCreate %}<button type="submit" form="create-linked-form" name="choice" value="{{ c.key }}" class="ds-menu__item" role="menuitem">{{ c.label }}</button>{% endfor %}
+    <button type="button" aria-haspopup="menu" aria-controls="create-linked" popovertarget="create-linked">Create linked page<svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg></button>
+    <div id="create-linked" role="menu" aria-label="Create linked page" popover="manual">
+      {% for c in quickCreate %}<button type="submit" form="create-linked-form" name="choice" value="{{ c.key }}" role="menuitem">{{ c.label }}</button>{% endfor %}
     </div>
     <form id="create-linked-form" method="post" action="/c/{{ campaign.id }}/n/{{ node.id }}/quick-create" hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/quick-create" hidden></form>
   {% endif %}

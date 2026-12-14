@@ -8,7 +8,7 @@
 {% block title %}Inspiration | {{ campaign.name }}{% endblock %}
 
 {% block content %}
-<nav class="ds-breadcrumb" aria-label="Breadcrumb">
+<nav aria-label="Breadcrumb">
   <ol>
     <li><a href="/c/{{ campaign.id }}">{{ campaign.name }}</a></li>
   </ol>
@@ -19,18 +19,18 @@
 {% else %}
   {# Two sheets (the design system's Sheet and Terms): a row for each calling and each class, its name in a narrow
      column and what it holds beside it. Side by side in an extra-large window. #}
-  <div class="ds-page__split ds-page__split--even">
-  <section class="ds-page__section" aria-labelledby="callings">
+  <div class="split even">
+  <section aria-labelledby="callings">
     <h2 id="callings">Callings</h2>
-    <div class="ds-sheet">
+    <div class="sheet">
     {% for g in groups["calling"] %}
-      <section class="ds-sheet__row" aria-labelledby="calling-{{ loop.index }}">
-        <div class="ds-sheet__label"><h3 id="calling-{{ loop.index }}">{{ g.label }}</h3></div>
-        <div class="ds-sheet__body">
+      <section aria-labelledby="calling-{{ loop.index }}">
+        <div><h3 id="calling-{{ loop.index }}">{{ g.label }}</h3></div>
+        <div>
           {% for c in g.nodes %}
             <p>{% include "_type_icon.peb" with {"type": c.node.type, "code": c.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ c.node.id }}">{{ c.display }}</a></p>
             {% if c.fields.beat1.text is not empty or c.fields.beat2.text is not empty or c.linked is not empty %}
-              <dl class="ds-terms">
+              <dl>
                 {% if c.fields.beat1.text is not empty %}<dt>{% if c.fields.beat1Type.text is not empty %}{{ c.fields.beat1Type.text }} beat{% else %}Beat{% endif %}</dt><dd>{{ c.fields.beat1.text }}</dd>{% endif %}
                 {% if c.fields.beat2.text is not empty %}<dt>{% if c.fields.beat2Type.text is not empty %}{{ c.fields.beat2Type.text }} beat{% else %}Beat{% endif %}</dt><dd>{{ c.fields.beat2.text }}</dd>{% endif %}
                 {% for lg in c.linked %}
@@ -47,16 +47,16 @@
     </div>
   </section>
 
-  <section class="ds-page__section" aria-labelledby="classes">
+  <section aria-labelledby="classes">
     <h2 id="classes">Classes</h2>
-    <div class="ds-sheet">
+    <div class="sheet">
     {% for g in groups["class"] %}
-      <section class="ds-sheet__row" aria-labelledby="class-{{ loop.index }}">
-        <div class="ds-sheet__label">
+      <section aria-labelledby="class-{{ loop.index }}">
+        <div>
           <h3 id="class-{{ loop.index }}">{{ g.label }}</h3>
           {% for c in g.nodes %}<p>{% include "_type_icon.peb" with {"type": c.node.type, "code": c.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ c.node.id }}">{{ c.display }}</a></p>{% endfor %}
         </div>
-        <div class="ds-sheet__body">
+        <div>
           {% if g.hint is not null %}
             <ul data-rule-text>{% for w in g.hint | split('; ') %}<li>{{ w }}</li>{% endfor %}</ul>
           {% endif %}

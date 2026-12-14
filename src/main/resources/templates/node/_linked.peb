@@ -1,19 +1,20 @@
 {# This node's links, grouped by relation. Swapped after link changes, so the element is always present. It takes the
    focus when the row that had it is gone (ui.js). #}
 <div id="linked" class="tk-stack" tabindex="-1" data-ds-autosave data-ds-autosave-saved="Links saved.">
-  {% if groups is empty %}<p class="ds-caption">No links yet.</p>{% endif %}
+  {% if groups is empty %}<small>No links yet.</small>{% endif %}
   {% for g in groups %}
-    <section aria-labelledby="links-{{ loop.index }}">
-      <h3 class="ds-list__label" id="links-{{ loop.index }}">{{ g.label }}</h3>
-      <ul class="ds-list">
+    {# A group: its heading names the list right after it. Not a section, whose first heading would be its own. #}
+    <div>
+      <h3 id="links-{{ loop.index }}">{{ g.label }}</h3>
+      <ul class="list" aria-labelledby="links-{{ loop.index }}">
         {% for l in g.links %}
-          <li class="ds-list__row">
-            <span class="ds-list__item"><span>{% include "_type_icon.peb" with {"type": l.type, "code": l.code} %} <a href="/c/{{ campaign.id }}/n/{{ l.otherId }}">{{ l.title }}</a></span></span>
-            {% if l.edgeId is not null %}<button type="button" class="ds-icon-button" aria-label="Remove the link to {{ l.title }}" data-ds-tooltip
-                    hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/links/{{ l.edgeId }}/delete" hx-target="#linked" hx-swap="outerHTML"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#x"/></svg></button>{% endif %}
+          <li>
+            <span><span>{% include "_type_icon.peb" with {"type": l.type, "code": l.code} %} <a href="/c/{{ campaign.id }}/n/{{ l.otherId }}">{{ l.title }}</a></span></span>
+            {% if l.edgeId is not null %}<button type="button" aria-label="Remove the link to {{ l.title }}" data-ds-tooltip
+                    hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/links/{{ l.edgeId }}/delete" hx-target="#linked" hx-swap="outerHTML"><svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#x"/></svg></button>{% endif %}
           </li>
         {% endfor %}
       </ul>
-    </section>
+    </div>
   {% endfor %}
 </div>

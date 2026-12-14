@@ -1,6 +1,7 @@
 /* Tablekeeper's own layout glue on top of the design system (/static/ds).
-   Where things sit and how much room they take. Every colour, font, text size, radius and gap is a --ds-* token, and
-   nothing here restyles a .ds-* class: what's missing is added to the design system (AppCssTest checks this). */
+   Where things sit and how much room they take. Every colour, font, text size, radius and gap is a --ds-* token.
+   Nothing here restyles an element the design system styles, and no class here takes a name the design system uses
+   (its dist/classes.json): what's missing is added to the design system (AppCssTest checks this). */
 
 /* Blocks under each other, a group's gap apart: where a page's parts are not a form and not a pane's own children. */
 .tk-stack {
@@ -14,6 +15,12 @@
   gap: var(--ds-gap-related);
 }
 .tk-group > :empty { display: none; }
+/* A checklist whose boxes each save in a form of their own: the boxes stand with no space between them, as in a
+   group of choices, which the design system recognises only when the labels are the fieldset's own children. */
+.tk-choices {
+  display: grid;
+  justify-items: start;
+}
 
 /* A name with its own controls on one line, which wraps in a narrow window: a debrief's character and its Dead box. */
 .tk-row {
@@ -22,15 +29,20 @@
   align-items: center;
   gap: var(--ds-gap-related) var(--ds-gap-group);
 }
+/* The legal lines at the foot of the home page, each its own line. */
+.tk-legal {
+  display: grid;
+  gap: var(--ds-gap-related);
+}
 /* What belongs to the thing above it starts further in. */
 .tk-indent { padding-inline-start: var(--ds-space-24); }
 /* In the debrief the names take one width, so the controls after them start on one line down the section. */
 #debrief .tk-row > span:first-child { flex: 0 1 14rem; }
 
 /* The map: Tablekeeper's own drawing, in the design system's colours and type. It is drawn at its own size inside a
-   ds-scroll region, so one unit is one pixel and the names are the sizes written here. The values in the drawing's
-   own markup are the print's. */
-.tk-map svg { font-family: var(--ds-font-family-sans); }
+   scrolling region, so one unit is one pixel and the names are the sizes written here. The values in the drawing's
+   own markup are the print's. The design system places the drawing in its region, so the type is set on the names. */
+.tk-map text { font-family: var(--ds-font-family-sans); }
 .tk-map .map-level { stroke: var(--ds-color-border-divider); }
 .tk-map .map-level-label { fill: var(--ds-color-fg-muted); font-size: var(--ds-text-size-caption); }
 .tk-map .map-line { stroke: var(--ds-color-fg-default); }

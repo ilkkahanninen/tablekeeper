@@ -1,10 +1,10 @@
 {# A link slot's dropdown (variable s: SlotView): "Nowhere", then every allowed far end grouped by relation.
    Variables: label = name the control itself (where no visible label does), id = the control's id, or null. #}
-<span class="ds-select"><select name="value"{% if id is not null %} id="{{ id }}"{% endif %}{% if label %} aria-label="{{ s.label }}"{% endif %}>
+<select name="value"{% if id is not null %} id="{{ id }}"{% endif %}{% if label %} aria-label="{{ s.label }}"{% endif %}>
   <option value="">Nowhere</option>
   {% for g in s.groups %}
     <optgroup label="{{ g.label }}">
       {% for ch in g.choices %}<option value="{{ ch.value }}"{% if ch.selected %} selected{% endif %}>{{ ch.label }}</option>{% endfor %}
     </optgroup>
   {% endfor %}
-</select><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#selector"/></svg></span>
+</select>

@@ -22,32 +22,32 @@
   <script type="module" src="/static/ds/components/dialog.js"></script>
   <script type="module" src="/static/ui.js"></script>
 </head>
-<body class="ds-shell">
-  <a class="ds-skip-link" href="#main">Skip to content</a>
-  <header class="ds-shell__header">
-    <a class="ds-shell__title" href="/">Tablekeeper</a>
-    <div class="ds-shell__actions">
+<body class="shell">
+  <a href="#main">Skip to content</a>
+  <header>
+    <a href="/">Tablekeeper</a>
+    <div>
     {% if campaign is not null and module is not null %}
       {# Find: the command palette, which also asks the server for the campaign's pages by name (Ctrl or ⌘ K) #}
-      <button type="button" class="ds-button" data-ds-palette-open data-ds-shortcut="Mod+K"
+      <button type="button" data-ds-palette-open data-ds-shortcut="Mod+K"
               data-ds-palette-source="/c/{{ campaign.id }}/find?q={q}" data-ds-palette-source-label="Pages">
-        <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#search"/></svg> Find <kbd>Ctrl+K</kbd>
+        <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#search"/></svg> Find <kbd>Ctrl+K</kbd>
       </button>
       {# Create: a menu of node types. A plain button: a page's own form has the one primary button. Picking one posts its type and opens the new node (named from its random tables, or
          "New <type>"). Then the game's generators, which post to their own route and open what they made. #}
-      <button type="button" class="ds-button" aria-haspopup="menu" aria-controls="create-menu" popovertarget="create-menu">
-        Create <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg>
+      <button type="button" aria-haspopup="menu" aria-controls="create-menu" popovertarget="create-menu">
+        Create <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg>
       </button>
-      <div class="ds-menu" id="create-menu" role="menu" aria-label="Create" popover="manual">
+      <div id="create-menu" role="menu" aria-label="Create" popover="manual">
         {% for t in module.nodeTypes %}
-          <button type="submit" form="create" name="type" value="{{ t.id }}" class="ds-menu__item" role="menuitem" data-ds-command="Create: {{ t.label }}">
-            <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.icon(t.id) }}"/></svg> {{ t.label }}
+          <button type="submit" form="create" name="type" value="{{ t.id }}" role="menuitem" data-ds-command="Create: {{ t.label }}">
+            <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.icon(t.id) }}"/></svg> {{ t.label }}
           </button>
         {% endfor %}
-        {% if module.generators is not empty %}<hr class="ds-menu__separator">{% endif %}
+        {% if module.generators is not empty %}<hr>{% endif %}
         {% for g in module.generators %}
-          <button type="submit" form="create" formaction="/c/{{ campaign.id }}/generate/{{ g.id }}" class="ds-menu__item" role="menuitem" data-ds-command="Generate: {{ g.label }}">
-            <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#dice"/></svg> Generate {{ g.label | lower }}
+          <button type="submit" form="create" formaction="/c/{{ campaign.id }}/generate/{{ g.id }}" role="menuitem" data-ds-command="Generate: {{ g.label }}">
+            <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#dice"/></svg> Generate {{ g.label | lower }}
           </button>
         {% endfor %}
       </div>
@@ -55,13 +55,13 @@
     {% endif %}
     {# Logged in (AUTH_MODE=session): the user's menu #}
     {% if me is not null %}
-        <button type="button" class="ds-button" aria-haspopup="menu" aria-controls="user-menu" popovertarget="user-menu">
-          {{ me.username }} <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg>
+        <button type="button" aria-haspopup="menu" aria-controls="user-menu" popovertarget="user-menu">
+          {{ me.username }} <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg>
         </button>
-        <div class="ds-menu" id="user-menu" role="menu" aria-label="Account" popover="manual">
-          <a class="ds-menu__item" role="menuitem" href="/account">Change password</a>
+        <div id="user-menu" role="menu" aria-label="Account" popover="manual">
+          <a role="menuitem" href="/account">Change password</a>
           {# A menu item that posts: a submit button of a form that sits outside the menu #}
-          <button type="submit" form="logout" class="ds-menu__item" role="menuitem">Log out</button>
+          <button type="submit" form="logout" role="menuitem">Log out</button>
         </div>
         <form id="logout" method="post" action="/logout" hidden></form>
     {% endif %}
@@ -69,31 +69,31 @@
   </header>
   {# On every campaign page: the campaign's own pages. A page marks itself with a block, e.g. nav_tables. #}
   {% if campaign is not null and module is not null %}
-    <nav class="ds-nav" aria-label="Campaign">
-      <ul class="ds-nav__list">
-        <li><a class="ds-nav__item" href="/c/{{ campaign.id }}" {% block nav_campaign %}{% endblock %}>
-          <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#book"/></svg><span>Campaign</span></a></li>
-        <li><a class="ds-nav__item" href="/c/{{ campaign.id }}/map" {% block nav_map %}{% endblock %}>
-          <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#map"/></svg><span>Map</span></a></li>
+    <nav aria-label="Campaign">
+      <ul>
+        <li><a href="/c/{{ campaign.id }}" {% block nav_campaign %}{% endblock %}>
+          <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#book"/></svg><span>Campaign</span></a></li>
+        <li><a href="/c/{{ campaign.id }}/map" {% block nav_map %}{% endblock %}>
+          <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#map"/></svg><span>Map</span></a></li>
         {% for v in module.views %}
-          <li><a class="ds-nav__item" href="/c/{{ campaign.id }}/v/{{ v.id }}"{% if view is not null and view.id == v.id %} aria-current="page"{% endif %}>
-            <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#script"/></svg><span>{{ v.label }}</span></a></li>
+          <li><a href="/c/{{ campaign.id }}/v/{{ v.id }}"{% if view is not null and view.id == v.id %} aria-current="page"{% endif %}>
+            <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#script"/></svg><span>{{ v.label }}</span></a></li>
         {% endfor %}
-        <li><a class="ds-nav__item" href="/c/{{ campaign.id }}/tables" {% block nav_tables %}{% endblock %}>
-          <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#dice"/></svg><span>Tables</span></a></li>
+        <li><a href="/c/{{ campaign.id }}/tables" {% block nav_tables %}{% endblock %}>
+          <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#dice"/></svg><span>Tables</span></a></li>
       </ul>
     </nav>
   {% endif %}
-  <main class="ds-shell__main ds-page" id="main" tabindex="-1">
+  <main id="main" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
   {# The page's one live region and status line, present and empty from the start #}
-  <div class="ds-shell__status">
-    <div class="ds-status" data-ds-status>
-      <svg class="ds-icon" data-tone="info" aria-hidden="true"><use href="/static/ds/dist/icons.svg#info-circle"/></svg>
-      <svg class="ds-icon" data-tone="success" aria-hidden="true"><use href="/static/ds/dist/icons.svg#circle-check"/></svg>
-      <svg class="ds-icon" data-tone="warning" aria-hidden="true"><use href="/static/ds/dist/icons.svg#alert-triangle"/></svg>
-      <svg class="ds-icon" data-tone="danger" aria-hidden="true"><use href="/static/ds/dist/icons.svg#alert-circle"/></svg>
+  <div>
+    <div data-ds-status>
+      <svg class="icon" data-tone="info" aria-hidden="true"><use href="/static/ds/dist/icons.svg#info-circle"/></svg>
+      <svg class="icon" data-tone="success" aria-hidden="true"><use href="/static/ds/dist/icons.svg#circle-check"/></svg>
+      <svg class="icon" data-tone="warning" aria-hidden="true"><use href="/static/ds/dist/icons.svg#alert-triangle"/></svg>
+      <svg class="icon" data-tone="danger" aria-hidden="true"><use href="/static/ds/dist/icons.svg#alert-circle"/></svg>
       <p role="status"></p>
       <p role="alert"></p>
     </div>

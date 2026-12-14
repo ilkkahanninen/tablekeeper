@@ -1,9 +1,9 @@
 {# The question before a table is deleted: in the dialog on its page, and as a page of its own (table_delete.peb). #}
 <p>The Random buttons it gave to fields go with it. This can’t be undone.</p>
-<form class="ds-form" method="post" action="/c/{{ campaign.id }}/tables/{{ table.id }}/delete">
-  <div class="ds-form__actions">
-    <button type="submit" class="ds-button ds-button--destructive">Delete table</button>
-    {% if inDialog %}<button type="button" class="ds-button" data-ds-dialog-close autofocus>Keep table</button>
-    {% else %}<a class="ds-button" href="/c/{{ campaign.id }}/tables/{{ table.id }}">Keep table</a>{% endif %}
+<form method="post" action="/c/{{ campaign.id }}/tables/{{ table.id }}/delete">
+  <div>
+    <button type="submit" class="destructive">Delete table</button>
+    {% if inDialog %}<button type="button" data-ds-dialog-close autofocus>Keep table</button>
+    {% else %}<a class="button" href="/c/{{ campaign.id }}/tables/{{ table.id }}">Keep table</a>{% endif %}
   </div>
 </form>

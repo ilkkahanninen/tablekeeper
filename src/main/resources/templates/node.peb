@@ -4,7 +4,7 @@
 {% block nav_campaign %}aria-current="page"{% endblock %}
 
 {% block content %}
-<nav class="ds-breadcrumb" aria-label="Breadcrumb">
+<nav aria-label="Breadcrumb">
   <ol>
     <li><a href="/c/{{ campaign.id }}">{{ campaign.name }}</a></li>
   </ol>
@@ -12,55 +12,58 @@
 
 {# The title autosaves by itself. The More menu: Print, the map when the type has one, Duplicate and Delete.
    Duplicate waits for an autosave still on its way (hx-sync), so the copy has the last edit. #}
-<div class="ds-page__header">
+<header>
   {% include "node/_title.peb" %}
-  <div class="ds-page__actions">
+  <div>
     {% if random["title"] is not null %}{% include "node/_random.peb" with {"field": "title", "form": "title-form", "label": "title", "choices": random["title"], "append": false} %}{% endif %}
-    <button type="button" class="ds-icon-button" aria-label="More" aria-haspopup="menu" aria-controls="node-menu" popovertarget="node-menu" data-ds-tooltip>
-      <svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#dots"/></svg>
+    <button type="button" aria-label="More" aria-haspopup="menu" aria-controls="node-menu" popovertarget="node-menu" data-ds-tooltip>
+      <svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#dots"/></svg>
     </button>
-    <div class="ds-menu" id="node-menu" role="menu" aria-label="This page" popover="manual">
-      <a class="ds-menu__item" role="menuitem" href="/c/{{ campaign.id }}/n/{{ node.id }}/print.pdf" target="_blank" data-ds-command="Print this page">Print (opens a PDF in a new tab)</a>
-      {% if hasMap %}<a class="ds-menu__item" role="menuitem" href="/c/{{ campaign.id }}/n/{{ node.id }}/map" data-ds-command="Open this page’s map">Map</a>{% endif %}
-      <button type="submit" form="duplicate" class="ds-menu__item" role="menuitem" data-ds-command="Duplicate this page">Duplicate</button>
-      <a class="ds-menu__item" role="menuitem" href="/c/{{ campaign.id }}/n/{{ node.id }}/delete" data-ds-dialog="delete-node" data-ds-command="Delete this page">Delete</a>
+    <div id="node-menu" role="menu" aria-label="This page" popover="manual">
+      <a role="menuitem" href="/c/{{ campaign.id }}/n/{{ node.id }}/print.pdf" target="_blank" data-ds-command="Print this page">Print (opens a PDF in a new tab)</a>
+      {% if hasMap %}<a role="menuitem" href="/c/{{ campaign.id }}/n/{{ node.id }}/map" data-ds-command="Open this page’s map">Map</a>{% endif %}
+      <button type="submit" form="duplicate" role="menuitem" data-ds-command="Duplicate this page">Duplicate</button>
+      <a role="menuitem" href="/c/{{ campaign.id }}/n/{{ node.id }}/delete" data-ds-dialog="delete-node" data-ds-command="Delete this page">Delete</a>
     </div>
     <form id="duplicate" method="post" action="/c/{{ campaign.id }}/n/{{ node.id }}/duplicate" hx-post="/c/{{ campaign.id }}/n/{{ node.id }}/duplicate" hx-sync="#node-form:queue all" hidden></form>
   </div>
-</div>
+</header>
 
-<dialog class="ds-dialog" id="delete-node" aria-labelledby="delete-node-title">
-  <h2 class="ds-dialog__title" id="delete-node-title">Delete {{ displayTitle }}?</h2>
+<dialog id="delete-node" aria-labelledby="delete-node-title">
+  <h2 id="delete-node-title">Delete {{ displayTitle }}?</h2>
   {% include "node/_delete.peb" with {"inDialog": true} %}
 </dialog>
 
 {# The page's own fields, and beside them its links to other pages (under them in a narrow window) #}
-<div class="ds-panes">
-  <section class="ds-pane" aria-labelledby="node-title">
-    <div class="ds-pane__body">
-      <p class="ds-caption"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.icon(node.type) }}"/></svg> {{ typeLabel }}</p>
+<div class="panes">
+  <section aria-labelledby="node-title">
+    <div>
+      <small><svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.icon(node.type) }}"/></svg> {{ typeLabel }}</small>
       {% include "node/_slots.peb" %}
       {% include "node/_checklists.peb" %}
       {% include "node/_linked_props.peb" %}
       {% include "node/_form.peb" %}
-      {% if debrief is not empty %}{% include "node/_debrief.peb" %}{% endif %}
+      {# In a div: a section right in a pane's body is a panel of the design system, and the debrief is a part of the page #}
+      {% if debrief is not empty %}<div>{% include "node/_debrief.peb" %}</div>{% endif %}
     </div>
   </section>
 
-  <aside class="ds-pane ds-pane--supporting" aria-labelledby="links-title">
-    <header class="ds-pane__header">
-      <h2 class="ds-pane__title" id="links-title">Links</h2>
+  <aside aria-labelledby="links-title">
+    <header>
+      <h2 id="links-title">Links</h2>
       {% include "node/_create.peb" %}
     </header>
-    <div class="ds-pane__body">
+    <div>
       {# Type to find a page, then press it to link it. The results belong to the box, so they sit close under it. #}
       <div class="tk-group">
-      <form class="ds-field" role="search" hx-get="/c/{{ campaign.id }}/n/{{ node.id }}/link-search"
+      <form role="search" hx-get="/c/{{ campaign.id }}/n/{{ node.id }}/link-search"
             hx-trigger="input delay:200ms, submit, links-changed from:body" hx-target="#link-results">
-        <label class="ds-field__label" for="link-q">Find a page to link</label>
-        <input class="ds-input ds-input--full" id="link-q" name="q" type="search" autocomplete="off">
+        <div>
+          <label for="link-q">Find a page to link</label>
+          <input class="full" id="link-q" name="q" type="search" autocomplete="off">
+        </div>
       </form>
-      <div id="link-results"></div>
+      <div id="link-results" class="tk-group"></div>
       </div>
       {% include "node/_linked.peb" %}
     </div>

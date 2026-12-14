@@ -1,4 +1,4 @@
 {# Find (the header's command palette): the pages whose title or code matches, as plain links. #}
 {# Find's results for the design system's command palette (shell.peb): one link for each matching node, with its type icon. #}
-{% for ch in choices %}<a href="/c/{{ campaign.id }}/n/{{ ch.id }}"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.icon(ch.type) }}"/></svg> {{ ch.label }}</a>
+{% for ch in choices %}<a href="/c/{{ campaign.id }}/n/{{ ch.id }}"><svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#{{ module.icon(ch.type) }}"/></svg> {{ ch.label }}</a>
 {% endfor %}

@@ -6,22 +6,22 @@
 {% block nav_campaign %}{% if node is not null %}aria-current="page"{% endif %}{% endblock %}
 
 {% block content %}
-<nav class="ds-breadcrumb" aria-label="Breadcrumb">
+<nav aria-label="Breadcrumb">
   <ol>
     <li><a href="/c/{{ campaign.id }}">{{ campaign.name }}</a></li>
     {% if node is not null %}<li><a href="{{ base }}">{{ displayTitle }}</a></li>{% endif %}
   </ol>
 </nav>
-<div class="ds-page__header">
+<header>
   <h1 id="map-title">{% if node is not null %}Map of {{ displayTitle }}{% else %}Map{% endif %}</h1>
   {% if map.places is not empty %}
-    <div class="ds-page__actions">
-      <a class="ds-button" href="{{ base }}/map.pdf" target="_blank">Print (opens a PDF in a new tab)</a>
+    <div>
+      <a class="button" href="{{ base }}/map.pdf" target="_blank">Print (opens a PDF in a new tab)</a>
     </div>
   {% endif %}
-</div>
+</header>
 {% if map.places is not empty %}
-  <div class="ds-scroll tk-map" role="region" aria-labelledby="map-title" tabindex="0">
+  <div class="tk-map" role="region" aria-labelledby="map-title" tabindex="0">
     {% include "map/_svg.peb" with {"links": true, "svgWidth": map.width, "svgHeight": map.height} %}
   </div>
 {% else %}

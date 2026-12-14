@@ -18,7 +18,7 @@
                     hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/slot" hx-trigger="change, submit" hx-vals='{"quiet": "1"}' hx-swap="none">
                 <input type="hidden" name="slot" value="{{ s.index }}">
                 {% include "node/_slot_select.peb" with {"s": s, "label": true, "id": null} %}
-                <button type="submit" class="ds-button ds-autosave__save">Save<span class="ds-visually-hidden"> {{ s.label }} of {{ it.display }}</span></button>
+                <button type="submit" data-ds-autosave-save>Save<span class="visually-hidden"> {{ s.label }} of {{ it.display }}</span></button>
               </form>
             {% endfor %}
             {% for r in it.rows %}{% if r.label is null %}{% include "node/_debrief_row.peb" with {"target": it.node, "of": it.display, "r": r} %}{% endif %}{% endfor %}
@@ -26,25 +26,27 @@
           {% for r in it.rows %}{% if r.label is not null %}{% include "node/_debrief_row.peb" with {"target": it.node, "of": it.display, "r": r} %}{% endif %}{% endfor %}
           {% for l in it.links %}
             <section class="tk-group tk-indent" aria-labelledby="debrief-{{ it.node.id }}-{{ loop.index }}">
-              <h4 class="ds-list__label" id="debrief-{{ it.node.id }}-{{ loop.index }}">{{ l.label }}</h4>
+              <h4 id="debrief-{{ it.node.id }}-{{ loop.index }}">{{ l.label }}</h4>
               {% for li in l.items %}
                 <div class="tk-row">
                   <span>{% include "_type_icon.peb" with {"type": li.node.type, "code": li.node.code} %} <a href="/c/{{ campaign.id }}/n/{{ li.node.id }}">{{ li.display }}</a></span>
                   {% for r in li.rows %}{% include "node/_debrief_row.peb" with {"target": li.node, "of": li.display, "r": r} %}{% endfor %}
                   {# Takes it from this character only. The thing itself stays, to use again. #}
-                  {% if l.remove %}<span data-ds-autosave data-ds-autosave-saved="{{ li.display }} removed from {{ it.display }}."><button type="button" class="ds-icon-button" aria-label="Remove {{ li.display }} from {{ it.display }}" data-ds-tooltip
+                  {% if l.remove %}<span data-ds-autosave data-ds-autosave-saved="{{ li.display }} removed from {{ it.display }}."><button type="button" aria-label="Remove {{ li.display }} from {{ it.display }}" data-ds-tooltip
                           hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/unlink"
-                          hx-vals='{"quiet": "1", "refresh": "1", "rel": "{{ l.option.key }}", "other": "{{ li.node.id }}"}' hx-swap="none"><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#x"/></svg></button></span>{% endif %}
+                          hx-vals='{"quiet": "1", "refresh": "1", "rel": "{{ l.option.key }}", "other": "{{ li.node.id }}"}' hx-swap="none"><svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#x"/></svg></button></span>{% endif %}
                 </div>
               {% endfor %}
               {% if l.createKey is not null %}
-                <form class="ds-field" method="post" action="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create" data-ds-autosave data-ds-autosave-saved="Added to {{ it.display }}." hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create"
+                <form method="post" action="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create" data-ds-autosave data-ds-autosave-saved="Added to {{ it.display }}." hx-post="/c/{{ campaign.id }}/n/{{ it.node.id }}/quick-create"
                       hx-vals='{"quiet": "1", "refresh": "1"}' hx-swap="none">
                   <input type="hidden" name="choice" value="{{ l.createKey }}">
-                  <label class="ds-field__label" for="add-{{ it.node.id }}-{{ loop.index }}">Add to {{ l.label }}</label>
-                  <div class="ds-field__row">
-                    <input class="ds-input ds-input--chars-20" id="add-{{ it.node.id }}-{{ loop.index }}" name="title" autocomplete="off">
-                    <button type="submit" class="ds-button">Add</button>
+                  <div>
+                    <label for="add-{{ it.node.id }}-{{ loop.index }}">Add to {{ l.label }}</label>
+                    <div>
+                      <input id="add-{{ it.node.id }}-{{ loop.index }}" name="title" autocomplete="off" size="20">
+                      <button type="submit">Add</button>
+                    </div>
                   </div>
                 </form>
               {% endif %}

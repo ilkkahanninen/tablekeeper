@@ -4,24 +4,24 @@
 
 {% block content %}
 <h1>Sign up</h1>
-<form class="ds-form" method="post" action="/signup" novalidate>
+<form method="post" action="/signup" novalidate>
   {% include "_errors.peb" with {"summary": "The account wasn’t made"} %}
-  <div class="ds-field">
-    <label class="ds-field__label" for="username">Name</label>
-    <p class="ds-field__hint" id="username-hint">3 to 32 letters, digits, dots, dashes or underscores</p>
+  <div>
+    <label for="username">Name</label>
+    <small id="username-hint">3 to 32 letters, digits, dots, dashes or underscores</small>
     {% include "_field_error.peb" with {"field": "username"} %}
-    <input class="ds-input" id="username" name="username" value="{{ username }}" autocomplete="username" autocapitalize="none"
+    <input id="username" name="username" value="{{ username }}" autocomplete="username" autocapitalize="none"
            aria-describedby="username-hint{% if errors.username is not null %} username-error{% endif %}"{% if errors.username is not null %} aria-invalid="true"{% endif %}{% if errors is null %} autofocus{% endif %}>
   </div>
-  <div class="ds-field">
-    <label class="ds-field__label" for="password">Password</label>
-    <p class="ds-field__hint" id="password-hint">At least 10 characters</p>
+  <div>
+    <label for="password">Password</label>
+    <small id="password-hint">At least 10 characters</small>
     {% include "_field_error.peb" with {"field": "password"} %}
-    <input class="ds-input" id="password" type="password" name="password" autocomplete="new-password"
+    <input id="password" type="password" name="password" autocomplete="new-password"
            aria-describedby="password-hint{% if errors.password is not null %} password-error{% endif %}"{% if errors.password is not null %} aria-invalid="true"{% endif %}>
   </div>
-  <div class="ds-form__actions">
-    <button type="submit" class="ds-button ds-button--primary">Sign up</button>
+  <div>
+    <button type="submit" class="primary">Sign up</button>
   </div>
 </form>
 <p>Have an account? <a href="/login">Log in</a></p>

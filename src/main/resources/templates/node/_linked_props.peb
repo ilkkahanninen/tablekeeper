@@ -2,8 +2,8 @@
    (e.g. a delve's landmarks with their Tier and Domains). Sent out-of-band after link changes. #}
 <div id="linked-props" class="tk-stack"{% if oob %} hx-swap-oob="true"{% endif %}{% if linkedPropTables is empty %} hidden{% endif %}>
   {% for t in linkedPropTables %}
-    <div class="ds-table-scroll" role="region" aria-label="{{ t.via | capitalize }}" tabindex="0">
-      <table class="ds-table ds-table--fit">
+    <div role="region" aria-label="{{ t.via | capitalize }}" tabindex="0">
+      <table class="fit">
         <caption>{{ t.via | capitalize }}</caption>
         <thead><tr><th scope="col">Name</th>{% for col in t.columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
         <tbody>

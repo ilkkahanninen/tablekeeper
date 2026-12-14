@@ -4,10 +4,10 @@
    Several open a menu of the tables. #}
 {% set rid = "random-" ~ (field | replace({".": "-"})) %}
 {% if choices | length == 1 %}
-  <button type="button" class="ds-button" data-random-for="{{ field }}"{% if form is not null %} form="{{ form }}"{% endif %}{% if append %} data-append{% endif %} data-roll="/c/{{ campaign.id }}/tables/{{ choices[0].id }}/roll">Random<span class="ds-visually-hidden"> {{ label }}</span></button>
+  <button type="button" data-random-for="{{ field }}"{% if form is not null %} form="{{ form }}"{% endif %}{% if append %} data-append{% endif %} data-roll="/c/{{ campaign.id }}/tables/{{ choices[0].id }}/roll">Random<span class="visually-hidden"> {{ label }}</span></button>
 {% else %}
-  <button type="button" class="ds-button" aria-haspopup="menu" aria-controls="{{ rid }}" popovertarget="{{ rid }}">Random<span class="ds-visually-hidden"> {{ label }}</span><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg></button>
-  <div class="ds-menu" id="{{ rid }}" role="menu" aria-label="Random {{ label }} from" popover="manual">
-    {% for ch in choices %}<button type="button" class="ds-menu__item" role="menuitem" data-random-for="{{ field }}"{% if form is not null %} form="{{ form }}"{% endif %}{% if append %} data-append{% endif %} data-roll="/c/{{ campaign.id }}/tables/{{ ch.id }}/roll">{{ ch.name }}</button>{% endfor %}
+  <button type="button" aria-haspopup="menu" aria-controls="{{ rid }}" popovertarget="{{ rid }}">Random<span class="visually-hidden"> {{ label }}</span><svg class="icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#chevron-down"/></svg></button>
+  <div id="{{ rid }}" role="menu" aria-label="Random {{ label }} from" popover="manual">
+    {% for ch in choices %}<button type="button" role="menuitem" data-random-for="{{ field }}"{% if form is not null %} form="{{ form }}"{% endif %}{% if append %} data-append{% endif %} data-roll="/c/{{ campaign.id }}/tables/{{ ch.id }}/roll">{{ ch.name }}</button>{% endfor %}
   </div>
 {% endif %}

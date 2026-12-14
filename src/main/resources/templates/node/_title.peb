@@ -4,6 +4,6 @@
 <form id="title-form" method="post" action="/c/{{ campaign.id }}/n/{{ node.id }}" data-ds-autosave data-ds-autosave-saved="Title saved."
       hx-post="/c/{{ campaign.id }}/n/{{ node.id }}" hx-trigger="change, submit" hx-vals='{"autosave": "ds"}' hx-swap="none" novalidate>
   <input type="hidden" name="only" value="">
-  <h1 id="node-title"><input class="ds-input ds-input--heading" name="title" value="{{ node.title }}" aria-label="Title" autocomplete="off"{% if isNew %} data-autoselect{% endif %}></h1>
-  <button type="submit" class="ds-button ds-autosave__save">Save title</button>
+  <h1 id="node-title"><input name="title" value="{{ node.title }}" aria-label="Title" autocomplete="off"{% if isNew %} data-autoselect{% endif %}></h1>
+  <button type="submit" data-ds-autosave-save>Save title</button>
 </form>

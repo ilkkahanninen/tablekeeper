@@ -3,41 +3,39 @@
    fields are on one page (the debrief), and inline puts a label beside its control there. #}
 {% set fid = (idPrefix | default("f")) ~ "-" ~ f.name %}
 {% if f.kind == 'multi' %}
-  <fieldset class="ds-fieldset"{% if f.conditional %} data-conditions="{{ f.conditionsJson }}"{% endif %}{% if f.hidden %} hidden{% endif %}>
-    <legend class="ds-fieldset__legend">{{ f.label }}</legend>
-    <div class="ds-choices ds-choices--row">
-      {% for opt in f.options %}
-        <label class="ds-choice"{% if f.hints[opt] is not null %} title="{{ f.hints[opt] }}"{% endif %}><input type="checkbox" name="{{ f.inputName }}" value="{{ opt }}" {% if f.value contains opt %}checked{% endif %}> <span>{{ f.labels[opt] | default(opt) }}</span></label>
-      {% endfor %}
-    </div>
+  <fieldset class="row"{% if f.conditional %} data-conditions="{{ f.conditionsJson }}"{% endif %}{% if f.hidden %} hidden{% endif %}>
+    <legend>{{ f.label }}</legend>
+    {% for opt in f.options %}
+      <label{% if f.hints[opt] is not null %} title="{{ f.hints[opt] }}"{% endif %}><input type="checkbox" name="{{ f.inputName }}" value="{{ opt }}" {% if f.value contains opt %}checked{% endif %}> <span>{{ f.labels[opt] | default(opt) }}</span></label>
+    {% endfor %}
   </fieldset>
 {% elseif f.kind == 'bool' %}
-  <label class="ds-choice"{% if f.conditional %} data-conditions="{{ f.conditionsJson }}"{% endif %}{% if f.hidden %} hidden{% endif %}><input type="checkbox" name="{{ f.inputName }}" {% if f.value %}checked{% endif %}> <span>{{ f.label }}</span></label>
+  <label{% if f.conditional %} data-conditions="{{ f.conditionsJson }}"{% endif %}{% if f.hidden %} hidden{% endif %}><input type="checkbox" name="{{ f.inputName }}" {% if f.value %}checked{% endif %}> <span>{{ f.label }}</span></label>
 {% elseif (f.kind == 'textarea' or f.kind == 'list') and fieldViews[f.name] is not null %}
   {# Formatted like notes. A "list" (items separated by a blank line) gets an item from its Random button instead of a new text. #}
   {% include "node/_long_text.peb" with {"key": f.name, "label": f.label, "name": f.inputName, "value": f.value, "html": fieldViews[f.name],
       "random": random[f.name], "append": f.kind == 'list'} %}
 {% else %}
-  <div class="ds-field{% if inline %} ds-field--inline{% endif %}"{% if f.conditional %} data-conditions="{{ f.conditionsJson }}"{% endif %}{% if f.hidden %} hidden{% endif %}>
-    {% if f.row is null %}<label class="ds-field__label" for="{{ fid }}">{{ f.label }}</label>{% endif %}
+  <div{% if inline %} class="inline"{% endif %}{% if f.conditional %} data-conditions="{{ f.conditionsJson }}"{% endif %}{% if f.hidden %} hidden{% endif %}>
+    {% if f.row is null %}<label for="{{ fid }}">{{ f.label }}</label>{% endif %}
     {% if f.kind == 'select' %}
-      <span class="ds-select ds-select--auto"><select id="{{ fid }}" name="{{ f.inputName }}"{% if f.row is not null %} aria-label="{{ f.label }}"{% endif %}>
+      <select class="fit" id="{{ fid }}" name="{{ f.inputName }}"{% if f.row is not null %} aria-label="{{ f.label }}"{% endif %}>
         <option value="">None</option>
         {% for opt in f.options %}<option value="{{ opt }}" {% if f.value == opt %}selected{% endif %}{% if f.hints[opt] is not null %} title="{{ f.hints[opt] }}"{% endif %}>{{ f.labels[opt] | default(opt) }}</option>{% endfor %}
-      </select><svg class="ds-icon" aria-hidden="true"><use href="/static/ds/dist/icons.svg#selector"/></svg></span>
+      </select>
     {% elseif f.kind == 'int' %}
-      {% if f.min is not null and f.max is not null %}<p class="ds-field__hint" id="{{ fid }}-hint">From {{ f.min }} to {{ f.max }}</p>{% endif %}
-      <input class="ds-input ds-input--chars-4" id="{{ fid }}" name="{{ f.inputName }}" value="{{ f.value }}" inputmode="numeric" autocomplete="off"
-             {% if f.row is not null %}aria-label="{{ f.label }}"{% endif %}{% if f.min is not null and f.max is not null %} aria-describedby="{{ fid }}-hint"{% endif %}>
+      {% if f.min is not null and f.max is not null %}<small id="{{ fid }}-hint">From {{ f.min }} to {{ f.max }}</small>{% endif %}
+      <input id="{{ fid }}" name="{{ f.inputName }}" value="{{ f.value }}" inputmode="numeric" autocomplete="off"
+             {% if f.row is not null %}aria-label="{{ f.label }}"{% endif %}{% if f.min is not null and f.max is not null %} aria-describedby="{{ fid }}-hint"{% endif %} size="4">
     {% elseif f.kind == 'textarea' or f.kind == 'list' %}
-      <div class="ds-field__row">
-        <textarea class="ds-input ds-input--grow ds-input--full" id="{{ fid }}" name="{{ f.inputName }}">{{ f.value }}</textarea>
+      <div>
+        <textarea class="full" id="{{ fid }}" name="{{ f.inputName }}">{{ f.value }}</textarea>
         {% if random[f.name] is not null %}{% include "node/_random.peb" with {"field": f.inputName, "form": null, "label": f.label, "choices": random[f.name], "append": f.kind == 'list'} %}{% endif %}
       </div>
     {% else %}
       {# One line of text that wraps and grows, so a long value is never cut off. Enter saves. #}
-      <div class="ds-field__row">
-        <textarea class="ds-input ds-input--line{% if f.row is not null or f.wide %} ds-input--full{% endif %}" id="{{ fid }}" name="{{ f.inputName }}" rows="1" autocomplete="off"{% if f.row is not null %} aria-label="{{ f.label }}"{% endif %}>{{ f.value }}</textarea>
+      <div>
+        <textarea{% if f.row is not null or f.wide %} class="full"{% endif %} id="{{ fid }}" name="{{ f.inputName }}" rows="1" autocomplete="off"{% if f.row is not null %} aria-label="{{ f.label }}"{% endif %}>{{ f.value }}</textarea>
         {% if random[f.name] is not null %}{% include "node/_random.peb" with {"field": f.inputName, "form": null, "label": f.label, "choices": random[f.name], "append": false} %}{% endif %}
       </div>
     {% endif %}

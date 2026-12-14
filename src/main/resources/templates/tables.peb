@@ -4,7 +4,7 @@
 {% block nav_tables %}aria-current="page"{% endblock %}
 
 {% block content %}
-<nav class="ds-breadcrumb" aria-label="Breadcrumb">
+<nav aria-label="Breadcrumb">
   <ol>
     <li><a href="/c/{{ campaign.id }}">{{ campaign.name }}</a></li>
   </ol>
@@ -12,14 +12,14 @@
 <h1>Tables</h1>
 
 {% if tables is not empty %}
-  <div class="ds-table-scroll" role="region" aria-label="Tables" tabindex="0">
-    <table class="ds-table ds-table--fit">
-      <thead><tr><th scope="col">Table</th><th scope="col" class="ds-table__num">Items</th><th scope="col">Fills the fields</th></tr></thead>
+  <div role="region" aria-label="Tables" tabindex="0">
+    <table class="fit">
+      <thead><tr><th scope="col">Table</th><th scope="col" class="num">Items</th><th scope="col">Fills the fields</th></tr></thead>
       <tbody>
         {% for t in tables %}
           <tr>
             <th scope="row"><a href="/c/{{ campaign.id }}/tables/{{ t.id }}">{{ t.name }}</a></th>
-            <td class="ds-table__num">{{ t.list | length }}</td>
+            <td class="num">{{ t.list | length }}</td>
             <td>{% for f in t.fields %}{{ labels[f] | default(f) }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
           </tr>
         {% endfor %}
@@ -28,19 +28,19 @@
   </div>
 {% endif %}
 
-<section class="ds-page__section" aria-labelledby="new-table">
+<section aria-labelledby="new-table">
   <h2 id="new-table">New table</h2>
-  <form class="ds-form" method="post" action="/c/{{ campaign.id }}/tables" novalidate>
+  <form method="post" action="/c/{{ campaign.id }}/tables" novalidate>
     {% include "_errors.peb" with {"summary": "The table wasn’t added"} %}
-    <div class="ds-field">
-      <label class="ds-field__label" for="name">Name</label>
+    <div>
+      <label for="name">Name</label>
       {% include "_field_error.peb" with {"field": "name"} %}
-      <input class="ds-input" id="name" name="name" autocomplete="off"{% if errors.name is not null %} aria-describedby="name-error" aria-invalid="true"{% endif %}>
+      <input id="name" name="name" autocomplete="off"{% if errors.name is not null %} aria-describedby="name-error" aria-invalid="true"{% endif %}>
     </div>
-    <div class="ds-form__actions">
-      <button type="submit" class="ds-button ds-button--primary">Add table</button>
+    <div>
+      <button type="submit" class="primary">Add table</button>
       {# The game's starter tables this campaign hasn't got #}
-      {% if missingSeeds > 0 %}<button type="submit" form="seed" class="ds-button">Add the game’s tables</button>{% endif %}
+      {% if missingSeeds > 0 %}<button type="submit" form="seed">Add the game’s tables</button>{% endif %}
     </div>
   </form>
   {% if missingSeeds > 0 %}<form id="seed" method="post" action="/c/{{ campaign.id }}/tables/seed" hidden></form>{% endif %}

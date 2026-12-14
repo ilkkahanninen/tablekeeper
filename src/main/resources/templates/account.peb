@@ -5,25 +5,25 @@
 {% block content %}
 {# Change password; the other browsers logged in as this user are logged out #}
 <h1>Change password</h1>
-<form class="ds-form" method="post" action="/account" novalidate>
+<form method="post" action="/account" novalidate>
   {% include "_errors.peb" with {"summary": "The password wasn’t changed"} %}
   {# For password managers: whose password this is #}
   <input type="hidden" name="username" value="{{ user.username }}" autocomplete="username">
-  <div class="ds-field">
-    <label class="ds-field__label" for="current">Current password</label>
+  <div>
+    <label for="current">Current password</label>
     {% include "_field_error.peb" with {"field": "current"} %}
-    <input class="ds-input" id="current" type="password" name="current" autocomplete="current-password"
+    <input id="current" type="password" name="current" autocomplete="current-password"
            {% if errors.current is not null %}aria-describedby="current-error" aria-invalid="true"{% endif %}{% if errors is null %} autofocus{% endif %}>
   </div>
-  <div class="ds-field">
-    <label class="ds-field__label" for="password">New password</label>
-    <p class="ds-field__hint" id="password-hint">At least 10 characters. Your other devices are logged out.</p>
+  <div>
+    <label for="password">New password</label>
+    <small id="password-hint">At least 10 characters. Your other devices are logged out.</small>
     {% include "_field_error.peb" with {"field": "password"} %}
-    <input class="ds-input" id="password" type="password" name="password" autocomplete="new-password"
+    <input id="password" type="password" name="password" autocomplete="new-password"
            aria-describedby="password-hint{% if errors.password is not null %} password-error{% endif %}"{% if errors.password is not null %} aria-invalid="true"{% endif %}>
   </div>
-  <div class="ds-form__actions">
-    <button type="submit" class="ds-button ds-button--primary">Change password</button>
+  <div>
+    <button type="submit" class="primary">Change password</button>
   </div>
 </form>
 {% endblock %}

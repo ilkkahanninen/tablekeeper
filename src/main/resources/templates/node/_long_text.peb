@@ -2,13 +2,13 @@
    edited, then its text box (the design system's edit in place). Typing [[ offers pages to mention (its completion).
    The view is refreshed out-of-band after a full-form autosave (_save_status.peb, id "view-<key>").
    Variables: key, label, name, value, html, random (its tables, or null), append. #}
-<div class="ds-field ds-inplace" data-ds-inplace>
-  <label class="ds-field__label" for="input-{{ key }}">{{ label }}</label>
-  <div class="ds-inplace__view ds-prose" data-ds-inplace-view id="view-{{ key }}"{% if value is empty %} hidden{% endif %}>{{ html | raw }}</div>
-  <textarea class="ds-input ds-input--grow ds-input--full" id="input-{{ key }}" name="{{ name }}"
+<div data-ds-inplace>
+  <label for="input-{{ key }}">{{ label }}</label>
+  <div class="prose" data-ds-inplace-view id="view-{{ key }}"{% if value is empty %} hidden{% endif %}>{{ html | raw }}</div>
+  <textarea id="input-{{ key }}" name="{{ name }}"
             data-ds-complete="[[" data-ds-complete-source="/c/{{ campaign.id }}/n/{{ node.id }}/mentions?q={q}" data-ds-complete-label="Pages"{% if value is not empty %} hidden{% endif %}>{{ value }}</textarea>
-  <div class="ds-inplace__actions">
-    <button type="button" class="ds-button" data-ds-inplace-edit{% if value is empty %} hidden{% endif %}>Edit<span class="ds-visually-hidden"> {{ label }}</span></button>
+  <div>
+    <button type="button" data-ds-inplace-edit{% if value is empty %} hidden{% endif %}>Edit<span class="visually-hidden"> {{ label }}</span></button>
     {% if random is not null %}{% include "node/_random.peb" with {"field": name, "form": null, "label": label, "choices": random, "append": append} %}{% endif %}
   </div>
 </div>
