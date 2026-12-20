@@ -39,8 +39,11 @@ WORKDIR /app
 #   Liberation stay as the last resort (characters none of them has print as boxes);
 # - Mesa and LLVM (~180 MB), which libgbm drags in but the headless shell never uses. That leaves dpkg's dependencies
 #   unmet, so it comes after apt is done; the PDF check below fails the build if Chromium ever starts needing them.
+# Playwright's own Node needs libatomic, which the base image doesn't have: installed first, and kept, as the app runs
+# that Node to print.
 RUN --mount=type=bind,from=build,source=/playwright,target=/playwright \
-    java -cp "/playwright/*" com.microsoft.playwright.CLI install --with-deps --only-shell chromium \
+    apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+    && java -cp "/playwright/*" com.microsoft.playwright.CLI install --with-deps --only-shell chromium \
     && apt-get purge -y $(dpkg-query -Wf '${Package}\n' | grep -E '^x?fonts-' | grep -vxE 'fonts-(liberation|dejavu-core)') \
     && fc-cache -f \
     && rm -rf /var/lib/apt/lists/* \

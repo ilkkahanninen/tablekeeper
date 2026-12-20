@@ -40,7 +40,7 @@ dependencies {
     implementation("com.networknt:json-schema-validator:1.5.1")
 
     // Print: HTML -> PDF in headless Chromium (downloaded on first use; the Docker image has it installed)
-    implementation("com.microsoft.playwright:playwright:1.63.0")
+    implementation("com.microsoft.playwright:playwright:1.66.1")
     implementation("org.apache.pdfbox:pdfbox:2.0.24")  // multi-column imposition
 
     implementation("ch.qos.logback:logback-classic:1.5.12")
